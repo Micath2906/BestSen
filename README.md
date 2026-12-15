@@ -1,6 +1,6 @@
 # Best Sen – Mèo Tự Lập (bản Web)
 
-Ứng dụng học kỹ năng sống tự lập cho tân sinh viên ở TP.HCM, làm cho đề tài NCKH. Người chơi đặt tên, dọn ra ở riêng, chọn nhà nhỏ hoặc nhà lớn, chia 5.000.000đ chu cấp vào 3 quỹ (Thiết yếu, Nhu cầu cá nhân, Phòng hộ), học 13 trạm minigame trong 4 Level và nuôi mèo Mochi trong căn phòng isometric.
+Ứng dụng học kỹ năng sống tự lập cho tân sinh viên ở TP.HCM, làm cho đề tài NCKH. Người chơi đặt tên, dọn ra ở riêng, chọn nhà nhỏ hoặc nhà lớn, chia 5.000.000đ chu cấp vào 3 quỹ (Thiết yếu, Nhu cầu cá nhân, Phòng hộ), học 14 trạm minigame trong 4 Level và nuôi mèo Mochi trong căn phòng isometric.
 
 - `index.html`: bản Web (màn hình rộng).
 - Không cần cài đặt hay build: mở `index.html` bằng trình duyệt, hoặc xem trên GitHub Pages.
