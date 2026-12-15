@@ -1,0 +1,382 @@
+// PROTOTYPE - NOT FOR PRODUCTION
+// Nội dung: lộ trình, 14 minigame, cẩm nang, cửa hàng, cấp độ. Kiến thức có cờ can_tham_dinh cần chuyên gia duyệt.
+window.DATA = {
+// Lộ trình theo đúng hành trình của tân sinh viên: chuẩn bị → tìm trọ → đi lại → đi làm thêm → khi ốm
+chapters: [
+  // 3 chương. art: cảnh nền dùng lại từ levels.js. spots: vị trí % của từng bài trên lộ trình (theo thứ tự).
+  { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú và sắp lịch sinh hoạt.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24'], chest: 'den_day', spots: { vali: [13, 76], can_3_hu: [31, 50], hop_dong: [50, 74], vneid: [69, 48], gio_24: [87, 72] }, mochi: [5, 90] },
+  { id: 'sk', art: 'c5', name: 'Sức khỏe', place: 'Bệnh viện', intro: 'Bạn cùng phòng bị sốt. Sơ cứu đúng cách, chọn đúng khoa và khám BHYT không bị mắng.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt'], chest: 'vuong_mien', spots: { bac_si: [20, 74], chuyen_khoa: [50, 50], bhyt: [80, 74] }, mochi: [6, 90] },
+  { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe và bình tĩnh khi va chạm.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham'], chest: 'mu_bao_hiem', spots: { lap_route: [12, 74], cong_tau: [30, 48], khoang_tau: [50, 72], xe_may: [70, 46], va_cham: [88, 70] }, mochi: [4, 90] },
+],
+games: {
+  vali: { name: 'Vali Lên Phố', area: 'Sức khỏe & An sinh', verb: 'Ghép chữ + xếp lưới', badge: 'Sen Gói Ghém Thần Tốc', wear: { neck: 'khan' } },
+  can_3_hu: { name: 'Chia 3 Quỹ Tiền', area: 'Tài chính & Đời sống', verb: 'Kéo tiền thật vào 3 quỹ', badge: 'Bậc Thầy Quản Lý Tài Chính', wear: {} },
+  hop_dong: { name: 'Kính Lúp Thám Tử Hợp Đồng', area: 'Pháp lý & An toàn', verb: 'Soi kính lúp + cào bẫy', badge: 'Thám Tử Hợp Đồng', wear: { head: 'mu_tham_tu' } },
+  vneid: { name: 'Khai Báo Cư Trú VNeID', area: 'Pháp lý & An toàn', verb: 'Hoàn thành biểu mẫu', badge: 'Công Dân Số', wear: {} },
+  gio_24: { name: 'Biểu Đồ 24 Giờ', area: 'Tài chính & Đời sống', verb: 'Tô khối thời gian', badge: 'Chúa Tể Thời Gian', wear: {} },
+  lap_route: { name: 'Thổ Địa Lập Route', area: 'Di chuyển & Giao thông', verb: 'Nối đường đi', badge: 'Thổ Địa Sài Gòn', wear: {} },
+  cong_tau: { name: 'Check-in Cổng Tàu & Vẫy Xe', area: 'Di chuyển & Giao thông', verb: 'Căn thời gian', badge: 'Hành Khách Nhanh Tay', wear: {} },
+  khoang_tau: { name: 'Khoang Tàu Văn Minh', area: 'Di chuyển & Giao thông', verb: 'Phản xạ nhanh', badge: 'Perfect Civic Sen', wear: {} },
+  xe_may: { name: 'Bắt Bệnh Xe Máy', area: 'Tài chính & Đời sống', verb: 'Soi điểm hỏng', badge: 'Thợ Máy Tập Sự', wear: { face: 'kinh_bao_ho' } },
+  va_cham: { name: 'Hiện Trường Va Chạm', area: 'Pháp lý & An toàn', verb: 'Xếp chuỗi hành động', badge: 'Sen Bình Tĩnh', wear: { head: 'mu_bao_hiem' } },
+  bac_si: { name: 'Bác Sĩ Mèo Tập Sự', area: 'Sức khỏe & An sinh', verb: 'Đo nhiệt + chọn đồ', badge: 'Bác Sĩ Phụ Tận Tâm', wear: { head: 'mu_bac_si' } },
+  chuyen_khoa: { name: 'Chuyên Khoa Chuẩn Xác', area: 'Sức khỏe & An sinh', verb: 'Kéo vào đúng khoa', badge: 'La Bàn Bệnh Viện', wear: {} },
+  bhyt: { name: '6 Bước Khám BHYT', area: 'Sức khỏe & An sinh', verb: 'Xếp thứ tự', badge: 'Sen Không Bị Mắng', wear: {} },
+},
+money: {
+  allowance: 5000000, // chu cấp mỗi tháng, vào Ví dưới dạng "tiền chưa chia"
+  // 3 quỹ: mọi khoản chi phải rút từ đúng quỹ của mục đích đó
+  jars: [
+    { id: 'E', name: 'Quỹ Thiết yếu', short: 'Thiết yếu', pct: 50, use: 'Tiền nhà, điện nước, đồ ăn, cát vệ sinh, sữa tắm cho Mochi' },
+    { id: 'G', name: 'Quỹ Nhu cầu cá nhân', short: 'Cá nhân', pct: 30, use: 'Quần áo, đồ trang trí, đồ chơi, đi chơi' },
+    { id: 'D', name: 'Quỹ Phòng hộ', short: 'Phòng hộ', pct: 20, use: 'Khám thú y, ốm đau, sự cố bất ngờ' },
+  ],
+  // Chi phí cố định trả từ Quỹ Thiết yếu ngay khi chia tiền tháng mới (số liệu game, không phải giá thật): tiền nhà + điện nước + ăn uống, đi lại của Sen
+  power: 200000, living: 1000000,
+  minPlays: 3, // số trạm KHÁC NHAU phải học trong tháng mới được sang tháng sau (chơi lại 1 trạm nhiều lần chỉ tính 1)
+  // Trạm học không thưởng tiền: chỉ tặng quà nội thất/trang phục. Tiền chỉ đến từ chu cấp mỗi tháng.
+  giftReplay: 0.35, // chơi lại mà không lên sao: 35% có quà
+  moveFeeD: 0.1, // rút từ Quỹ Phòng hộ sang quỹ khác mất phí 10% (phí phá quỹ, minh họa)
+  incidentChance: 0.4, // mỗi tháng (từ tháng 2) có 40% xảy ra một sự cố, trả từ Quỹ Phòng hộ
+  vet: 200000, // khám thú y, rút từ Quỹ Phòng hộ
+},
+// Độ hiếm của quà. odds[sao] = % ra Thường / Hiếm / Quý / Huyền thoại. 3 sao ra đồ hiếm nhiều hơn.
+rarity: [
+  { name: 'Thường', color: '#55703f' }, { name: 'Hiếm', color: '#2b6ea9' },
+  { name: 'Quý', color: '#8a4bbd' }, { name: 'Huyền thoại', color: '#8f5a00' },
+],
+giftOdds: { 1: [75, 20, 5, 0], 2: [55, 30, 13, 2], 3: [30, 38, 24, 8] },
+// Sự cố bất ngờ trả từ Quỹ Phòng hộ (số liệu minh họa trong game, không phải giá thật)
+incidents: [
+  { id: 'meo_dau', name: 'Mochi bị đau bụng, phải đưa đi khám thú y', amt: 250000 },
+  { id: 'thung_lop', name: 'Xe bị thủng săm giữa đường, phải vá', amt: 60000 },
+  { id: 'vo_man', name: 'Điện thoại rơi vỡ màn hình', amt: 450000 },
+  { id: 'sac_laptop', name: 'Sạc laptop hỏng, phải mua cái mới', amt: 300000 },
+  { id: 'mat_vi', name: 'Làm rơi ví, phải mua ví mới và làm lại thẻ', amt: 150000 },
+],
+// Nuôi boss: đồ ăn và đồ chăm sóc. no/vui/sach là điểm cộng thêm (thang 100). Giá là số liệu trong game.
+food: [
+  { id: 'hat', name: 'Hạt khô', price: 40000, no: 30, vui: 2, jar: 'E', note: 'No lâu, rẻ' },
+  { id: 'pate', name: 'Pate cá ngừ', price: 25000, no: 22, vui: 8, jar: 'E', note: 'Boss rất thích' },
+  { id: 'ca', name: 'Cá hấp', price: 35000, no: 34, vui: 10, jar: 'E', note: 'Bữa chính' },
+  { id: 'sua', name: 'Sữa cho mèo', price: 20000, no: 12, vui: 6, jar: 'E', note: 'Uống kèm' },
+  { id: 'snack', name: 'Bánh thưởng', price: 15000, no: 6, vui: 14, jar: 'E', note: 'Ít no, nhiều vui' },
+],
+// Hai lựa chọn chỗ ở trong cốt truyện mở đầu (số liệu trong game, không phải giá thuê thật)
+homes: [
+  { id: 'nho', name: 'Nhà nhỏ', rent: 1500000, size: 'Phòng 12m²', perks: ['Trong hẻm, ở chung chủ', 'Đi học khoảng 20 phút', 'Dư nhiều tiền cho các quỹ'] },
+  { id: 'lon', name: 'Nhà lớn', rent: 2800000, size: 'Phòng 25m² có cửa sổ lớn', perks: ['Rộng, có ghế sofa và cây xanh', 'Đi bộ tới trường 5 phút', 'Quỹ Thiết yếu sẽ rất chật'] },
+],
+care: [
+  { id: 'cat_vs', name: 'Cát vệ sinh', price: 35000, jar: 'E', note: 'Thay khay cát 1 lần' },
+  { id: 'sua_tam', name: 'Sữa tắm', price: 30000, jar: 'E', note: 'Dùng 1 lần tắm' },
+  { id: 'can_cau', name: 'Cần câu mèo', price: 45000, jar: 'G', note: 'Đồ chơi dùng mãi', keep: true },
+],
+levels: [
+  { xp: 0, name: 'Tân Sen' }, { xp: 150, name: 'Sen Tập Sự' }, { xp: 400, name: 'Sen Tự Lập' },
+  { xp: 700, name: 'Sen Lão Luyện' }, { xp: 1000, name: 'Thổ Địa Sài Gòn' },
+],
+shop: [
+  { id: 'mu_len', name: 'Mũ len', slot: 'head', price: 120000, rar: 0 },
+  { id: 'mu_bao_hiem', name: 'Mũ bảo hiểm', slot: 'head', price: 250000, rar: 1 },
+  { id: 'mu_phi_hanh', name: 'Mũ phi hành gia', slot: 'head', price: 450000, rar: 2 },
+  { id: 'vuong_mien', name: 'Vương miện', slot: 'head', price: 900000, rar: 3 },
+  { id: 'kinh_ram', name: 'Kính râm', slot: 'face', price: 150000, rar: 1 },
+  { id: 'khan', name: 'Khăn choàng', slot: 'neck', price: 120000, rar: 0 },
+  { id: 'no_hong', name: 'Nơ hồng', slot: 'neck', price: 60000, rar: 0 },
+  { id: 'ao_mua', name: 'Áo mưa', slot: 'neck', price: 80000, rar: 0 },
+  { id: 'den_day', name: 'Đèn dây', slot: 'room', price: 150000, rar: 1 },
+  { id: 'tham_len', name: 'Thảm len', slot: 'room', price: 250000, rar: 1 },
+  { id: 'cay_xanh', name: 'Chậu cây', slot: 'room', price: 100000, rar: 0 },
+  { id: 'ke_sach', name: 'Kệ sách', slot: 'room', price: 400000, rar: 2 },
+  { id: 'thap_cao', name: 'Tháp cào móng', slot: 'room', price: 350000, rar: 2 },
+  { id: 'tranh', name: 'Tranh treo tường', slot: 'room', price: 120000, rar: 0 },
+  { id: 'dem_ngoi', name: 'Đệm ngồi', slot: 'room', price: 90000, rar: 0 },
+  { id: 'den_ngu', name: 'Đèn ngủ', slot: 'room', price: 130000, rar: 0 },
+],
+
+// Cẩm nang mở 100%: mỗi game một trang, xem được mọi lúc
+handbook: {
+  vali: { can_tham_dinh: true, tips: [
+    'Tủ thuốc cá nhân tối thiểu: thuốc hạ sốt giảm đau (Paracetamol), Oresol bù nước khi tiêu chảy, men/thuốc tiêu hóa thông dụng, dung dịch sát khuẩn, băng gạc, nhiệt kế.',
+    'Liều dùng: luôn đọc nhãn và hỏi dược sĩ hoặc bác sĩ. Game không đưa liều cụ thể.',
+    'Mang theo thẻ BHYT (hoặc ứng dụng VssID) và căn cước khi lên trọ.',
+    'Đồ cồng kềnh như gấu bông to nên để ở nhà, ưu tiên chỗ cho túi thuốc và giấy tờ.'] },
+  can_3_hu: { tips: [
+    'Đầu mỗi tháng nhận 5.000.000đ vào Ví. Chia ngay vào 3 quỹ theo quy tắc 50/30/20: Thiết yếu (trọ, điện nước, ăn), Cá nhân (học tập, vui chơi, đồ đạc), Phòng hộ (dự phòng).',
+    'Chi cho việc gì thì rút đúng quỹ đó: đồ ăn lấy từ Thiết yếu, quần áo và đồ trang trí lấy từ Cá nhân, khám bệnh bất ngờ lấy từ Phòng hộ.',
+    'Quỹ nào hết tiền thì dừng chi khoản đó, hoặc cân nhắc chuyển từ quỹ khác và ghi lại lý do.',
+    'Quỹ Phòng hộ dưới 10% thì một chiếc lốp thủng cũng làm vỡ kế hoạch cả tháng.',
+    'Không vay nợ để mua vé concert hay đồ hiệu: khoản trả góp sẽ ăn vào tháng sau.',
+    'Cắt sạch quỹ Cá nhân cũng không bền: thiếu niềm vui sẽ dễ chi tiêu bù cảm xúc.'] },
+  hop_dong: { can_tham_dinh: true, tips: [
+    'Giá thuê nên cố định trong thời hạn hợp đồng; nếu tăng phải ghi rõ mức tăng và báo trước.',
+    'Đòi điều khoản hoàn cọc khi báo trước đúng hạn (thường 30 ngày).',
+    'Giá điện nước phải ghi rõ bằng con số và tính theo công tơ riêng; giá điện cho người thuê trọ không được cao hơn giá bán lẻ điện sinh hoạt của nhà nước.',
+    'Chủ trọ phải tạo điều kiện cho người thuê đăng ký tạm trú; không ký nếu hợp đồng cấm đăng ký tạm trú.',
+    'Chụp ảnh phòng lúc nhận, giữ một bản hợp đồng và biên bản bàn giao.'] },
+  vneid: { can_tham_dinh: true, tips: [
+    'Sinh viên ở trọ cần đăng ký tạm trú. Có thể làm trực tuyến trên ứng dụng VNeID (tài khoản định danh mức 2) hoặc Cổng dịch vụ công.',
+    'Chuẩn bị: số căn cước chủ nhà, địa chỉ chỗ ở, ảnh hợp đồng thuê nhà (hoặc giấy tờ chứng minh chỗ ở hợp pháp).',
+    'Sau khi nộp, lưu lại mã hồ sơ để tra cứu tiến độ.'] },
+  gio_24: { tips: [
+    'Ngủ đủ 7 đến 9 tiếng mỗi đêm; dưới 5 tiếng thì năng lượng và trí nhớ tụt mạnh.',
+    'Ca làm thêm không được đè lên giờ học trên lớp.',
+    'Dành thời gian tự học, ăn uống và vận động nhẹ mỗi ngày.'] },
+  lap_route: { can_tham_dinh: true, tips: [
+    'Metro số 1 chạy Bến Thành – Suối Tiên; kết hợp xe buýt để đi từ làng đại học vào trung tâm.',
+    'Xem kỹ chiều xe: trạm hai bên đường đi hai hướng ngược nhau.',
+    'Tránh các điểm hay ngập và kẹt xe giờ cao điểm; tra ứng dụng bản đồ hoặc ứng dụng xe buýt trước khi đi.',
+    'Bản đồ trong game là sơ đồ đơn giản hóa, không đúng tỉ lệ thật.'] },
+  cong_tau: { tips: [
+    'Đứng ở trạm, vẫy tay sớm khi xe còn cách một đoạn để tài xế kịp tấp vào.',
+    'Chuẩn bị sẵn thẻ hoặc tiền lẻ; quét mã QR thì tăng độ sáng màn hình.',
+    'Đếm lại tiền thối ngay tại chỗ.'] },
+  khoang_tau: { tips: [
+    'Nhường ghế ưu tiên cho người già, phụ nữ mang thai, người khuyết tật, trẻ nhỏ.',
+    'Nơi đông người, đeo ba lô ra phía trước ngực và kéo khóa.',
+    'Thấy móc túi: lên tiếng cảnh báo người bị hại và báo tài xế/nhân viên, không tự đuổi bắt nguy hiểm.',
+    'Bấm chuông sớm khoảng một trạm ngắn trước khi tới nơi.'] },
+  xe_may: { tips: [
+    'Sên chùng, kêu cạch cạch: thường chỉ cần tăng sên và tra dầu mỡ.',
+    'Phanh rít, bóp sâu: thay má phanh sớm, để mòn sẽ hỏng đĩa phanh và rất nguy hiểm.',
+    'Nhớt đen, máy nóng: thay nhớt định kỳ theo sổ bảo dưỡng.',
+    'Lốp nứt, mòn gai: thay lốp để tránh trượt ngã khi trời mưa.',
+    'Tiệm báo "hỏng nặng phải thay cả bộ": hỏi rõ, xem tận mắt, có thể hỏi tiệm khác.'] },
+  va_cham: { can_tham_dinh: true, tips: [
+    'Dừng lại, dựng xe vào lề, bật đèn cảnh báo để tránh tai nạn tiếp theo.',
+    'Hỏi thăm người kia; có người bị thương thì gọi 115.',
+    'Chụp ảnh toàn cảnh, vị trí xe và biển số trước khi di chuyển xe.',
+    'Thỏa thuận bình tĩnh; không thống nhất được thì gọi Cảnh sát giao thông (113).',
+    'Không bỏ chạy khỏi hiện trường.'] },
+  bac_si: { can_tham_dinh: true, tips: [
+    'Đo nhiệt độ trước khi kết luận. Từ khoảng 39°C trở lên là sốt cao.',
+    'Hạ sốt: lau người bằng khăn ấm (nách, bẹn), mặc thoáng, uống đủ nước hoặc Oresol pha đúng hướng dẫn.',
+    'Thuốc hạ sốt như Paracetamol: đọc nhãn, hỏi dược sĩ về liều. Không tự dùng kháng sinh.',
+    'Không chườm đá lạnh: gây co mạch, run, khó hạ sốt.',
+    'Gọi 115 hoặc đi khám nếu lơ mơ, co giật, khó thở, hoặc sốt không giảm.',
+    'Thuốc của người không cho thú cưng uống: Paracetamol rất độc với mèo. Thú cưng ốm thì đưa đi thú y.'] },
+  chuyen_khoa: { can_tham_dinh: true, tips: [
+    'Đau dữ dội, khó thở, ngất, đau ngực: đến khoa Cấp cứu ngay hoặc gọi 115.',
+    'Ngứa, nổi mẩn: Da liễu. Đau họng, nghẹt mũi, đau tai: Tai Mũi Họng.',
+    'Đau răng, sưng lợi: Răng Hàm Mặt. Đỏ mắt, mờ mắt: Mắt.',
+    'Đau bụng âm ỉ, ợ chua: Nội tiêu hóa.',
+    'Không chắc khoa nào: hỏi quầy tiếp nhận hoặc khám Nội tổng quát.'] },
+  bhyt: { can_tham_dinh: true, tips: [
+    'Đi sớm, lấy số thứ tự ở máy phát số.',
+    'Quầy tiếp nhận: xuất trình căn cước hoặc VssID/thẻ BHYT.',
+    'Khám chuyên khoa, làm xét nghiệm nếu bác sĩ chỉ định, quay lại nhận kết luận.',
+    'Quầy giám định BHYT và thu phần đồng chi trả, rồi nhận thuốc ở quầy dược BHYT.',
+    'Khám đúng tuyến (đúng nơi đăng ký ban đầu) hoặc có giấy chuyển tuyến để được hưởng đủ quyền lợi.'] },
+},
+};
+
+window.DATA.posters = [
+ {
+  "id": "ngat",
+  "keys": [
+   "ngất",
+   "ngat",
+   "xỉu",
+   "xiu",
+   "bất tỉnh",
+   "mất ý thức",
+   "ngã quỵ"
+  ],
+  "muc": "do",
+  "title": "Người bị ngất, mất ý thức",
+  "steps": [
+   [
+    "Gọi 115 ngay",
+    "Nói rõ địa chỉ, tình trạng; giữ máy và làm theo hướng dẫn của tổng đài."
+   ],
+   [
+    "Đặt nằm nghiêng an toàn",
+    "Kiểm tra phản ứng và hơi thở. Nếu còn thở: nằm nghiêng, nới lỏng quần áo chật, không cho ăn uống."
+   ],
+   [
+    "Theo dõi hơi thở đến khi cấp cứu tới",
+    "Nếu ngừng thở, ép tim theo hướng dẫn của tổng đài 115."
+   ]
+  ],
+  "call": "115",
+  "map": "bệnh viện có khoa cấp cứu gần đây",
+  "can_tham_dinh": true
+ },
+ {
+  "id": "sot",
+  "keys": [
+   "sốt",
+   "sot",
+   "nóng người",
+   "nhiệt độ"
+  ],
+  "muc": "vang",
+  "title": "Sốt cao khi ở một mình",
+  "steps": [
+   [
+    "Đo nhiệt độ, ghi lại",
+    "Ghi giờ và con số để theo dõi và báo cho bác sĩ."
+   ],
+   [
+    "Hạ nhiệt nhẹ nhàng",
+    "Lau khăn nước ấm, mặc đồ thoáng, uống đủ nước. Thuốc hạ sốt: đọc nhãn, hỏi dược sĩ."
+   ],
+   [
+    "Biết khi nào cần đi viện",
+    "Gọi 115 hoặc đi khám ngay nếu lơ mơ, co giật, khó thở, phát ban, hoặc sốt không giảm."
+   ]
+  ],
+  "call": "115",
+  "map": "phòng khám gần đây",
+  "can_tham_dinh": true
+ },
+ {
+  "id": "bong",
+  "keys": [
+   "bỏng",
+   "bong",
+   "phỏng",
+   "nước sôi",
+   "dầu sôi"
+  ],
+  "muc": "vang",
+  "title": "Bỏng nhẹ do nhiệt",
+  "steps": [
+   [
+    "Làm mát vết bỏng",
+    "Xả dưới vòi nước mát sạch khoảng 20 phút. Không dùng đá, kem đánh răng."
+   ],
+   [
+    "Tháo đồ chật, che sạch",
+    "Tháo nhẫn, đồng hồ. Che nhẹ bằng gạc sạch, không chọc bóng nước."
+   ],
+   [
+    "Đi khám khi cần",
+    "Bỏng rộng, ở mặt, khớp, do hóa chất hay điện: gọi 115 hoặc đến cơ sở y tế."
+   ]
+  ],
+  "call": "115",
+  "map": "bệnh viện gần đây",
+  "can_tham_dinh": true
+ },
+ {
+  "id": "otp",
+  "keys": [
+   "otp",
+   "lừa",
+   "lua dao",
+   "link lạ",
+   "chuyển nhầm",
+   "mất tiền",
+   "hack"
+  ],
+  "muc": "do",
+  "title": "Lỡ đưa mã OTP hoặc bấm link lạ",
+  "steps": [
+   [
+    "Khóa tài khoản ngay",
+    "Gọi tổng đài chính thức của ngân hàng (in sau thẻ hoặc trong app) để khóa thẻ, tài khoản."
+   ],
+   [
+    "Đổi mật khẩu",
+    "Đổi mật khẩu app ngân hàng, email, mạng xã hội; đăng xuất khỏi thiết bị lạ."
+   ],
+   [
+    "Trình báo, giữ bằng chứng",
+    "Chụp lại tin nhắn, số tài khoản nhận tiền; trình báo công an phường nơi gần nhất."
+   ]
+  ],
+  "call": "113",
+  "map": "công an phường gần đây"
+ },
+ {
+  "id": "vi",
+  "keys": [
+   "mất ví",
+   "mat vi",
+   "cccd",
+   "căn cước",
+   "mất thẻ",
+   "mất giấy tờ",
+   "móc túi"
+  ],
+  "muc": "vang",
+  "title": "Mất ví, căn cước, thẻ ngân hàng",
+  "steps": [
+   [
+    "Khóa thẻ ngân hàng",
+    "Khóa thẻ qua app hoặc tổng đài ngân hàng càng sớm càng tốt."
+   ],
+   [
+    "Báo công an phường",
+    "Trình báo mất giấy tờ để được xác nhận và hướng dẫn làm lại."
+   ],
+   [
+    "Làm lại căn cước",
+    "Làm theo hướng dẫn của cơ quan công an; cảnh giác người gọi tự xưng nhặt được ví đòi tiền."
+   ]
+  ],
+  "call": "113",
+  "map": "công an phường gần đây"
+ },
+ {
+  "id": "coc",
+  "keys": [
+   "cọc",
+   "coc",
+   "chủ trọ",
+   "chu tro",
+   "hợp đồng",
+   "thuê trọ",
+   "đuổi"
+  ],
+  "muc": "xanh",
+  "title": "Chủ trọ giữ cọc, tranh chấp phòng trọ",
+  "steps": [
+   [
+    "Đọc lại hợp đồng",
+    "Tìm điều khoản về cọc, báo trước và hư hỏng. Ghi chú điều có lợi cho bạn."
+   ],
+   [
+    "Gom bằng chứng",
+    "Ảnh chụp phòng lúc nhận và trả, tin nhắn, biên lai chuyển tiền."
+   ],
+   [
+    "Thương lượng, nhờ hòa giải",
+    "Trao đổi bằng văn bản; nếu không xong, nhờ tổ dân phố hoặc UBND phường hòa giải."
+   ]
+  ],
+  "map": "ủy ban nhân dân phường gần đây"
+ },
+ {
+  "id": "chay",
+  "keys": [
+   "cháy",
+   "chay",
+   "chập điện",
+   "chap dien",
+   "khói",
+   "điện giật",
+   "dien giat"
+  ],
+  "muc": "do",
+  "title": "Chập điện, cháy nhỏ",
+  "steps": [
+   [
+    "Ngắt điện nếu an toàn",
+    "Ngắt cầu dao tổng. Không dùng nước dập lửa do điện."
+   ],
+   [
+    "Rời khỏi phòng",
+    "Cúi thấp tránh khói, đi theo lối thoát hiểm, không dùng thang máy."
+   ],
+   [
+    "Gọi 114",
+    "Báo địa chỉ cho lực lượng cứu hỏa. Có người bị điện giật: gọi thêm 115."
+   ]
+  ],
+  "call": "114",
+  "map": "đội phòng cháy chữa cháy gần đây"
+ }
+];
