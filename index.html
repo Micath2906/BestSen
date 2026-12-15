@@ -6,7 +6,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Best Sen – Mèo Tự Lập</title>
-<meta name="claude:search" content="Ứng dụng học kỹ năng sống tự lập cho tân sinh viên theo 3 chương với 13 minigame hoạt hình 2D đáng yêu: xếp vali thuốc, cân 3 quỹ tiền, kính lúp soi hợp đồng trọ, khai báo tạm trú, lập lịch 24 giờ, lập tuyến metro và xe buýt, phản xạ văn minh trên xe, bắt bệnh xe máy, xử lý va chạm, sơ cứu sốt, chọn chuyên khoa, khám BHYT. Có ví 5 triệu mỗi tháng, sao, cấp độ, rương quà, cẩm nang và phòng của mèo Mochi. Giống ứng dụng học theo lộ trình kết hợp game chăm thú.">
+<meta name="claude:search" content="Ứng dụng học kỹ năng sống tự lập cho tân sinh viên theo 3 chương với 14 minigame hoạt hình 2D đáng yêu: xếp vali thuốc, cân 3 quỹ tiền, kính lúp soi hợp đồng trọ, khai báo tạm trú, lập lịch 24 giờ, lập tuyến metro và xe buýt, xếp lịch một ngày nhiều điểm đến, phản xạ văn minh trên xe, bắt bệnh xe máy, xử lý va chạm, sơ cứu sốt, chọn chuyên khoa, khám BHYT. Có ví 5 triệu mỗi tháng, sao, cấp độ, rương quà, cẩm nang và phòng của mèo Mochi. Giống ứng dụng học theo lộ trình kết hợp game chăm thú.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Nunito:wght@700;800;900&family=Baloo+2:wght@600;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -530,6 +530,7 @@ main{width:min(1100px,100%);margin:0 auto;padding:16px max(2vw,12px) 110px}
 .review .t{font-size:13px;font-weight:900;color:#fff;border-radius:8px;padding:2px 8px;white-space:nowrap}
 .review small{display:block;color:var(--muted);font-weight:600}
 .rowb{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:14px}
+.crit{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}.crit li{display:grid;gap:3px;background:var(--soft);border-radius:14px;padding:10px 12px}.crit span{font-size:14px;color:var(--muted);font-weight:600}.crit li>i{display:block;height:10px;border-radius:6px;background:#ecd9c4;overflow:hidden;margin-top:4px}.crit i i{display:block;height:100%;background:#5fa77a}
 .bigstars{display:flex;justify-content:center;gap:10px;margin:6px 0}
 .bigstars span{animation:pop .4s backwards}
 .toast{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:70;background:var(--line);box-shadow:0 0 0 4px #fff,0 10px 24px rgba(60,40,30,.25);color:#fff;padding:10px 18px;border-radius:16px;font-weight:800;max-width:min(92vw,520px);text-align:center;animation:pop .2s}
@@ -908,6 +909,8 @@ html.mob .tlogo h1{font-size:44px!important;padding:6px 22px 10px}
 <script src="catpose.js"></script>
 <script src="data.js"></script>
 <script src="games.js"></script>
+<script src="smart-data.js"></script>
+<script src="smart-games.js"></script>
 <script src="be-adulting.js"></script>
 <script>
 'use strict';
@@ -946,7 +949,7 @@ const sfx = {
 const KEY = 'bestsen_v2';
 let S = null;
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-function fresh(name) { return { v: 2, name, wallet: 0, jars: { E: 0, G: 0, D: 0 }, billsDue: false, pet: { no: 70, nuoc: 70, vs: 80, nang: 80, vui: 70, sach: 70, hp: 100, t: Date.now() }, pantry: { hat: 2, pate: 1, sua_tam: 1, cat_vs: 1 }, home: 'nho', rent: 1500000, intro: 'done', tut: 'done', tutDone: [], isoPos: {}, litter: 0, tools: [], pos: {}, night: false, month: 0, monthPlays: 0, monthIds: [], hocM: 0, incident: null, monthLog: [], xp: 0, stars: {}, best: {}, plays: {}, badges: [], owned: [], placed: [], wear: { head: null, face: null, neck: null }, chests: [], civic: 0, streak: { last: '', n: 0 }, pets: 0, log: [] }; }
+function fresh(name) { return { v: 2, name, wallet: 0, jars: { E: 0, G: 0, D: 0 }, billsDue: false, pet: { no: 70, nuoc: 70, vs: 80, nang: 80, vui: 70, sach: 70, hp: 100, t: Date.now() }, pantry: { hat: 2, pate: 1, sua_tam: 1, cat_vs: 1 }, home: 'nho', rent: 1500000, intro: 'done', tut: 'done', tutDone: [], isoPos: {}, litter: 0, tools: [], pos: {}, night: false, month: 0, monthPlays: 0, monthIds: [], hocM: 0, incident: null, monthLog: [], xp: 0, stars: {}, lv: {}, best: {}, plays: {}, badges: [], owned: [], placed: [], wear: { head: null, face: null, neck: null }, chests: [], civic: 0, streak: { last: '', n: 0 }, pets: 0, log: [] }; }
 function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (!s || s.v !== 2) return null;
   if (s.money == null && !s.jars) { s.money = (s.fish || 0) * 10000; s.month = 0; s.monthPlays = 0; s.monthLog = []; delete s.fish; } // đổi file lưu cá khô cũ sang VNĐ
   if (!s.jars) { s.wallet = s.money || 0; s.jars = { E: 0, G: 0, D: 0 }; s.billsDue = false; delete s.money; } // ví cũ thành tiền chưa chia
@@ -1334,7 +1337,7 @@ function renderPath() {
   $('pmonth').onclick = () => { if (S.monthPlays >= M.minPlays) newMonth(false); };
   $('path').innerHTML = CH.map((c, ci) => {
     const open = levelOpen(ci), got = c.games.filter(id => S.stars[id] >= 1).length, st = c.games.reduce((a, id) => a + (S.stars[id] || 0), 0), done = got === c.games.length;
-    const state = !open ? '' : done ? (S.chests.includes(c.id) ? 'Hoàn thành' : 'Hoàn thành, rương chờ mở!') : got ? 'Đang chơi' : 'Mới mở';
+    const state = !open ? '' : done ? (S.chests.includes(c.id) ? 'Hoàn thành' : 'Hoàn thành, rương chờ mở!') : S.chests.includes(c.id) ? 'Có bài mới' : got ? 'Đang chơi' : 'Mới mở';
     return `${ci ? '<div class="lvroad" aria-hidden="true"></div>' : ''}<button class="lvcard ${open ? '' : 'lock'}" style="--ring:${c.color}" data-l="${ci}" ${open ? '' : 'aria-disabled="true"'} aria-label="Chương ${ci + 1}: ${esc(c.name)}"><div class="sc">${A.scene(c.art || c.id)}</div>${open ? '' : `<span class="lockbadge">${A.icon.lock(18)} Qua Level ${ci} để mở</span>`}
       <div class="bd"><div class="row1">${GM.levelEmblem(ci + 1, c.color, 40, open)}<span class="sr-only">Chương ${ci + 1}</span><h2 style="font-size:21px;line-height:26px">${esc(c.name)}</h2><span class="lvstate" style="color:${done ? 'var(--success)' : 'var(--muted)'}">${state}</span></div>
       <div class="small muted" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">${esc(c.place)} · ${c.games.length} bài · ${GM.star(16)} ${st}/${c.games.length * 3} <span style="margin-left:auto;display:flex;align-items:center;gap:4px">${GM.chest(30, S.chests.includes(c.id), c.color)}${S.chests.includes(c.id) ? "Đã mở" : "Rương"}</span></div><div class="lvbar" aria-hidden="true"><i style="width:${got / c.games.length * 100}%"></i></div></div></button>`;
@@ -1481,6 +1484,7 @@ function makeApi(id) {
   const me = cur;
   const api = {
     rng, shuffle, sfx, A, esc,
+    passed: S.lv[id] || [], // các cấp đã qua (chỉ bài có nhiều cấp)
     pick: a => a[Math.floor(rng() * a.length)],
     mochi: (o = {}) => mochi({ ...o, wear: { ...D.games[id].wear, ...(o.wear || {}) } }),
     every(ms, f) { const t = setInterval(() => { if (cur !== me) return clearInterval(t); f(); }, ms); me.timers.push(t); return t; },
@@ -1501,9 +1505,10 @@ function makeApi(id) {
 function starsOf(score) { return score >= .95 ? 3 : score >= .75 ? 2 : score >= .5 ? 1 : 0; }
 function finish(id, res, me) {
   if (cur !== me || me.finished) return; me.finished = true;
-  const g = D.games[id], prev = S.stars[id] || 0, s = starsOf(res.score), first = !S.plays[id], wasDone = levelDone(CH.indexOf(chOf(id)));
+  const g = D.games[id], prev = S.stars[id] || 0, s = Math.min(starsOf(res.score), res.maxStars || 3), first = !S.plays[id], wasDone = levelDone(CH.indexOf(chOf(id)));
   S.plays[id] = (S.plays[id] || 0) + 1; S.best[id] = Math.max(S.best[id] || 0, res.score);
   const newStars = Math.max(0, s - prev); S.stars[id] = Math.max(prev, s);
+  if (res.level && s && !(S.lv[id] || []).includes(res.level)) S.lv[id] = [...(S.lv[id] || []), res.level].sort();
   let xp = newStars * 25 + 5;
   // Quà: qua trạm lần đầu hoặc lên sao thì chắc chắn có; chơi lại không lên sao thì hên xui. Không có tiền thưởng.
   let gift = null;
@@ -1517,9 +1522,10 @@ function finish(id, res, me) {
   log('ket_qua', { id, score: Math.round(res.score * 100) / 100, stars: s, mistakes: me.mistakes.length, detail: res.detail, gift: gift && gift.it ? gift.it.id : null });
   save(); hud(); const lvUp = level() > lvBefore;
   s ? sfx.win() : sfx.bad();
-  const msg = s === 3 ? 'Hoàn hảo! Mochi tự hào về bạn.' : s === 2 ? 'Giỏi lắm! Thêm chút nữa là 3 sao.' : s === 1 ? 'Qua trạm rồi! Đọc phần nhìn lại để lên sao nhé.' : 'Chưa qua trạm, nhưng không sao: thử sai là cách học nhanh nhất!';
-  const lc = chOf(id), lci = CH.indexOf(lc), justDone = !wasDone && levelDone(lci), nxIn = lc.games[lc.games.indexOf(id) + 1];
+  const msg = s && s === res.maxStars && s < 3 ? `Qua cấp ${res.level}! Đây là số sao cao nhất của cấp này, chơi cấp sau để lên sao.` : s === 3 ? 'Hoàn hảo! Mochi tự hào về bạn.' : s === 2 ? 'Giỏi lắm! Thêm chút nữa là 3 sao.' : s === 1 ? 'Qua trạm rồi! Đọc phần nhìn lại để lên sao nhé.' : 'Chưa qua trạm, nhưng không sao: thử sai là cách học nhanh nhất!';
+  const lc = chOf(id), lci = CH.indexOf(lc), justDone = !wasDone && levelDone(lci) && !S.chests.includes(lc.id), nxIn = lc.games[lc.games.indexOf(id) + 1];
   modal(`<div style="display:grid;justify-items:center;text-align:center;gap:4px"><div style="width:min(320px,100%)">${GM.ribbon(s ? 'Qua trạm!' : 'Thử lại nhé', s === 3 ? '#e59a4a' : s ? '#3f7f58' : '#c9766f', 320)}</div><h2 class="sr-only">${s ? 'Qua trạm!' : 'Thử lại nhé'}</h2><div style="width:120px">${mochi({ mood: s ? 'love' : 'sad', size: 120, wear: D.games[id].wear })}</div><div class="bigstars">${[1, 2, 3].map(i => `<span style="animation-delay:${i * .15}s">${GM.star(i === 2 ? 64 : 52, i <= s)}</span>`).join('')}</div><p style="margin:4px 0">${msg} Đúng ${Math.round(res.score * 100)}%.</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">${GM.reward(GM.gem(26), '+' + xp + ' XP', '#e6f6f2')}${res.civic ? GM.reward(GM.star(24), '+' + res.civic + ' Văn Minh', '#eef4ff') : ''}</div>${badge || lvUp ? `<div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:10px">${badge ? `<div style="display:grid;justify-items:center;gap:2px">${GM.badge(id, g.area, true, 76, A.gicon)}<b class="small">Huy hiệu mới: ${esc(g.badge)}</b></div>` : ''}${lvUp ? `<div style="display:grid;justify-items:center;gap:2px">${GM.rank(level(), 76)}<b class="small">Danh hiệu mới: ${esc(D.levels[level()].name)}</b></div>` : ''}</div>` : ''}<div></div></div>
+   ${res.criteria ? `<ul class="crit" aria-label="Kết quả theo tiêu chí">${res.criteria.map(c => `<li><b>${esc(c.name)}</b><span>${esc(c.text)}</span><i aria-hidden="true"><i style="width:${Math.round(c.v * 100)}%"></i></i></li>`).join('')}</ul>` : ''}
    ${giftCard(gift)}
    <h3 style="margin-top:14px">Nhìn lại</h3><ul class="review">${(res.review || []).map(r => `<li><span class="t" style="background:${r.ok ? 'var(--emer)' : 'var(--red)'}">${r.ok ? (r.okL || 'Đúng') : (r.noL || 'Chưa đúng')}</span><div>${esc(r.t)}${r.why ? `<small>${esc(r.why)}</small>` : ''}</div></li>`).join('')}</ul>
    <div class="rowb"><button class="btn" id="fa">Chơi lại</button>${justDone ? `<button class="btn go" id="fd">Hoàn thành chương ${esc(lc.name)}! Nhận rương</button>` : nxIn && s ? `<button class="btn" id="fb">Về chương ${esc(lc.name)}</button><button class="btn go" id="fn">Bài tiếp: ${esc(D.games[nxIn].name)}</button>` : `<button class="btn go" id="fb">Về chương ${esc(lc.name)}</button>`}</div>`);
@@ -1623,7 +1629,7 @@ const INTRO = {
         <div class="jmini">${JARS.map(J => `<span style="--c:${JC[J.id]}">${window.HOME.jar(J.id, S.jars[J.id] / 2000000, 34)}<b>${vnd(S.jars[J.id])}</b><small>${J.short}</small></span>`).join('')}</div>
         ${miss ? `<p class="small" style="margin:6px 0 0;color:#8a4c14"><b>Mẹo:</b> ${esc(miss.why)}</p>` : ''}</div></div>
       <ol class="iloop">
-        <li><div class="lic">${A.gicon('vali', 52)}</div><b>Học bài kỹ năng</b><small>13 bài trong 3 chương: Đời sống, Sức khỏe, Di chuyển. Làm sai có phần Nhìn lại giải thích.</small></li>
+        <li><div class="lic">${A.gicon('vali', 52)}</div><b>Học bài kỹ năng</b><small>${ORDER.length} bài trong ${CH.length} chương: Đời sống, Sức khỏe, Di chuyển. Làm sai có phần Nhìn lại giải thích.</small></li>
         <li><div class="lic">${GM.chest(52, true, '#f2a97e')}</div><b>Nhận quà đồ</b><small>Nội thất, trang phục. Càng nhiều sao càng dễ ra đồ hiếm.</small></li>
         <li><div class="lic">${A.cat({ mood: 'love', size: 52 })}</div><b>Chăm Mochi, trang trí nhà</b><small>Mua đồ bằng đúng quỹ. Qua 3 trạm để nhận chu cấp tháng sau.</small></li>
       </ol>

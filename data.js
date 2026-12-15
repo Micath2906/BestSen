@@ -1,12 +1,12 @@
 // PROTOTYPE - NOT FOR PRODUCTION
-// Nội dung: lộ trình, 14 minigame, cẩm nang, cửa hàng, cấp độ. Kiến thức có cờ can_tham_dinh cần chuyên gia duyệt.
+// Nội dung: lộ trình, các minigame, cẩm nang, cửa hàng, cấp độ. Kiến thức có cờ can_tham_dinh cần chuyên gia duyệt.
 window.DATA = {
 // Lộ trình theo đúng hành trình của tân sinh viên: chuẩn bị → tìm trọ → đi lại → đi làm thêm → khi ốm
 chapters: [
   // 3 chương. art: cảnh nền dùng lại từ levels.js. spots: vị trí % của từng bài trên lộ trình (theo thứ tự).
   { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú và sắp lịch sinh hoạt.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24'], chest: 'den_day', spots: { vali: [13, 76], can_3_hu: [31, 50], hop_dong: [50, 74], vneid: [69, 48], gio_24: [87, 72] }, mochi: [5, 90] },
   { id: 'sk', art: 'c5', name: 'Sức khỏe', place: 'Bệnh viện', intro: 'Bạn cùng phòng bị sốt. Sơ cứu đúng cách, chọn đúng khoa và khám BHYT không bị mắng.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt'], chest: 'vuong_mien', spots: { bac_si: [20, 74], chuyen_khoa: [50, 50], bhyt: [80, 74] }, mochi: [6, 90] },
-  { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe và bình tĩnh khi va chạm.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham'], chest: 'mu_bao_hiem', spots: { lap_route: [12, 74], cong_tau: [30, 48], khoang_tau: [50, 72], xe_may: [70, 46], va_cham: [88, 70] }, mochi: [4, 90] },
+  { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe, bình tĩnh khi va chạm và tự lên lịch cho một ngày nhiều điểm đến.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham', 'toi_uu_lich'], chest: 'mu_bao_hiem', spots: { lap_route: [12, 74], cong_tau: [30, 48], khoang_tau: [50, 72], xe_may: [70, 46], va_cham: [88, 70], toi_uu_lich: [88, 36] }, mochi: [4, 90] },
 ],
 games: {
   vali: { name: 'Vali Lên Phố', area: 'Sức khỏe & An sinh', verb: 'Ghép chữ + xếp lưới', badge: 'Sen Gói Ghém Thần Tốc', wear: { neck: 'khan' } },
@@ -19,6 +19,7 @@ games: {
   khoang_tau: { name: 'Khoang Tàu Văn Minh', area: 'Di chuyển & Giao thông', verb: 'Phản xạ nhanh', badge: 'Perfect Civic Sen', wear: {} },
   xe_may: { name: 'Bắt Bệnh Xe Máy', area: 'Tài chính & Đời sống', verb: 'Soi điểm hỏng', badge: 'Thợ Máy Tập Sự', wear: { face: 'kinh_bao_ho' } },
   va_cham: { name: 'Hiện Trường Va Chạm', area: 'Pháp lý & An toàn', verb: 'Xếp chuỗi hành động', badge: 'Sen Bình Tĩnh', wear: { head: 'mu_bao_hiem' } },
+  toi_uu_lich: { name: 'Tối Ưu Hành Trình', area: 'Di chuyển & Giao thông', verb: 'Xếp lịch nhiều điểm đến', badge: 'Nhà Hoạch Định Hành Trình', wear: {} },
   bac_si: { name: 'Bác Sĩ Mèo Tập Sự', area: 'Sức khỏe & An sinh', verb: 'Đo nhiệt + chọn đồ', badge: 'Bác Sĩ Phụ Tận Tâm', wear: { head: 'mu_bac_si' } },
   chuyen_khoa: { name: 'Chuyên Khoa Chuẩn Xác', area: 'Sức khỏe & An sinh', verb: 'Kéo vào đúng khoa', badge: 'La Bàn Bệnh Viện', wear: {} },
   bhyt: { name: '6 Bước Khám BHYT', area: 'Sức khỏe & An sinh', verb: 'Xếp thứ tự', badge: 'Sen Không Bị Mắng', wear: {} },
@@ -149,6 +150,13 @@ handbook: {
     'Chụp ảnh toàn cảnh, vị trí xe và biển số trước khi di chuyển xe.',
     'Thỏa thuận bình tĩnh; không thống nhất được thì gọi Cảnh sát giao thông (113).',
     'Không bỏ chạy khỏi hiện trường.'] },
+  toi_uu_lich: { can_tham_dinh: true, tips: [
+    'Ghi các giờ hẹn cố định trước, rồi mới xếp những việc có khung giờ mở cửa vào chỗ trống.',
+    'Nơi làm giấy tờ thường nghỉ trưa: xem giờ làm việc trước khi đi.',
+    'Chừa khoảng 15 phút đệm trước giờ hẹn quan trọng; giờ cao điểm thì chừa nhiều hơn.',
+    'Nhanh nhất không phải lúc nào cũng hợp lý nhất: trả thêm tiền khi nó cứu được một giờ hẹn.',
+    'Mưa lớn: ưu tiên phương tiện có mái che, hoặc chờ ở nơi an toàn. Không chạy nhanh để bù giờ.',
+    'Biết sắp trễ thì nhắn trước cho người hẹn. Giờ và giá trong game là số liệu mô phỏng.'] },
   bac_si: { can_tham_dinh: true, tips: [
     'Đo nhiệt độ trước khi kết luận. Từ khoảng 39°C trở lên là sốt cao.',
     'Hạ sốt: lau người bằng khăn ấm (nách, bẹn), mặc thoáng, uống đủ nước hoặc Oresol pha đúng hướng dẫn.',
