@@ -3,10 +3,10 @@
 window.DATA = {
 // Lộ trình theo đúng hành trình của tân sinh viên: chuẩn bị → tìm trọ → đi lại → đi làm thêm → khi ốm
 chapters: [
-  { id: 'c1', name: 'Chuẩn bị lên phố', place: 'Quê nhà', intro: 'Ngày mai lên Sài Gòn nhập học! Gói vali và tính tiền cho tháng đầu.', color: '#f2a97e', games: ['vali', 'can_3_hu'], chest: 'mu_len', spots: { vali: [30, 79], can_3_hu: [60, 58] }, mochi: [45, 86] },
-  { id: 'c2', name: 'Ổn định chỗ ở', place: 'Phòng trọ mới', intro: 'Tìm được phòng rồi. Soi hợp đồng, khai báo tạm trú và sắp lịch sinh hoạt.', color: '#9cc9a8', games: ['hop_dong', 'vneid', 'gio_24'], chest: 'den_day', spots: { hop_dong: [21, 48], vneid: [79, 66], gio_24: [86, 14] }, mochi: [52, 86] },
-  { id: 'c3', name: 'Đi lại trong thành phố', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe và bình tĩnh khi va chạm.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham'], chest: 'mu_bao_hiem', spots: { lap_route: [14, 52], cong_tau: [37, 50], khoang_tau: [60, 82], xe_may: [79, 56], va_cham: [91, 86] }, mochi: [24, 88] },
-  { id: 'c5', name: 'Khi ốm đau', place: 'Bệnh viện', intro: 'Mochi bị sốt. Sơ cứu đúng cách, chọn đúng khoa và khám BHYT không bị mắng.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt'], chest: 'vuong_mien', spots: { bac_si: [50, 50], chuyen_khoa: [83, 53], bhyt: [13, 50] }, mochi: [32, 88] },
+  // 3 chương. art: cảnh nền dùng lại từ levels.js. spots: vị trí % của từng bài trên lộ trình (theo thứ tự).
+  { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú và sắp lịch sinh hoạt.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24'], chest: 'den_day', spots: { vali: [13, 76], can_3_hu: [31, 50], hop_dong: [50, 74], vneid: [69, 48], gio_24: [87, 72] }, mochi: [5, 90] },
+  { id: 'sk', art: 'c5', name: 'Sức khỏe', place: 'Bệnh viện', intro: 'Bạn cùng phòng bị sốt. Sơ cứu đúng cách, chọn đúng khoa và khám BHYT không bị mắng.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt'], chest: 'vuong_mien', spots: { bac_si: [20, 74], chuyen_khoa: [50, 50], bhyt: [80, 74] }, mochi: [6, 90] },
+  { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe và bình tĩnh khi va chạm.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham'], chest: 'mu_bao_hiem', spots: { lap_route: [12, 74], cong_tau: [30, 48], khoang_tau: [50, 72], xe_may: [70, 46], va_cham: [88, 70] }, mochi: [4, 90] },
 ],
 games: {
   vali: { name: 'Vali Lên Phố', area: 'Sức khỏe & An sinh', verb: 'Ghép chữ + xếp lưới', badge: 'Sen Gói Ghém Thần Tốc', wear: { neck: 'khan' } },
@@ -19,7 +19,7 @@ games: {
   khoang_tau: { name: 'Khoang Tàu Văn Minh', area: 'Di chuyển & Giao thông', verb: 'Phản xạ nhanh', badge: 'Perfect Civic Sen', wear: {} },
   xe_may: { name: 'Bắt Bệnh Xe Máy', area: 'Tài chính & Đời sống', verb: 'Soi điểm hỏng', badge: 'Thợ Máy Tập Sự', wear: { face: 'kinh_bao_ho' } },
   va_cham: { name: 'Hiện Trường Va Chạm', area: 'Pháp lý & An toàn', verb: 'Xếp chuỗi hành động', badge: 'Sen Bình Tĩnh', wear: { head: 'mu_bao_hiem' } },
-  bac_si: { name: 'Bác Sĩ Mèo Tập Sự', area: 'Sức khỏe & An sinh', verb: 'Đo nhiệt + chọn đồ', badge: 'Bác Sĩ Riêng Của Mochi', wear: { head: 'mu_bac_si' } },
+  bac_si: { name: 'Bác Sĩ Mèo Tập Sự', area: 'Sức khỏe & An sinh', verb: 'Đo nhiệt + chọn đồ', badge: 'Bác Sĩ Phụ Tận Tâm', wear: { head: 'mu_bac_si' } },
   chuyen_khoa: { name: 'Chuyên Khoa Chuẩn Xác', area: 'Sức khỏe & An sinh', verb: 'Kéo vào đúng khoa', badge: 'La Bàn Bệnh Viện', wear: {} },
   bhyt: { name: '6 Bước Khám BHYT', area: 'Sức khỏe & An sinh', verb: 'Xếp thứ tự', badge: 'Sen Không Bị Mắng', wear: {} },
 },
@@ -31,11 +31,29 @@ money: {
     { id: 'G', name: 'Quỹ Nhu cầu cá nhân', short: 'Cá nhân', pct: 30, use: 'Quần áo, đồ trang trí, đồ chơi, đi chơi' },
     { id: 'D', name: 'Quỹ Phòng hộ', short: 'Phòng hộ', pct: 20, use: 'Khám thú y, ốm đau, sự cố bất ngờ' },
   ],
-  bills: [['Tiền phòng trọ', 1800000], ['Điện nước', 200000]], // trả từ Quỹ Thiết yếu ngay khi chia tiền tháng mới (số liệu game, không phải giá thật)
-  minPlays: 3, // số trạm phải học trong tháng mới được sang tháng sau
-  perStar: 100000, play: 30000, tryPlay: 10000, chest: 300000,
+  // Chi phí cố định trả từ Quỹ Thiết yếu ngay khi chia tiền tháng mới (số liệu game, không phải giá thật): tiền nhà + điện nước + ăn uống, đi lại của Sen
+  power: 200000, living: 1000000,
+  minPlays: 3, // số trạm KHÁC NHAU phải học trong tháng mới được sang tháng sau (chơi lại 1 trạm nhiều lần chỉ tính 1)
+  // Trạm học không thưởng tiền: chỉ tặng quà nội thất/trang phục. Tiền chỉ đến từ chu cấp mỗi tháng.
+  giftReplay: 0.35, // chơi lại mà không lên sao: 35% có quà
+  moveFeeD: 0.1, // rút từ Quỹ Phòng hộ sang quỹ khác mất phí 10% (phí phá quỹ, minh họa)
+  incidentChance: 0.4, // mỗi tháng (từ tháng 2) có 40% xảy ra một sự cố, trả từ Quỹ Phòng hộ
   vet: 200000, // khám thú y, rút từ Quỹ Phòng hộ
 },
+// Độ hiếm của quà. odds[sao] = % ra Thường / Hiếm / Quý / Huyền thoại. 3 sao ra đồ hiếm nhiều hơn.
+rarity: [
+  { name: 'Thường', color: '#55703f' }, { name: 'Hiếm', color: '#2b6ea9' },
+  { name: 'Quý', color: '#8a4bbd' }, { name: 'Huyền thoại', color: '#8f5a00' },
+],
+giftOdds: { 1: [75, 20, 5, 0], 2: [55, 30, 13, 2], 3: [30, 38, 24, 8] },
+// Sự cố bất ngờ trả từ Quỹ Phòng hộ (số liệu minh họa trong game, không phải giá thật)
+incidents: [
+  { id: 'meo_dau', name: 'Mochi bị đau bụng, phải đưa đi khám thú y', amt: 250000 },
+  { id: 'thung_lop', name: 'Xe bị thủng săm giữa đường, phải vá', amt: 60000 },
+  { id: 'vo_man', name: 'Điện thoại rơi vỡ màn hình', amt: 450000 },
+  { id: 'sac_laptop', name: 'Sạc laptop hỏng, phải mua cái mới', amt: 300000 },
+  { id: 'mat_vi', name: 'Làm rơi ví, phải mua ví mới và làm lại thẻ', amt: 150000 },
+],
 // Nuôi boss: đồ ăn và đồ chăm sóc. no/vui/sach là điểm cộng thêm (thang 100). Giá là số liệu trong game.
 food: [
   { id: 'hat', name: 'Hạt khô', price: 40000, no: 30, vui: 2, jar: 'E', note: 'No lâu, rẻ' },
@@ -55,26 +73,26 @@ care: [
   { id: 'can_cau', name: 'Cần câu mèo', price: 45000, jar: 'G', note: 'Đồ chơi dùng mãi', keep: true },
 ],
 levels: [
-  { xp: 0, name: 'Tân Sen' }, { xp: 120, name: 'Sen Tập Sự' }, { xp: 300, name: 'Sen Tự Lập' },
-  { xp: 520, name: 'Sen Lão Luyện' }, { xp: 760, name: 'Thổ Địa Sài Gòn' },
+  { xp: 0, name: 'Tân Sen' }, { xp: 150, name: 'Sen Tập Sự' }, { xp: 400, name: 'Sen Tự Lập' },
+  { xp: 700, name: 'Sen Lão Luyện' }, { xp: 1000, name: 'Thổ Địa Sài Gòn' },
 ],
 shop: [
-  { id: 'mu_len', name: 'Mũ len', slot: 'head', price: 120000 },
-  { id: 'mu_bao_hiem', name: 'Mũ bảo hiểm', slot: 'head', price: 250000 },
-  { id: 'mu_phi_hanh', name: 'Mũ phi hành gia', slot: 'head', price: 450000 },
-  { id: 'vuong_mien', name: 'Vương miện', slot: 'head', price: 900000 },
-  { id: 'kinh_ram', name: 'Kính râm', slot: 'face', price: 150000 },
-  { id: 'khan', name: 'Khăn choàng', slot: 'neck', price: 120000 },
-  { id: 'no_hong', name: 'Nơ hồng', slot: 'neck', price: 60000 },
-  { id: 'ao_mua', name: 'Áo mưa', slot: 'neck', price: 80000 },
-  { id: 'den_day', name: 'Đèn dây', slot: 'room', price: 150000 },
-  { id: 'tham_len', name: 'Thảm len', slot: 'room', price: 250000 },
-  { id: 'cay_xanh', name: 'Chậu cây', slot: 'room', price: 100000 },
-  { id: 'ke_sach', name: 'Kệ sách', slot: 'room', price: 400000 },
-  { id: 'thap_cao', name: 'Tháp cào móng', slot: 'room', price: 350000 },
-  { id: 'tranh', name: 'Tranh treo tường', slot: 'room', price: 120000 },
-  { id: 'dem_ngoi', name: 'Đệm ngồi', slot: 'room', price: 90000 },
-  { id: 'den_ngu', name: 'Đèn ngủ', slot: 'room', price: 130000 },
+  { id: 'mu_len', name: 'Mũ len', slot: 'head', price: 120000, rar: 0 },
+  { id: 'mu_bao_hiem', name: 'Mũ bảo hiểm', slot: 'head', price: 250000, rar: 1 },
+  { id: 'mu_phi_hanh', name: 'Mũ phi hành gia', slot: 'head', price: 450000, rar: 2 },
+  { id: 'vuong_mien', name: 'Vương miện', slot: 'head', price: 900000, rar: 3 },
+  { id: 'kinh_ram', name: 'Kính râm', slot: 'face', price: 150000, rar: 1 },
+  { id: 'khan', name: 'Khăn choàng', slot: 'neck', price: 120000, rar: 0 },
+  { id: 'no_hong', name: 'Nơ hồng', slot: 'neck', price: 60000, rar: 0 },
+  { id: 'ao_mua', name: 'Áo mưa', slot: 'neck', price: 80000, rar: 0 },
+  { id: 'den_day', name: 'Đèn dây', slot: 'room', price: 150000, rar: 1 },
+  { id: 'tham_len', name: 'Thảm len', slot: 'room', price: 250000, rar: 1 },
+  { id: 'cay_xanh', name: 'Chậu cây', slot: 'room', price: 100000, rar: 0 },
+  { id: 'ke_sach', name: 'Kệ sách', slot: 'room', price: 400000, rar: 2 },
+  { id: 'thap_cao', name: 'Tháp cào móng', slot: 'room', price: 350000, rar: 2 },
+  { id: 'tranh', name: 'Tranh treo tường', slot: 'room', price: 120000, rar: 0 },
+  { id: 'dem_ngoi', name: 'Đệm ngồi', slot: 'room', price: 90000, rar: 0 },
+  { id: 'den_ngu', name: 'Đèn ngủ', slot: 'room', price: 130000, rar: 0 },
 ],
 
 // Cẩm nang mở 100%: mỗi game một trang, xem được mọi lúc
@@ -136,7 +154,8 @@ handbook: {
     'Hạ sốt: lau người bằng khăn ấm (nách, bẹn), mặc thoáng, uống đủ nước hoặc Oresol pha đúng hướng dẫn.',
     'Thuốc hạ sốt như Paracetamol: đọc nhãn, hỏi dược sĩ về liều. Không tự dùng kháng sinh.',
     'Không chườm đá lạnh: gây co mạch, run, khó hạ sốt.',
-    'Gọi 115 hoặc đi khám nếu lơ mơ, co giật, khó thở, hoặc sốt không giảm.'] },
+    'Gọi 115 hoặc đi khám nếu lơ mơ, co giật, khó thở, hoặc sốt không giảm.',
+    'Thuốc của người không cho thú cưng uống: Paracetamol rất độc với mèo. Thú cưng ốm thì đưa đi thú y.'] },
   chuyen_khoa: { can_tham_dinh: true, tips: [
     'Đau dữ dội, khó thở, ngất, đau ngực: đến khoa Cấp cứu ngay hoặc gọi 115.',
     'Ngứa, nổi mẩn: Da liễu. Đau họng, nghẹt mũi, đau tai: Tai Mũi Họng.',

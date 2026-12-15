@@ -506,10 +506,11 @@ G.xe_may = (st, api) => {
     api.loop(dt => { if (hold) { p += dt / 1.2; if (Math.random() < .2) api.sfx.tap(); } $('fp', st) && ($('fp', st).style.width = Math.min(100, p * 100) + '%'); if (p >= 1) { done[f.id] = first ? 1 : .5; api.sfx.good(); bike(); $('pn', st).innerHTML = `<p><b>Sửa xong ${api.esc(f.part)}!</b></p>`; if (Object.keys(done).length === 4) api.later(600, scam); return false; } });
   }
   function scam() {
-    $('pn', st).innerHTML = `<div class="row"><div style="width:90px">${api.A.dog({ size: 90, mood: 'idle' })}</div><div style="flex:1;background:#fff2c9;border:3px solid ${L};border-radius:16px;padding:10px;font-weight:800">Thợ sửa xe: "Xe em hỏng nặng lắm, phải thay cả lốc máy 2 triệu!"</div></div><div style="display:grid;gap:8px;margin-top:12px"><button class="btn" id="sa">Dạ vâng, thay ngay giúp em</button><button class="btn green" id="sb">Dạ không, em vừa kiểm tra: chỉ chùng sên thôi, anh tăng sên giúp em</button></div>`;
-    let ok = null; $('sa', st).onclick = () => { ok = false; api.oops('Mất 2 triệu oan! Biết bệnh xe giúp bạn không bị "bắt bệnh láo".', 'cry', 2200); api.later(2300, end); };
+    $('pn', st).innerHTML = `<div class="row"><div style="width:90px">${api.A.dog({ size: 90, mood: 'idle' })}</div><div style="flex:1;background:#fff2c9;border:3px solid ${L};border-radius:16px;padding:10px;font-weight:800">Thợ sửa xe: "Xe em hỏng nặng lắm, phải thay cả lốc máy 2 triệu!"</div></div><div style="display:grid;gap:8px;margin-top:12px" id="sopt"></div>`;
+    api.shuffle(['<button class="btn" id="sa">Dạ vâng, thay ngay giúp em</button>', '<button class="btn" id="sb">Dạ không, em vừa kiểm tra: chỉ chùng sên thôi, anh tăng sên giúp em</button>']).forEach(h => $('sopt', st).insertAdjacentHTML('beforeend', h));
+    let ok = null; $('sa', st).onclick = () => { ok = false; api.oops('Mất 2 triệu oan! Xử lý sau sự cố: xin hóa đơn ghi rõ phụ tùng, đòi lại phụ tùng cũ, hỏi giá tiệm khác, phản ánh tới đường dây nóng bảo vệ người tiêu dùng nếu bị ép giá.', 'cry', 4200); api.later(2300, end); };
     $('sb', st).onclick = () => { ok = true; api.yay('Thợ cười trừ, tăng sên giúp bạn. Tiết kiệm 2 triệu!'); api.later(800, end); };
-    function end() { const s = Object.values(done).reduce((a, b) => a + b, 0) / 4; api.done({ score: Math.max(0, s * .8 + (ok ? .2 : 0)), detail: { done, wrong, scam: ok }, review: F.map(f => review(done[f.id] === 1, f.part + ': ' + f.fix[0], f.sym, 'Chọn nhầm lần đầu')).concat([review(ok, 'Không bị tiệm sửa xe "bắt bệnh láo"', 'Hỏi rõ, xem tận mắt, có thể hỏi thêm tiệm khác.', 'Mất tiền oan')]) }); }
+    function end() { const s = Object.values(done).reduce((a, b) => a + b, 0) / 4; api.done({ score: Math.max(0, s * .8 + (ok ? .2 : 0)), detail: { done, wrong, scam: ok }, review: F.map(f => review(done[f.id] === 1, f.part + ': ' + f.fix[0], f.sym, 'Chọn nhầm lần đầu')).concat([review(ok, 'Không bị tiệm sửa xe "bắt bệnh láo"', 'Hỏi rõ, xem tận mắt, có thể hỏi thêm tiệm khác.', 'Mất tiền oan')].concat(ok ? [] : [review(false, 'Nếu đã lỡ trả tiền: xin hóa đơn ghi rõ phụ tùng, giữ lại phụ tùng cũ, hỏi giá tiệm khác, rồi phản ánh tới cơ quan bảo vệ người tiêu dùng', 'Giữ bằng chứng càng sớm càng dễ đòi lại quyền lợi.', 'Xử lý sau sự cố')])) }); }
   }
   bike();
 };
@@ -519,9 +520,9 @@ G.xe_may = (st, api) => {
 // =====================================================================================
 G.va_cham = (st, api) => {
   const good = [
-    { t: 'Dựng xe vào lề, bật đèn cảnh báo', why: 'Tránh để xảy ra tai nạn thứ hai.' },
+    { t: 'Dừng lại, bật đèn cảnh báo, người đứng vào lề', why: 'Tránh để xảy ra tai nạn thứ hai. Chưa vội dời xe.' },
     { t: 'Hỏi thăm sức khỏe người va chạm', why: 'Có người bị thương thì gọi 115 ngay.' },
-    { t: 'Chụp ảnh toàn cảnh hiện trường và biển số', why: 'Làm bằng chứng trước khi di chuyển xe.' },
+    { t: 'Chụp ảnh hiện trường và biển số, rồi mới dời xe vào lề', why: 'Ảnh là bằng chứng nên chụp trước khi dời xe. Nếu xe chắn đường nguy hiểm thì an toàn là ưu tiên.' },
     { t: 'Thỏa thuận bồi thường bình tĩnh, không xong thì gọi CSGT', why: 'Không to tiếng, không tự xử.' },
   ];
   const bad = [{ t: 'Phóng xe đi luôn cho nhanh', why: 'Bỏ chạy khỏi hiện trường là vi phạm pháp luật.' }, { t: 'Lớn tiếng đổ lỗi cho bạn kia', why: 'Căng thẳng chỉ làm mọi chuyện tệ hơn.' }, { t: 'Đứng giữa đường để chụp ảnh cho rõ', why: 'Rất nguy hiểm, xe khác có thể đâm vào.' }, { t: 'Dúi tiền cho xong rồi đi, không ghi lại gì', why: 'Không có bằng chứng, dễ bị đòi thêm sau đó.' }];
@@ -529,9 +530,9 @@ G.va_cham = (st, api) => {
   st.innerHTML = `<div class="sw"><div class="hint">Mochi vừa quẹt nhẹ xe Bạn Gấu. Chạm lần lượt <b>4 hành động đúng theo thứ tự</b>.</div><div class="box" id="sc" style="padding:0;overflow:hidden"></div><div id="cards" style="display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-top:12px"></div><div class="row" id="done" style="margin-top:10px"></div></div>`;
   function scene() {
     let s = `<svg viewBox="0 0 600 240" style="width:100%;display:block"><rect width="600" height="240" fill="#eaf6e6"/><rect y="120" width="600" height="120" fill="#8a8f99"/><path d="M0 180 H600" stroke="#fff" stroke-width="5" stroke-dasharray="30 20"/><rect y="112" width="600" height="10" fill="#c9b9a2"/>`;
-    const sx = step >= 1 ? 0 : 1, y = step >= 1 ? 96 : 150;
-    s += `<g transform="translate(${step >= 1 ? 120 : 230} ${y})"><circle cx="10" cy="30" r="14" fill="#6b625b" stroke="${L}" stroke-width="3"/><circle cx="70" cy="30" r="14" fill="#6b625b" stroke="${L}" stroke-width="3"/><path d="M10 30 Q30 0 70 6 L70 30" fill="#f0a3a8" stroke="${L}" stroke-width="3"/>${step >= 1 ? `<circle cx="76" cy="8" r="6" fill="#ffd34d" stroke="${L}" stroke-width="2"><animate attributeName="opacity" values="1;.2;1" dur=".7s" repeatCount="indefinite"/></circle>` : ''}</g>`;
-    s += `<g transform="translate(${step >= 1 ? 380 : 320} ${y})"><circle cx="10" cy="30" r="14" fill="#6b625b" stroke="${L}" stroke-width="3"/><circle cx="70" cy="30" r="14" fill="#6b625b" stroke="${L}" stroke-width="3"/><path d="M10 30 Q30 0 70 6 L70 30" fill="#9ad0f5" stroke="${L}" stroke-width="3"/></g>`;
+    const sx = step >= 3 ? 0 : 1, y = step >= 3 ? 96 : 150;
+    s += `<g transform="translate(${step >= 3 ? 120 : 230} ${y})"><circle cx="10" cy="30" r="14" fill="#6b625b" stroke="${L}" stroke-width="3"/><circle cx="70" cy="30" r="14" fill="#6b625b" stroke="${L}" stroke-width="3"/><path d="M10 30 Q30 0 70 6 L70 30" fill="#f0a3a8" stroke="${L}" stroke-width="3"/>${step >= 1 ? `<circle cx="76" cy="8" r="6" fill="#ffd34d" stroke="${L}" stroke-width="2"><animate attributeName="opacity" values="1;.2;1" dur=".7s" repeatCount="indefinite"/></circle>` : ''}</g>`;
+    s += `<g transform="translate(${step >= 3 ? 380 : 320} ${y})"><circle cx="10" cy="30" r="14" fill="#6b625b" stroke="${L}" stroke-width="3"/><circle cx="70" cy="30" r="14" fill="#6b625b" stroke="${L}" stroke-width="3"/><path d="M10 30 Q30 0 70 6 L70 30" fill="#9ad0f5" stroke="${L}" stroke-width="3"/></g>`;
     s += `<g transform="translate(220 20)">${api.mochi({ size: 110, mood: step >= 4 ? 'happy' : 'shock' }).replace('<svg', '<svg x="0" y="0"')}</g><g transform="translate(300 20)">${api.A.bear({ size: 110, mood: step >= 2 ? 'happy' : 'sad' }).replace('<svg', '<svg x="0" y="0"')}</g>`;
     if (step >= 2) s += `<g transform="translate(150 20)"><rect width="110" height="34" rx="14" fill="#fff" stroke="${L}" stroke-width="3"/><text x="55" y="22" text-anchor="middle" font-size="12" font-weight="800" fill="${L}">Bạn có sao không?</text></g>`;
     if (step >= 3) s += `<g transform="translate(470 30)"><rect width="60" height="40" rx="8" fill="#6b625b" stroke="${L}" stroke-width="3"/><circle cx="30" cy="20" r="11" fill="#9ad0f5" stroke="#fff" stroke-width="3"/><circle cx="30" cy="20" r="30" fill="#fff" opacity=".35"/></g>`;
@@ -545,7 +546,7 @@ G.va_cham = (st, api) => {
   }
   function pick(c) {
     if (c.i === step) { step++; api.sfx.good(); scene(); cards(); if (step === 4) api.later(900, () => api.done({ score: Math.max(0, 1 - wrong * .15), detail: { wrong }, review: good.map((g, i) => review(true, `${i + 1}. ${g.t}`, g.why)).concat([review(wrong === 0, 'Không chọn hành động sai', 'Không bỏ chạy, không to tiếng, không đứng giữa đường.', wrong + ' lần sai')]) })); }
-    else if (c.i != null) { wrong++; api.oops('Đúng việc nhưng chưa đúng lúc! An toàn trước tiên: dựng xe vào lề, bật đèn cảnh báo.', 'shock', 1800); }
+    else if (c.i != null) { wrong++; api.oops('Đúng việc nhưng chưa đúng lúc! An toàn trước tiên: dừng lại, bật đèn cảnh báo, đứng vào lề.', 'shock', 1800); }
     else { wrong++; api.oops(c.why, 'cry', 1800); }
   }
   scene(); cards();
@@ -556,29 +557,30 @@ G.va_cham = (st, api) => {
 // =====================================================================================
 G.bac_si = (st, api) => {
   let wrong = 0, concl = true;
-  st.innerHTML = `<div class="sw"><div class="hint">Lượt 1 · Khám sơ bộ: kéo nhiệt kế vào nách Mochi.</div><div class="col2"><div class="box" style="display:grid;justify-items:center;position:relative"><div id="pt" style="width:200px">${api.A.cat({ mood: 'sad', size: 200 })}</div><div id="arm" style="position:absolute;left:calc(50% + 40px);top:150px;width:60px;height:50px;border-radius:50%"></div><div id="rd" class="chip" style="margin-top:6px">Nhiệt độ: ?</div></div><div id="rt"></div></div></div>`;
+  st.innerHTML = `<div class="sw"><div class="hint">Lượt 1 · Bạn Gấu cùng phòng bị sốt, Mochi làm bác sĩ phụ. Kéo nhiệt kế vào nách Bạn Gấu.</div><div class="col2"><div class="box" style="display:grid;justify-items:center;position:relative"><div id="pt" style="width:200px">${api.A.bear({ mood: 'sad', size: 200 })}</div><div id="arm" style="position:absolute;left:calc(50% + 40px);top:150px;width:60px;height:50px;border-radius:50%"></div><div id="rd" class="chip" style="margin-top:6px">Nhiệt độ: ?</div></div><div id="rt"></div></div></div>`;
   const d = api.dnd();
   const th = el(`<div><svg viewBox="0 0 20 60" width="20" height="56"><rect x="6" y="2" width="8" height="44" rx="4" fill="#fff" stroke="${L}" stroke-width="2.5"/><rect x="8.5" y="20" width="3" height="26" fill="#d9675f"/><circle cx="10" cy="50" r="7" fill="#d9675f" stroke="${L}" stroke-width="2.5"/></svg> Nhiệt kế</div>`);
   $('rt', st).appendChild(el(`<div class="box"><b>Dụng cụ</b><div id="tl" class="row" style="margin-top:8px"></div></div>`)); $('tl', st).appendChild(th); d.item(th, 'th');
   d.target($('arm', st), () => { th.remove(); $('arm', st).innerHTML = `<svg viewBox="0 0 20 60" width="22"><rect x="6" y="2" width="8" height="44" rx="4" fill="#fff" stroke="${L}" stroke-width="2.5"/><circle cx="10" cy="50" r="7" fill="#d9675f" stroke="${L}" stroke-width="2.5"/></svg>`; let t = 36.2; const tk = api.every(60, () => { t += .1; $('rd', st).textContent = 'Nhiệt độ: ' + t.toFixed(1) + '°C'; if (t >= 39.2) { clearInterval(tk); $('rd', st).style.background = '#f9d9d4'; api.sfx.beep(); conclude(); } }); });
-  d.target($('pt', st), () => api.oops('Kẹp nhiệt kế vào nách Mochi nhé (vùng sáng bên phải)!', 'shock', 1400));
+  d.target($('pt', st), () => api.oops('Kẹp nhiệt kế vào nách Bạn Gấu nhé (vùng sáng bên phải)!', 'shock', 1400));
   $('arm', st).style.outline = '4px dashed #e59a4a';
   function conclude() {
-    $('rt', st).innerHTML = `<div class="box"><b>39.2°C, Mochi bị gì?</b><div style="display:grid;gap:8px;margin-top:8px">${[['Bình thường, không sao', 0], ['Sốt nhẹ', 0], ['Sốt cao', 1]].map(([t, k]) => `<button class="btn" data-k="${k}">${t}</button>`).join('')}</div></div>`;
+    $('rt', st).innerHTML = `<div class="box"><b>39.2°C, Bạn Gấu bị gì?</b><div style="display:grid;gap:8px;margin-top:8px">${[['Bình thường, không sao', 0], ['Sốt nhẹ', 0], ['Sốt cao', 1]].map(([t, k]) => `<button class="btn" data-k="${k}">${t}</button>`).join('')}</div></div>`;
     $('rt', st).querySelectorAll('[data-k]').forEach(b => b.onclick = () => { if (b.dataset.k === '1') { api.sfx.good(); cabinet(); } else { concl = false; wrong++; api.oops('Từ khoảng 39°C là sốt cao rồi!', 'shock', 1500); } });
   }
   function cabinet() {
-    st.querySelector('.hint').textContent = 'Lượt 2 · Chọn đồ: kéo đúng những thứ giúp hạ sốt vào khay sơ cứu. Đồ sai sẽ làm Mochi run rẩy!';
-    const items = [['Paracetamol (đọc nhãn, hỏi dược sĩ về liều)', true], ['Khăn ấm chườm nách, bẹn', true], ['Oresol pha đúng hướng dẫn', true], ['Túi đá lạnh', false, 'Đá lạnh gây co mạch, Mochi run rụng lông mà không hạ sốt!'], ['Kháng sinh còn thừa', false, 'Kháng sinh không hạ sốt và chỉ dùng khi bác sĩ kê!'], ['Chăn bông thật dày', false, 'Ủ ấm làm nhiệt độ tăng thêm!'], ['Cà phê sữa đá', false, 'Cà phê không giúp hạ sốt, còn gây mất nước!']];
+    st.querySelector('.hint').textContent = 'Lượt 2 · Chọn đồ: kéo đúng những thứ giúp hạ sốt vào khay sơ cứu. Đồ sai sẽ làm Bạn Gấu run rẩy!';
+    const items = [['Paracetamol (đọc nhãn, hỏi dược sĩ về liều)', true], ['Khăn ấm chườm nách, bẹn', true], ['Oresol pha đúng hướng dẫn', true], ['Túi đá lạnh', false, 'Đá lạnh gây co mạch, người run lên mà không hạ sốt!'], ['Kháng sinh còn thừa', false, 'Kháng sinh không hạ sốt và chỉ dùng khi bác sĩ kê!'], ['Chăn bông thật dày', false, 'Ủ ấm làm nhiệt độ tăng thêm!'], ['Cà phê sữa đá', false, 'Cà phê không giúp hạ sốt, còn gây mất nước!']];
     let got = 0;
-    $('rt', st).innerHTML = `<div class="box"><b>Tủ thuốc</b><div id="cab" class="row" style="margin-top:8px"></div></div><div class="box" id="tray" style="margin-top:12px;min-height:110px;background:#e6f3e8"><b>Khay sơ cứu</b><div id="tr" class="row" style="margin-top:8px"></div></div><p class="small muted">Game không đưa liều thuốc. Nội dung cần chuyên gia y tế thẩm định.</p>`;
+    $('rt', st).innerHTML = `<div class="box"><b>Tủ thuốc</b><div id="cab" class="row" style="margin-top:8px"></div></div><div class="box" id="tray" style="margin-top:12px;min-height:110px;background:#e6f3e8"><b>Khay sơ cứu</b><div id="tr" class="row" style="margin-top:8px"></div></div><p class="small muted">Thuốc của người tuyệt đối không cho mèo, chó uống: Mochi ốm phải đưa đi thú y. Game không đưa liều thuốc. Nội dung cần chuyên gia y tế thẩm định.</p>`;
     api.shuffle(items).forEach(it => { const t = el(`<div>${api.esc(it[0])}</div>`); $('cab', st).appendChild(t); d.item(t, it); });
-    d.target($('tray', st), (it, tile) => { if (it[1]) { $('tr', st).appendChild(tile); tile.style.background = '#c7f0d8'; tile.style.pointerEvents = 'none'; got++; api.sfx.good(); if (got === 3) { $('pt', st).innerHTML = api.A.cat({ mood: 'happy', size: 200 }); api.later(900, end); } } else { wrong++; $('pt', st).innerHTML = api.A.cat({ mood: 'shock', size: 200 }) ; api.oops(it[2], 'shock', 2000); api.later(2000, () => { if ($('pt', st)) $('pt', st).innerHTML = api.A.cat({ mood: 'sad', size: 200 }); }); } });
+    d.target($('tray', st), (it, tile) => { if (it[1]) { $('tr', st).appendChild(tile); tile.style.background = '#c7f0d8'; tile.style.pointerEvents = 'none'; got++; api.sfx.good(); if (got === 3) { $('pt', st).innerHTML = api.A.bear({ mood: 'happy', size: 200 }); api.later(900, end); } } else { wrong++; $('pt', st).innerHTML = api.A.bear({ mood: 'sad', size: 200 }) ; api.oops(it[2], 'shock', 2000); api.later(2000, () => { if ($('pt', st)) $('pt', st).innerHTML = api.A.bear({ mood: 'sad', size: 200 }); }); } });
   }
   function end() { api.done({ score: Math.max(0, 1 - wrong * .15), detail: { wrong }, review: [
     review(concl, 'Đo nhiệt độ trước, 39.2°C là sốt cao', 'Có con số mới biết mức độ và theo dõi được.'),
     review(wrong === 0, 'Chọn đúng: thuốc hạ sốt, khăn ấm, Oresol', 'Không chườm đá, không tự dùng kháng sinh, không ủ chăn.', wrong + ' lần chọn nhầm'),
-    review(true, 'Biết khi nào phải đi viện', 'Lơ mơ, co giật, khó thở, hoặc sốt không giảm: gọi 115 hoặc đi khám.')] }); }
+    review(true, 'Biết khi nào phải đi viện', 'Lơ mơ, co giật, khó thở, hoặc sốt không giảm: gọi 115 hoặc đi khám.'),
+    review(true, 'Thuốc của người không dùng cho thú cưng', 'Paracetamol rất độc với mèo. Mochi sốt hay ốm thì đưa đi khám thú y, không tự cho uống thuốc.')] }); }
 };
 
 // =====================================================================================

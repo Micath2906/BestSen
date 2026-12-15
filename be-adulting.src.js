@@ -54,6 +54,11 @@ return function create(ctx) {
   // Làm sạch câu trả lời AI: chỉ nhận đúng khuôn, số gọi hợp lệ, id có thật
   function clean(j, red) {
     if (!j || typeof j !== 'object') throw 0;
+    if (j.loai === 'tra_loi' && !red) {
+      const txt = String(j.tra_loi || '').slice(0, 900); if (!txt) throw 0;
+      return { loai: 'tra_loi', muc: 'xanh', tieu_de: String(j.tieu_de || 'Trả lời').slice(0, 90), tra_loi: txt, y_chinh: (Array.isArray(j.y_chinh) ? j.y_chinh : []).slice(0, 4).map(x => String(x).slice(0, 160)).filter(Boolean),
+        hoi_them: j.hoi_them && j.hoi_them !== 'null' ? String(j.hoi_them).slice(0, 160) : null, cam_nang: (Array.isArray(j.cam_nang) ? j.cam_nang : []).slice(0, 3).map(String).filter(id => D.handbook[id]), tram: ORDER.includes(j.tram) ? j.tram : null, src: 'ai' };
+    }
     const buoc = (Array.isArray(j.buoc) ? j.buoc : []).slice(0, 3).map(b => ({ ten: String(b && b.ten || '').slice(0, 80), chi_tiet: String(b && b.chi_tiet || '').slice(0, 220), icon: ICON[b && b.icon] ? b.icon : 'shield' })).filter(b => b.ten);
     if (buoc.length < 3) throw 0;
     const arr = (a, n) => (Array.isArray(a) ? a : []).slice(0, n).map(x => String(x).slice(0, 120)).filter(Boolean);
@@ -66,7 +71,15 @@ return function create(ctx) {
   }
 
   // ---------- vẽ poster ----------
+  function answerCard(p) {
+    return `<div class="ba-poster" style="border:3px solid #3f7f58;border-radius:20px;padding:14px;background:#fff">
+      <h3 style="margin:0 0 6px">${esc(p.tieu_de)}</h3>${p.tra_loi.split(/\n+/).map(x => `<p style="margin:0 0 8px">${esc(x)}</p>`).join('')}
+      ${p.y_chinh && p.y_chinh.length ? `<ul style="margin:0;padding-left:20px">${p.y_chinh.map(k => `<li>${esc(k)}</li>`).join('')}</ul>` : ''}
+      ${p.cam_nang.length || p.tram ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;align-items:center">${p.cam_nang.map(id => `<span class="chip" style="font-size:13px">Cẩm nang: ${esc(D.games[id].name)}</span>`).join('')}${p.tram ? `<button class="btn" data-tram="${p.tram}" style="min-height:44px;font-size:14px">Luyện tập: ${esc(D.games[p.tram].name)}</button>` : ''}</div>` : ''}
+      <p style="font-size:13px;color:#6b5243;margin:10px 0 0">AI trả lời, có thể chưa chính xác. Việc quan trọng hãy kiểm tra lại với người có chuyên môn.</p></div>`;
+  }
   function poster(p) {
+    if (p.loai === 'tra_loi') return answerCard(p);
     const [lab, col] = MUC[p.muc]; const map = p.ban_do ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.ban_do) : null;
     return `<div class="ba-poster" style="border:3px solid ${col};border-radius:20px;padding:14px;background:#fff">
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span style="background:${col};color:#fff;border-radius:99px;padding:2px 10px;font-weight:900;font-size:13px;border:2px solid ${L}">${lab}</span><h3 style="margin:0">${esc(p.tieu_de)}</h3></div>
@@ -83,10 +96,10 @@ return function create(ctx) {
   function mount(root, opt = {}) {
     let turns = [], ctl = null, busy = false; const uid = Math.random().toString(36).slice(2, 7);
     root.innerHTML = `<div class="ba">
-      <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div style="width:56px;flex:none">${mochiSvg()}</div><div><div style="font-weight:900;font-size:19px">@be-adulting</div><div style="font-size:14px;color:#6b5243" data-st role="status">Gõ sự cố đang gặp, Mochi soạn Poster 3 bước cho bạn.</div></div></div>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div style="width:56px;flex:none">${mochiSvg()}</div><div><div style="font-weight:900;font-size:19px">@be-adulting</div><div style="font-size:14px;color:#6b5243" data-st role="status">Hỏi bất cứ điều gì về sống tự lập. Gặp sự cố thì Mochi soạn Poster 3 bước.</div></div></div>
       <p style="margin:0 0 8px;font-size:15px">Nguy hiểm tính mạng: gọi <b>115</b> cấp cứu · <b>114</b> cứu hỏa · <b>113</b> công an.</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap" data-chips>${(opt.chips || ['Bạn cùng phòng bị ngất', 'Sốt 39 độ lúc nửa đêm', 'Lỡ đưa mã OTP cho người lạ', 'Chủ trọ không trả cọc', 'Va chạm xe nhẹ', 'Bị mất ví và căn cước']).map(c => `<button class="chip" style="min-height:44px;cursor:pointer">${esc(c)}</button>`).join('')}</div>
-      <label style="display:block;font-weight:800;margin-top:10px" for="ba-i-${uid}">Bạn đang gặp chuyện gì?</label><form style="display:flex;gap:8px;margin:6px 0 10px" data-f><input id="ba-i-${uid}" data-i maxlength="300" placeholder="${esc(opt.placeholder || 'Ví dụ: bạn mình đau bụng dữ dội bên phải')}" style="flex:1;min-width:0;min-height:48px;border-radius:14px;border:3px solid ${L};padding:0 12px;font:700 16px Nunito,sans-serif"><button class="btn go" data-go>Hỏi</button><button type="button" class="btn" data-stop hidden>Dừng</button></form>
+      <label style="display:block;font-weight:800;margin-top:10px" for="ba-i-${uid}">Bạn muốn hỏi gì?</label><form style="display:flex;gap:8px;margin:6px 0 10px" data-f><input id="ba-i-${uid}" data-i maxlength="300" placeholder="${esc(opt.placeholder || 'Ví dụ: bạn mình đau bụng dữ dội bên phải')}" style="flex:1;min-width:0;min-height:48px;border-radius:14px;border:3px solid ${L};padding:0 12px;font:700 16px Nunito,sans-serif"><button class="btn go" data-go>Hỏi</button><button type="button" class="btn" data-stop hidden>Dừng</button></form>
       <div data-thread style="display:grid;gap:10px" aria-live="polite"></div></div>`;
     const $ = s => root.querySelector(s), st = $('[data-st]'), thread = $('[data-thread]');
     root.querySelectorAll('[data-chips] button').forEach(b => b.onclick = () => { $('[data-i]').value = b.textContent; ask(b.textContent); });
@@ -106,10 +119,10 @@ return function create(ctx) {
       const red = redFlag(q);
       const sample = getSample();
       if (red) { const pre = offlinePoster(q, red); show(pre); if (!sample) return; }
-      if (!sample) { const p = offlinePoster(q, null); if (p) show(p); else showTips(q); st.textContent = 'Chế độ ngoại tuyến: poster soạn sẵn và Cẩm nang. AI chỉ chạy khi mở ứng dụng trong Claude.'; return; }
+      if (!sample) { const p = offlinePoster(q, null); if (p) show(p); else showTips(q); st.textContent = 'AI chưa bật nên chỉ trả lời được các tình huống có sẵn. Mở game trong claude.ai và cho phép "Hỏi Claude" để hỏi tự do.'; return; }
       const hits = search(q, 6, opt.ctxGame);
-      const ctxText = `${SKILL}\n\n## Cẩm nang liên quan (chỉ dẫn id này trong "cam_nang")\n${hits.map(h => `- [${h.id}] ${h.t}`).join('\n') || '- (không có đoạn khớp)'}\n\n## Trạm luyện tập có thể gợi ý trong "tram"\n${ORDER.map(id => `${id}: ${D.games[id].name}`).join('; ')}\n${opt.ctxGame ? `\nNgười dùng đang ở trạm: ${D.games[opt.ctxGame].name}.` : ''}${red ? '\nHệ thống đã phát hiện dấu hiệu nguy hiểm: muc phải là "do".' : ''}\n\nChỉ trả lời bằng một đối tượng JSON đúng khuôn ở mục 5. Tình huống của người dùng:\n"""${q.slice(0, 300)}"""`;
-      const msgs = turns.length ? [...turns, { role: 'user', content: `Người dùng nói thêm: """${q.slice(0, 300)}""". Trả lời bằng JSON đúng khuôn, cập nhật poster.${red ? ' muc phải là "do".' : ''}` }] : [{ role: 'user', content: ctxText }];
+      const ctxText = `${SKILL}\n\n## Cẩm nang liên quan (chỉ dẫn id này trong "cam_nang")\n${hits.map(h => `- [${h.id}] ${h.t}`).join('\n') || '- (không có đoạn khớp)'}\n\n## Trạm luyện tập có thể gợi ý trong "tram"\n${ORDER.map(id => `${id}: ${D.games[id].name}`).join('; ')}\n${opt.ctxGame ? `\nNgười dùng đang ở trạm: ${D.games[opt.ctxGame].name}.` : ''}${red ? '\nHệ thống đã phát hiện dấu hiệu nguy hiểm: muc phải là "do".' : ''}\n\nChọn kiểu trả lời theo mục 0, rồi chỉ trả lời bằng một đối tượng JSON đúng khuôn ở mục 5. Câu hỏi hoặc tình huống của người dùng:\n"""${q.slice(0, 300)}"""`;
+      const msgs = turns.length ? [...turns, { role: 'user', content: `Người dùng nói thêm: """${q.slice(0, 300)}""". Trả lời bằng JSON đúng khuôn ở mục 5 (poster hoặc tra_loi).${red ? ' muc phải là "do".' : ''}` }] : [{ role: 'user', content: ctxText }];
       busy = true; ctl = new AbortController(); $('[data-stop]').hidden = false; $('[data-go]').disabled = true; st.textContent = 'Mochi đang soạn Poster...';
       const wait = document.createElement('div'); wait.style.cssText = 'color:#6b5243;font-weight:800'; wait.textContent = red ? 'Trong lúc chờ, hãy làm theo poster đỏ ở trên.' : 'Đang soạn...'; thread.appendChild(wait);
       try {
@@ -123,7 +136,12 @@ return function create(ctx) {
         if (e && e.code === 'cancelled') st.textContent = 'Đã dừng.';
         else if (e && (e.code === 'not_granted' || e.code === 'sampling_disabled')) { st.textContent = 'AI chưa được cho phép. Đang dùng poster soạn sẵn.'; if (!red) { const p = offlinePoster(q, null); p ? show(p) : showTips(q); } }
         else if (e && e.code === 'rate_limited') st.textContent = 'AI đang quá tải, thử lại sau ít phút. Khẩn cấp hãy gọi 115.';
-        else { st.textContent = 'AI chưa trả lời được. Đây là hướng dẫn soạn sẵn.'; if (!red) { const p = offlinePoster(q, null); p ? show(p) : showTips(q); } }
+        else if (!red) {
+          try { const w2 = document.createElement('div'); w2.style.cssText = 'color:#6b5243;font-weight:800'; w2.textContent = 'Đang soạn lại...'; thread.appendChild(w2);
+            const r = await sample(`${SKILL}\n\nTrả lời bằng văn bản thường, tiếng Việt, 2–6 câu, không JSON, theo luật an toàn ở mục 3. Câu hỏi:\n"""${q.slice(0, 300)}"""`, { modelTier: 'quick', cache: false, signal: ctl.signal });
+            w2.remove(); show({ loai: 'tra_loi', muc: 'xanh', tieu_de: 'Mochi trả lời', tra_loi: String(r.text || '').slice(0, 1200), y_chinh: [], hoi_them: null, cam_nang: [], tram: null, src: 'ai' }); st.textContent = 'Có thể hỏi tiếp.';
+          } catch (e2) { st.textContent = 'AI chưa trả lời được, thử hỏi lại sau ít phút. Đây là phần tìm thấy trong Cẩm nang.'; const p = offlinePoster(q, null); p ? show(p) : showTips(q); }
+        } else st.textContent = 'AI chưa trả lời được. Làm theo poster đỏ ở trên.';
       }
       busy = false; $('[data-stop]').hidden = true; $('[data-go]').disabled = false;
     }
