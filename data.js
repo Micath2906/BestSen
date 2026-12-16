@@ -4,7 +4,7 @@ window.DATA = {
 // Lộ trình theo đúng hành trình của tân sinh viên: chuẩn bị → tìm trọ → đi lại → đi làm thêm → khi ốm
 chapters: [
   // 3 chương. art: cảnh nền dùng lại từ levels.js. spots: vị trí % của từng bài trên lộ trình (theo thứ tự).
-  { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú, sắp lịch sinh hoạt, tự nấu ăn và dọn phòng gọn gàng.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24', 'nau_an', 'don_phong'], chest: 'den_day', spots: { vali: [10, 78], can_3_hu: [23, 52], hop_dong: [36, 76], vneid: [50, 50], gio_24: [63, 76], nau_an: [77, 52], don_phong: [91, 74] }, mochi: [3, 92] },
+  { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú, sắp lịch sinh hoạt, tự nấu ăn, dọn phòng gọn gàng, giao tiếp khéo léo và an toàn trên mạng.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24', 'nau_an', 'don_phong', 'giao_tiep', 'tham_tu_mang'], chest: 'den_day', spots: { vali: [8, 78], can_3_hu: [18.5, 52], hop_dong: [29, 76], vneid: [39.5, 50], gio_24: [50, 76], nau_an: [60.5, 52], don_phong: [71, 76], giao_tiep: [81.5, 52], tham_tu_mang: [92, 76] }, mochi: [3, 92] },
   { id: 'sk', art: 'c5', name: 'Sức khỏe', place: 'Bệnh viện', intro: 'Bạn cùng phòng bị sốt. Sơ cứu đúng cách, chọn đúng khoa và khám BHYT không bị mắng.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt'], chest: 'vuong_mien', spots: { bac_si: [20, 74], chuyen_khoa: [50, 50], bhyt: [80, 74] }, mochi: [6, 90] },
   { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe, bình tĩnh khi va chạm và tự lên lịch cho một ngày nhiều điểm đến.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham', 'toi_uu_lich'], chest: 'mu_bao_hiem', spots: { lap_route: [12, 74], cong_tau: [30, 48], khoang_tau: [50, 72], xe_may: [70, 46], va_cham: [88, 70], toi_uu_lich: [88, 36] }, mochi: [4, 90] },
 ],
@@ -21,6 +21,8 @@ games: {
   va_cham: { name: 'Hiện Trường Va Chạm', area: 'Pháp lý & An toàn', verb: 'Xếp chuỗi hành động', badge: 'Sen Bình Tĩnh', wear: { head: 'mu_bao_hiem' } },
   nau_an: { name: 'Đầu Bếp Tập Sự', area: 'Tài chính & Đời sống', verb: 'Đi chợ, nấu ăn, bảo quản', badge: 'Đầu Bếp Tiết Kiệm', wear: {}, reward: { xp: 100, items: ['bo_bep'] } },
   don_phong: { name: 'Cứu Lấy Căn Phòng', area: 'Tài chính & Đời sống', verb: 'Dọn phòng an toàn, gọn gàng', badge: 'Thánh Dọn Nhà', wear: {}, reward: { xp: 120, items: ['cay_nho', 'den_hoc'] } },
+  giao_tiep: { name: 'Chuyện Ở Khu Trọ', area: 'Tài chính & Đời sống', verb: 'Chọn cách phản hồi', badge: 'Hàng Xóm Thân Thiện', wear: {}, reward: { xp: 150, items: [] } },
+  tham_tu_mang: { name: 'Thám Tử Mạng', area: 'Pháp lý & An toàn', verb: 'Soi tin nhắn, link, chuyển tiền', badge: 'Công Dân Số Thông Thái', wear: {}, reward: { xp: 150, items: [] } },
   toi_uu_lich: { name: 'Tối Ưu Hành Trình', area: 'Di chuyển & Giao thông', verb: 'Xếp lịch nhiều điểm đến', badge: 'Nhà Hoạch Định Hành Trình', wear: {} },
   bac_si: { name: 'Bác Sĩ Mèo Tập Sự', area: 'Sức khỏe & An sinh', verb: 'Đo nhiệt + chọn đồ', badge: 'Bác Sĩ Phụ Tận Tâm', wear: { head: 'mu_bac_si' } },
   chuyen_khoa: { name: 'Chuyên Khoa Chuẩn Xác', area: 'Sức khỏe & An sinh', verb: 'Kéo vào đúng khoa', badge: 'La Bàn Bệnh Viện', wear: {} },
@@ -170,6 +172,20 @@ handbook: {
     'Dao kéo rửa xong cất vào giá hoặc ngăn kéo, không để ở mép bàn.',
     'Phân loại rác: rác thực phẩm (hữu cơ), rác tái chế (chai, lon, giấy sạch), rác còn lại; làm theo quy định nơi bạn ở.',
     'Mỗi đồ vật có một chỗ cố định: dọn 10 phút mỗi ngày dễ hơn dọn cả buổi cuối tuần.'] },
+  giao_tiep: { can_tham_dinh: true, tips: [
+    'Góp ý bằng câu "mình cảm thấy..." kèm một đề nghị cụ thể, thay vì trách móc.',
+    'Chọn lúc cả hai bình tĩnh, nói chuyện riêng; không bóng gió hay cãi nhau trên mạng.',
+    'Từ chối rõ ràng, lịch sự, nêu lý do ngắn gọn và gợi ý dịp khác. Đã uống rượu bia thì không lái xe.',
+    'Khi bị hiểu lầm: bình tĩnh giải thích, cảm ơn người đã báo và cùng tìm nguyên nhân.',
+    'Nhờ giúp đỡ là kỹ năng: nói rõ mình cần gì. Dấu hiệu nặng như khó thở, sốt cao không hạ, lơ mơ thì đi khám hoặc gọi 115.'] },
+  tham_tu_mang: { can_tham_dinh: true, tips: [
+    'Không ai có quyền hỏi mã OTP của bạn, kể cả nhân viên ngân hàng.',
+    'Đừng bấm link trong tin nhắn lạ. Tự gõ địa chỉ hoặc mở app chính thức.',
+    'Đọc kỹ phần đứng ngay trước đuôi tên miền (.vn, .com): đó mới là tên thật của trang.',
+    'Tin nhắn hối thúc, dọa khóa tài khoản, tặng quà quá hời là dấu hiệu lừa đảo.',
+    'Bạn bè nhắn mượn tiền, nhất là vào tài khoản người khác: gọi điện hoặc gọi video xác minh trước.',
+    'Lỡ chuyển tiền: gọi ngay tổng đài chính thức của ngân hàng, giữ bằng chứng, trình báo công an phường; báo bạn bè nếu tài khoản bị chiếm.',
+    'Mật khẩu mỗi tài khoản một khác, bật xác thực hai lớp; kiểm chứng thông tin trước khi chia sẻ.'] },
   toi_uu_lich: { can_tham_dinh: true, tips: [
     'Ghi các giờ hẹn cố định trước, rồi mới xếp những việc có khung giờ mở cửa vào chỗ trống.',
     'Nơi làm giấy tờ thường nghỉ trưa: xem giờ làm việc trước khi đi.',

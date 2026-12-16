@@ -519,4 +519,202 @@ window.GAMES.don_phong = (st, api) => {
     </svg>`;
   }
 };
+// =====================================================================================
+// BÀI 5 (ĐỜI SỐNG.md) · CHUYỆN Ở KHU TRỌ — chọn cách phản hồi, xem giải thích từng phương án
+// BÀI 6 (ĐỜI SỐNG.md) · THÁM TỬ MẠNG — soi tin nhắn, phân loại link, xử lý yêu cầu chuyển tiền
+// =====================================================================================
+const css2 = document.createElement('style');
+css2.textContent = `
+.lf-sit{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center;background:#fff;border:3px solid ${L0};border-radius:20px;padding:12px 16px;box-shadow:0 5px 0 ${L0};margin-bottom:14px}
+.lf-sit svg.si{width:92px;height:92px}.lf-sit .who{display:inline-block;font-weight:800;font-size:13px;color:#fff;background:#7a5a4e;border-radius:8px;padding:1px 8px;margin-bottom:4px}
+.lf-sit p{margin:0;font-size:17px;line-height:1.55}
+@media(max-width:560px){.lf-sit{grid-template-columns:64px minmax(0,1fr);padding:10px}.lf-sit svg.si{width:60px;height:60px}.lf-sit p{font-size:15px}}
+.lf-opts{display:grid;gap:10px}
+.lf-opt{display:grid;gap:4px;width:100%;text-align:left;border:3px solid ${L0};border-radius:16px;background:#fffdf6;padding:10px 14px;font:700 16px/1.45 Nunito,sans-serif;color:var(--lf-ink);box-shadow:0 4px 0 ${L0};min-height:56px;cursor:pointer;transition:transform .15s}
+.lf-opt:hover:not([disabled]){transform:translateY(-2px)}
+.lf-opt:focus-visible{outline:4px solid var(--lf-sun);outline-offset:2px}
+.lf-opt[disabled]{cursor:default}
+.lf-opt.tot{background:#e9f6ea;border-color:#2f6a47;box-shadow:0 4px 0 #2f6a47}.lf-opt.tam{background:#fff6d6;border-color:#9a6a00;box-shadow:0 4px 0 #9a6a00}.lf-opt.khong{background:#fdece8;border-color:#b03f2b;box-shadow:0 4px 0 #b03f2b}
+.lf-opt .tg{justify-self:start;font-size:12px;font-weight:800;color:#fff;border-radius:6px;padding:1px 8px}
+.lf-opt.tot .tg{background:#2f6a47}.lf-opt.tam .tg{background:#8a5d00}.lf-opt.khong .tg{background:#b03f2b}
+.lf-opt small{font-weight:700;font-size:14px;color:#5b3a32}
+.lf-opt.pick{outline:4px solid var(--lf-sun);outline-offset:2px}
+.lf-phone{max-width:460px;margin:0 auto;border:4px solid ${L0};border-radius:34px;background:#fbfdff;padding:14px 14px 18px;box-shadow:0 6px 0 ${L0}}
+.lf-phone .bar{display:flex;align-items:center;gap:10px;border-bottom:2px solid #e3d5c4;padding:2px 4px 10px;margin-bottom:10px;font-weight:800}
+.lf-phone .av{width:38px;height:38px;border-radius:50%;background:#8fb8de;border:2.5px solid ${L0};display:grid;place-items:center;color:#fff;font-weight:900}
+.lf-bub2{background:#eef3f7;border:2px solid #c8d6e2;border-radius:18px 18px 18px 6px;padding:10px 12px;margin:8px 0;max-width:92%;font-size:16px;line-height:2.1}
+.lf-bub2.me{margin-left:auto;background:#fff3d6;border-color:#e8c48f;border-radius:18px 18px 6px 18px;line-height:1.5}
+.lf-seg{display:inline;border:0;background:transparent;font:inherit;color:inherit;padding:8px 1px;border-radius:6px;cursor:zoom-in;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lf-seg:hover{background:#fff3bf}.lf-seg:focus-visible{outline:3px solid var(--lf-sun)}
+.lf-seg.found{background:#ffd9d2;box-shadow:inset 0 -3px 0 #b03f2b;cursor:default}
+.lf-seg.ok{background:#e6f3e8;cursor:default}
+.lf-seg.missed{background:#ffe9b3;box-shadow:inset 0 -3px 0 #9a6a00}
+.lf-link{font:800 15px/1.3 ui-monospace,Consolas,monospace;word-break:break-all;text-align:center}
+.lf-it.lnk{width:200px;padding:12px 10px}
+.lf-bins.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lf-bin .lf-in.lnk{display:grid;gap:4px;justify-items:center}.lf-bin .lf-in.lnk span{font:700 12px ui-monospace,Consolas,monospace;background:#fff;border:2px solid ${L0};border-radius:8px;padding:1px 6px;word-break:break-all}
+.lf-chk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;border:3px solid ${L0};border-radius:16px;background:#fffdf6;padding:8px 12px;font:700 16px/1.4 Nunito,sans-serif;color:var(--lf-ink);box-shadow:0 3px 0 ${L0};min-height:56px;cursor:pointer}
+.lf-chk i{width:30px;height:30px;border-radius:8px;border:3px solid ${L0};background:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}
+.lf-chk[aria-pressed="true"]{background:#fff3bf}.lf-chk[aria-pressed="true"] i::after{content:"✓"}
+.lf-chk.right{background:#e9f6ea;border-color:#2f6a47}.lf-chk.wrong{background:#fdece8;border-color:#b03f2b}
+.lf-chk small{display:block;font-size:14px;color:#5b3a32}
+`;
+document.head.appendChild(css2);
+
+const SI = {
+  bat: `<rect x="6" y="34" width="52" height="22" rx="6" fill="#bfe6ff" ${K}/><ellipse cx="22" cy="32" rx="13" ry="5" fill="#fff" ${K}/><ellipse cx="38" cy="26" rx="13" ry="5" fill="#f4e3b8" ${K}/><ellipse cx="28" cy="20" rx="12" ry="4.5" fill="#fff" ${K}/><path d="M46 8l-6 16M52 10l-8 14" stroke="${L0}" stroke-width="3" stroke-linecap="round"/><circle cx="48" cy="46" r="2.4" fill="${L0}"/><circle cx="54" cy="42" r="2" fill="${L0}"/><path d="M12 14c2-3 0-5 2-8M18 12c2-3 0-5 2-8" stroke="#9fb38a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  bia: `<path d="M14 18h20l-2 36H16z" fill="#ffe39a" ${K}/><path d="M14 18c0-6 20-6 20 0" fill="#fff" ${K}/><path d="M34 26h5a5 5 0 0 1 0 12h-4" fill="none" ${K}/><circle cx="48" cy="18" r="11" fill="#fff" ${K}/><path d="M44 15c0-5 9-5 8 1-1 3-4 3-4 6M48 26v1" fill="none" stroke="#b8452f" stroke-width="3" stroke-linecap="round"/>`,
+  tin: `<path d="M6 12h40a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H22l-10 8v-8H6a6 6 0 0 1-6-6V18a6 6 0 0 1 6-6z" transform="translate(4 0)" fill="#dceefb" ${K}/><path d="M16 24h28M16 32h18" stroke="${L0}" stroke-width="3" stroke-linecap="round"/><path d="M50 40l8 8M58 40l-8 8" stroke="#b8452f" stroke-width="3.4" stroke-linecap="round"/>`,
+  sot: `<rect x="26" y="6" width="12" height="38" rx="6" fill="#fff" ${K}/><circle cx="32" cy="48" r="10" fill="#e8624e" ${K}/><rect x="29.5" y="18" width="5" height="26" rx="2.5" fill="#e8624e"/><path d="M44 14h8M44 22h6M44 30h8" stroke="${L0}" stroke-width="2.4" stroke-linecap="round"/><path d="M10 20c-2-4 2-6 0-10M16 22c-2-4 2-6 0-10" stroke="#e59a4a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
+  sms: `<rect x="16" y="4" width="32" height="56" rx="7" fill="#8fb8de" ${K}/><rect x="20" y="12" width="24" height="38" rx="3" fill="#fff"/><path d="M24 20h16M24 27h12" stroke="${L0}" stroke-width="2.4" stroke-linecap="round"/><circle cx="44" cy="40" r="12" fill="#ffd256" ${K}/><path d="M44 34v7" stroke="${L0}" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="45.5" r="1.8" fill="${L0}"/>`,
+  link: `<rect x="6" y="22" width="30" height="20" rx="10" fill="none" stroke="${L0}" stroke-width="7"/><rect x="6" y="22" width="30" height="20" rx="10" fill="none" stroke="#8fb8de" stroke-width="3.4"/><rect x="28" y="22" width="30" height="20" rx="10" fill="none" stroke="${L0}" stroke-width="7"/><rect x="28" y="22" width="30" height="20" rx="10" fill="none" stroke="#f4a4b0" stroke-width="3.4"/>`,
+  tien: `<ellipse cx="26" cy="44" rx="18" ry="7" fill="#e3b23c" ${K}/><path d="M8 44v-8c0 4 8 7 18 7s18-3 18-7v8" fill="#ffd256" ${K}/><ellipse cx="26" cy="36" rx="18" ry="7" fill="#ffd256" ${K}/><path d="M40 12l16 16M56 12L40 28" stroke="#b8452f" stroke-width="4" stroke-linecap="round"/>`,
+};
+const si = (id, cls = 'si') => `<svg class="${cls}" viewBox="0 0 64 64" aria-hidden="true">${SI[id]}</svg>`;
+Object.assign(PH, { bat: si('bat', ''), bia: si('bia', ''), tin: si('tin', ''), sot: si('sot', ''), sms: si('sms', ''), link: si('link', ''), tien: si('tien', '') });
+const KIND = { tot: 'Nên làm', tam: 'Tạm được', khong: 'Không nên' };
+const MOOD = { tot: 'love', tam: 'sad', khong: 'shock' };
+
+// Chọn 1 phương án; sai thì xem giải thích và chọn lại. Chọn đúng xong hiện giải thích cho TẤT CẢ phương án.
+// done(firstKind) gọi khi người chơi bấm Tiếp tục.
+function chooser(box, api, opts, done, cont = 'Tiếp tục') {
+  const order = api.shuffle(opts.map((_, i) => i)); let first = null;
+  box.insertAdjacentHTML('beforeend', `<div class="lf-opts" role="group" aria-label="Các cách phản hồi"></div><div aria-live="polite" data-fb></div>`);
+  const wrap = box.querySelector('.lf-opts'), fb = box.querySelector('[data-fb]');
+  order.forEach(i => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lf-opt'; b.dataset.i = i; b.innerHTML = `<span>${api.esc(opts[i].t)}</span>`; wrap.appendChild(b);
+    b.onclick = () => {
+      const o = opts[i]; if (first == null) first = o.k;
+      b.disabled = true; b.classList.add(o.k); b.innerHTML = `<span class="tg">${KIND[o.k]}</span><span>${api.esc(o.t)}</span><small>${api.esc(o.why)}</small>`;
+      api.coach(o.k === 'tot' ? 'Khéo quá! Xem thử các cách khác sẽ ra sao nhé.' : o.k === 'tam' ? 'Cũng được, nhưng còn cách tốt hơn. Chọn lại nhé!' : 'Ối, cách này dễ gây rắc rối. Chọn lại nhé!', MOOD[o.k]);
+      if (o.k !== 'tot') { o.k === 'khong' ? api.sfx.bad() : api.sfx.tap(); return; }
+      api.sfx.good();
+      wrap.querySelectorAll('.lf-opt').forEach(x => { const p = opts[+x.dataset.i]; x.disabled = true; if (!x.classList.contains(p.k)) { x.classList.add(p.k); x.innerHTML = `<span class="tg">${KIND[p.k]}</span><span>${api.esc(p.t)}</span><small>${api.esc(p.why)}</small>`; } });
+      wrap.insertBefore(b, wrap.firstChild);
+      fb.innerHTML = `<div class="lf-go"><button class="btn go big" type="button">${cont}</button></div>`;
+      const nb = fb.querySelector('button'); nb.focus({ preventScroll: true }); nb.onclick = () => { nb.disabled = true; done(first); };
+    }; });
+}
+const KSCORE = { tot: 1, tam: .5, khong: 0 };
+
+window.GAMES.giao_tiep = (st, api) => {
+  const D = window.LIFE.giao_tiep;
+  lesson(st, api, {
+    title: 'Sống tự lập nhưng không sống một mình!', story: D.story, lesson: D.lesson, reward: { xp: 150, items: [] },
+    scene: () => hallSvg() + api.cat([40, 40, 17, 'happy']),
+    final: () => hallSvg(true) + api.cat([40, 40, 17, 'love']) + [[20, 18], [52, 10], [76, 22]].map(([x, y], i) => sparkle(x, y, i * .3)).join(''),
+    phases: D.cases.map(c => ({ ic: c.ic, name: c.name, short: c.short, hint: 'Đọc tình huống rồi chọn cách phản hồi mà bạn thấy khéo nhất.', play: (box, next) => {
+      box.innerHTML = `<div class="lf-sit">${si(c.ic)}<div><span class="who">${api.esc(c.who)}</span><p>${api.esc(c.say)}</p></div></div>`;
+      chooser(box, api, c.opts, k => { const best = c.opts.find(o => o.k === 'tot');
+        next(KSCORE[k], [review(k === 'tot', `${c.name}: ${best.t}`, best.why, k === 'tam' ? 'Chưa khéo nhất' : 'Chọn chưa đúng')]); });
+    } })),
+  });
+  // Hành lang khu trọ 800×360: 3 cửa phòng, chậu cây, dây phơi
+  function hallSvg(happy) {
+    const door = (x, n, c) => `<rect x="${x}" y="90" width="120" height="190" rx="10" fill="${c}" ${K3}/><rect x="${x + 30}" y="70" width="60" height="26" rx="8" fill="#fff8ec" ${K}/><text x="${x + 60}" y="89" font-size="18" font-weight="800" text-anchor="middle" fill="${L0}">${n}</text><circle cx="${x + 100}" cy="190" r="7" fill="#ffd256" ${K}/><rect x="${x + 22}" y="118" width="76" height="56" rx="6" fill="#fff" opacity=".35"/>`;
+    return `<svg viewBox="0 0 800 360" role="img" aria-label="Hành lang khu trọ với ba cửa phòng 201, 202, 203"><rect width="800" height="360" fill="#ffe7d4"/><g opacity=".35">${Array.from({ length: 20 }, (_, i) => `<rect x="${i * 40}" width="18" height="280" fill="#f9cdb4"/>`).join('')}</g>
+      <rect y="280" width="800" height="80" fill="#d9a66b"/>${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 100} 280l-26 80" stroke="#c48f5f" stroke-width="3"/>`).join('')}
+      ${door(60, '201', '#9cc5a1')}${door(560, '203', '#f4a4b0')}${door(400, '202', '#8fb8de')}
+      <path d="M200 40h180" stroke="${L0}" stroke-width="3"/>${[0, 1, 2].map(i => `<path d="M${220 + i * 55} 40l-12 10v28h28V50z" fill="${['#ffd256', '#8fb8de', '#f4a4b0'][i]}" ${K}/>`).join('')}
+      <g transform="translate(720 200)"><path d="M-24 40h48l-6 40h-36z" fill="#e8937a" ${K3}/><path d="M0 40C-30 0-20-30 0-50 20-30 30 0 0 40" fill="#8cc49a" ${K3}/></g>
+      ${happy ? `<g fill="#f0a3a8" ${K}><path d="M250 150c-8-10 6-18 10-8 4-10 18-2 10 8l-10 10z"/><path d="M520 120c-8-10 6-18 10-8 4-10 18-2 10 8l-10 10z"/></g>` : ''}
+    </svg>`;
+  }
+};
+
+window.GAMES.tham_tu_mang = (st, api) => {
+  const D = window.LIFE.tham_tu_mang, esc = api.esc;
+  lesson(st, api, {
+    title: 'Thông minh trong thế giới số!', story: D.story, lesson: D.lesson, reward: { xp: 150, items: [] },
+    scene: () => deskSvg() + api.cat([8, 36, 18, 'happy']),
+    final: () => deskSvg(true) + api.cat([8, 36, 18, 'love']) + [[40, 14], [70, 10], [86, 30]].map(([x, y], i) => sparkle(x, y, i * .3)).join(''),
+    phases: [
+      { ic: 'sms', name: 'Soi tin nhắn lạ', short: 'Tìm 4 dấu hiệu lừa đảo', hint: 'Chạm vào những phần đáng ngờ trong tin nhắn. Có 4 dấu hiệu!', play: sms },
+      { ic: 'link', name: 'Link nào đáng ngờ?', short: 'Phân loại 6 đường link', hint: 'Chạm một link rồi chạm ô "Có vẻ an toàn" hoặc "Đáng ngờ" (hoặc kéo thả).', play: links },
+      { ic: 'tien', name: 'Bạn thân hỏi mượn tiền', short: 'Xác minh và xử lý sau sự cố', hint: 'Đọc tin nhắn rồi chọn cách xử lý an toàn nhất.', play: money },
+    ],
+  });
+
+  function sms(box, next) {
+    const P = D.sms.parts, total = P.filter(p => p.f).length; let found = 0, miss = 0;
+    box.innerHTML = `<div class="lf-hud"><div class="lf-found" aria-label="Dấu hiệu đã tìm">${P.filter(p => p.f).map(() => '<i></i>').join('')}</div><span class="chip" id="fc">0/${total} dấu hiệu</span></div>
+      <div class="lf-phone"><div class="bar"><span class="av">M</span>${esc(D.sms.from)}<span class="small muted" style="margin-left:auto">Tin nhắn mô phỏng</span></div><div class="lf-bub2" id="msg"></div></div><div id="fp" aria-live="polite"></div>`;
+    const q = id => box.querySelector('#' + id);
+    // span role=button (không dùng <button>) để chữ chảy liền thành một đoạn tin nhắn
+    P.forEach((p, i) => { const b = document.createElement('span'); b.setAttribute('role', 'button'); b.tabIndex = 0; b.className = 'lf-seg'; b.textContent = p.t; b.dataset.i = i; q('msg').appendChild(b);
+      b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.onclick(); } });
+      b.onclick = () => {
+        if (b.getAttribute('aria-disabled') || b.classList.contains('found') || b.classList.contains('ok')) return;
+        if (!p.f) { miss++; b.classList.add('ok'); api.sfx.tap(); api.coach('Phần này chưa có gì lạ. Tìm tiếp nhé!', 'happy'); return; }
+        found++; b.classList.add('found'); b.setAttribute('aria-label', p.t + ' (dấu hiệu: ' + p.name + ')'); api.sfx.good();
+        box.querySelectorAll('.lf-found i')[found - 1].classList.add('on'); box.querySelectorAll('.lf-found i')[found - 1].innerHTML = si('sms', '');
+        q('fc').textContent = `${found}/${total} dấu hiệu`;
+        q('fp').innerHTML = `<div class="lf-pop warn"><svg class="pi" viewBox="0 0 64 64" aria-hidden="true">${SI.sms}</svg><div><b><span class="lab">Dấu hiệu</span>${esc(p.name)}</b><p>${esc(p.why)}</p></div></div>`;
+        api.coach(found < total ? `Đúng rồi! Còn ${total - found} dấu hiệu nữa.` : 'Đủ 4 dấu hiệu: tin nhắn lừa đảo!', 'love');
+        if (found === total) { q('msg').querySelectorAll('.lf-seg').forEach(x => { x.setAttribute('aria-disabled', 'true'); x.tabIndex = -1; }); api.yay('Phá án thành công!');
+          api.later(1800, () => next(Math.max(0, 1 - miss * .15), P.filter(p => p.f).map(p => review(miss === 0, `Dấu hiệu: ${p.name}`, p.why, 'Chạm nhầm ' + miss + ' lần')))); }
+      }; });
+  }
+
+  function links(box, next) {
+    const first = {}; let left = D.links.length; const d = hunt(st, api, api.dnd());
+    box.innerHTML = `<div class="lf-pop solo" style="margin:0 0 12px"><div><b>Gợi ý của thám tử</b><p>${esc(D.hint)} Đọc kỹ phần đứng ngay trước đuôi tên miền (.vn, .com...).</p></div></div>
+      <div class="lf-floor counter" id="fl" aria-label="Các đường link cần phân loại"></div><div class="lf-bins two" id="bn"></div><div id="fp" aria-live="polite"></div>`;
+    const q = id => box.querySelector('#' + id);
+    Object.entries(D.zones).forEach(([z, n]) => { const b = document.createElement('div'); b.className = 'lf-bin'; b.style.setProperty('--c', z === 'an_toan' ? '#2f6a47' : '#b03f2b'); b.setAttribute('aria-label', n);
+      b.innerHTML = `${si(z === 'an_toan' ? 'link' : 'sms', '')}<span>${n}</span><div class="lf-in lnk"></div>`; q('bn').appendChild(b);
+      d.target(b, (it, tile) => {
+        if (it.z === z) { if (first[it.id] === undefined) first[it.id] = true; tile.remove(); b.querySelector('.lf-in').insertAdjacentHTML('beforeend', `<span>${esc(it.t)}</span>`); api.sfx.good();
+          q('fp').innerHTML = `<div class="lf-pop ${z === 'an_toan' ? '' : 'warn'} solo"><div><b>${esc(it.t)} → ${n}</b><p>${esc(it.why)}</p></div></div>`;
+          api.coach(--left ? `Chuẩn! Còn ${left} link nữa.` : 'Phân loại xong hết rồi!', 'love');
+          if (!left) { const ok = D.links.filter(l => first[l.id]).length; api.yay('Mắt thám tử tinh quá!');
+            api.later(1500, () => next(ok / D.links.length, D.links.map(l => review(first[l.id], `${l.t}: ${D.zones[l.z]}`, l.why, 'Nhầm lần đầu')))); }
+        } else { first[it.id] = false; api.oops('Chưa đúng. Nhìn kỹ phần tên miền đứng ngay trước .vn hoặc .com nhé!', 'shock', 2400); }
+      }); });
+    api.shuffle(D.links).forEach((it, k) => { const t = document.createElement('div'); t.className = 'lf-it lnk'; t.style.setProperty('--r', [-1.5, 1, -1, 1.5, -.5, 1][k % 6] + 'deg'); t.setAttribute('aria-label', 'Link ' + it.t); t.innerHTML = `<span class="lf-link">${esc(it.t)}</span>`; q('fl').appendChild(t); d.item(t, it); });
+  }
+
+  function money(box, next) {
+    const C = D.chat, A = D.after;
+    box.innerHTML = `<div class="lf-phone" style="margin-bottom:14px"><div class="bar"><span class="av">N</span>${esc(C.who)}<span class="small muted" style="margin-left:auto">Tin nhắn mạng xã hội</span></div>${C.msg.map(m => `<div class="lf-bub2" style="line-height:1.5">${esc(m)}</div>`).join('')}<div id="rv"></div></div><div id="ch"></div>`;
+    const q = id => box.querySelector('#' + id);
+    chooser(q('ch'), api, C.opts, k => {
+      const s1 = KSCORE[k];
+      q('rv').innerHTML = `<div class="lf-bub2 me">${esc(C.reveal)}</div>`; api.coach('May mà Mochi đã gọi hỏi lại! Giờ giúp bạn cùng phòng nhé.', 'happy');
+      q('ch').innerHTML = `<h3 style="margin:6px 0 10px">${esc(A.q)}</h3><div class="lf-opts" id="ck"></div><div class="lf-go"><button class="btn go big" type="button" id="sub">Kiểm tra</button></div><div id="fb" aria-live="polite"></div>`;
+      const pick = new Set(); let tries = 0;
+      api.shuffle(A.opts.map((_, i) => i)).forEach(i => { const b = document.createElement('button'); b.type = 'button'; b.className = 'lf-chk'; b.dataset.i = i; b.setAttribute('aria-pressed', 'false'); b.innerHTML = `<i aria-hidden="true"></i><span>${esc(A.opts[i].t)}</span>`; q('ck').appendChild(b);
+        b.onclick = () => { if (b.disabled) return; pick.has(i) ? pick.delete(i) : pick.add(i); b.setAttribute('aria-pressed', pick.has(i)); api.sfx.tap(); }; });
+      q('sub').onclick = () => {
+        if (!pick.size) return api.oops('Chọn ít nhất một việc nên làm nhé.', 'shock', 1600);
+        tries++;
+        const wrong = A.opts.map((o, i) => o.ok !== pick.has(i)), nWrong = wrong.filter(Boolean).length;
+        if (nWrong) {
+          const picksBad = A.opts.filter((o, i) => !o.ok && pick.has(i)), missed = A.opts.filter((o, i) => o.ok && !pick.has(i)).length;
+          api.oops(picksBad.length ? picksBad[0].why : `Còn thiếu ${missed} việc nên làm. Thử lại nhé!`, 'shock', 3200); return;
+        }
+        q('sub').disabled = true; api.yay('Xử lý chuẩn!');
+        q('ck').querySelectorAll('.lf-chk').forEach(b => { const o = A.opts[+b.dataset.i]; b.disabled = true; b.classList.add(o.ok ? 'right' : 'wrong'); b.innerHTML = `<i aria-hidden="true">${o.ok ? '✓' : '✕'}</i><span>${esc(o.t)}<small>${esc(o.why)}</small></span>`; });
+        q('fb').innerHTML = `<div class="lf-go"><button class="btn go big" type="button" id="nx">Tiếp tục</button></div>`;
+        q('nx').focus({ preventScroll: true });
+        q('nx').onclick = () => { q('nx').disabled = true; const s2 = tries === 1 ? 1 : tries === 2 ? .6 : .3; const best = C.opts.find(o => o.k === 'tot');
+          next((s1 + s2) / 2, [review(k === 'tot', `Bạn hỏi mượn tiền: ${best.t}`, best.why, 'Chưa xác minh ngay'),
+            ...A.opts.filter(o => o.ok).map(o => review(tries === 1, `Sau khi lỡ chuyển tiền: ${o.t}`, o.why, 'Phải làm lại')),
+            review(tries === 1, 'Không chuyển thêm "phí lấy lại tiền", không xóa bằng chứng', A.opts.filter(o => !o.ok).map(o => o.why).join(' '), 'Phải làm lại')]); };
+      };
+    }, 'Gọi cho Na');
+  }
+
+  // Bàn học 800×360: laptop, điện thoại có thông báo, kính lúp
+  function deskSvg(happy) {
+    return `<svg viewBox="0 0 800 360" role="img" aria-label="Bàn học có laptop, điện thoại đang báo tin nhắn và một chiếc kính lúp"><rect width="800" height="360" fill="#e8f1fb"/><g opacity=".4">${Array.from({ length: 20 }, (_, i) => `<rect x="${i * 40}" width="18" height="250" fill="#d6e6f5"/>`).join('')}</g>
+      <rect x="560" y="40" width="190" height="130" rx="14" fill="#bfe6ff" ${K3}/><path d="M655 40v130M560 105h190" ${K3}/>
+      <rect y="250" width="800" height="110" fill="#d9a66b"/><rect x="200" y="236" width="560" height="22" rx="8" fill="#c98952" ${K3}/>
+      <rect x="300" y="120" width="200" height="116" rx="10" fill="#cfe3f4" ${K3}/><rect x="312" y="132" width="176" height="92" rx="4" fill="${happy ? '#dff1e2' : '#8fb8de'}"/>
+      ${happy ? `<path d="M370 178l20 20 40-40" fill="none" stroke="#2f6a47" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>` : `<path d="M330 160h120M330 180h90M330 200h110" stroke="#fff" stroke-width="7" stroke-linecap="round"/>`}
+      <g transform="translate(560 150)"><rect width="56" height="90" rx="10" fill="#5b3a32" ${K3}/><rect x="6" y="10" width="44" height="66" rx="4" fill="#fff"/>${happy ? '' : `<circle cx="48" cy="6" r="14" fill="#e8624e" ${K}/><text x="48" y="12" font-size="16" font-weight="900" text-anchor="middle" fill="#fff">3</text>`}<path d="M14 26h28M14 38h20" stroke="#8fb8de" stroke-width="4" stroke-linecap="round"/></g>
+      <g transform="translate(650 190) rotate(-20)"><circle r="26" fill="#fff8" stroke="${L0}" stroke-width="7"/><circle r="26" fill="none" stroke="#ffd256" stroke-width="3"/><path d="M18 18l26 26" stroke="${L0}" stroke-width="10" stroke-linecap="round"/><path d="M18 18l26 26" stroke="#c98952" stroke-width="5" stroke-linecap="round"/></g>
+    </svg>`;
+  }
+};
+
 })();

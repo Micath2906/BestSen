@@ -82,4 +82,100 @@ don_phong: {
   ],
   lesson: 'Không gian sống gọn gàng, sạch sẽ giúp phòng tránh tai nạn sinh hoạt và giữ tinh thần thoải mái khi học tập.',
 },
+// ============ BÀI 5 (theo ĐỜI SỐNG.md) · CHUYỆN Ở KHU TRỌ ============
+// Mỗi tình huống có 4 cách phản hồi. k: 'tot' (nên làm), 'tam' (tạm được), 'khong' (không nên).
+// Nội dung kỹ năng giao tiếp: cần giảng viên/chuyên gia tâm lý duyệt (can_tham_dinh).
+giao_tiep: {
+  can_tham_dinh: true,
+  story: 'Sống tự lập không có nghĩa là sống một mình! Ở khu trọ mới, Mochi gặp đủ chuyện: bạn cùng phòng bừa bộn, bạn bè rủ rê, hàng xóm hiểu lầm, và có lúc cần nhờ người khác giúp. Cùng Mochi chọn cách phản hồi khéo léo nhé!',
+  cases: [
+    { id: 've_sinh', ic: 'bat', name: 'Bồn rửa chất đầy', short: 'Bạn cùng phòng không giữ vệ sinh chung',
+      who: 'Bạn cùng phòng', say: 'Ba ngày nay chén bát của bạn cùng phòng chất đầy bồn rửa, bắt đầu có mùi và kiến bò. Mochi khó chịu lắm rồi...',
+      opts: [
+        { k: 'tot', t: 'Chọn lúc cả hai rảnh, nói nhẹ nhàng: "Mình hơi khó chịu khi bồn rửa có mùi. Mình chia lịch rửa chén nhé?"', why: 'Nói về cảm nhận của mình ("mình thấy...") thay vì trách móc, kèm một đề nghị cụ thể. Bạn ấy dễ hợp tác hơn.' },
+        { k: 'tam', t: 'Lặng lẽ rửa hết cho xong, không nói gì', why: 'Tránh được va chạm trước mắt, nhưng chuyện sẽ lặp lại và Mochi ngày càng ấm ức.' },
+        { k: 'khong', t: 'Đăng status bóng gió về "người ở bẩn" lên mạng', why: 'Bạn ấy bị mất mặt trước mọi người, mâu thuẫn to hơn mà bồn rửa vẫn đầy.' },
+        { k: 'khong', t: 'Bỏ hết chén bẩn lên giường bạn ấy cho "nhớ đời"', why: 'Trả đũa làm hai bên căng thẳng, có khi cãi nhau to.' },
+      ] },
+    { id: 'tu_choi', ic: 'bia', name: 'Lời rủ đi nhậu', short: 'Bạn bè rủ rê điều không phù hợp',
+      who: 'Bạn cùng lớp', say: '"Tối nay đi nhậu tới khuya đi Sen! Xong tự chạy xe về, gần mà." Sáng mai Mochi có bài thi giữa kỳ.',
+      opts: [
+        { k: 'tot', t: '"Mai mình thi rồi nên không đi được. Cuối tuần mình đi ăn chè nha! Mà uống rồi thì đừng tự chạy xe nhé."', why: 'Từ chối rõ ràng, lịch sự, nói lý do ngắn gọn và gợi ý dịp khác. Nhắc bạn không lái xe sau khi uống rượu bia.' },
+        { k: 'tam', t: 'Nói dối là đang bị ốm', why: 'Thoát được lần này, nhưng lần sau bạn lại rủ và Mochi phải nghĩ lý do mới.' },
+        { k: 'khong', t: 'Nhận lời cho khỏi mất lòng, uống xong tự chạy xe về', why: 'Vừa mất sức cho bài thi, vừa nguy hiểm: đã uống rượu bia thì không lái xe.' },
+        { k: 'khong', t: 'Mắng bạn: "Rủ gì toàn trò vô bổ!"', why: 'Từ chối kiểu này làm bạn bè tổn thương và xa cách.' },
+      ] },
+    { id: 'hieu_lam', ic: 'tin', name: 'Tin nhắn nhóm khu trọ', short: 'Hiểu lầm với người xung quanh',
+      who: 'Cô hàng xóm phòng bên', say: 'Trong nhóm chat khu trọ: "Phòng 203 đêm qua ồn ào tới 1 giờ sáng, mất ngủ cả xóm!" Nhưng phòng 203 của Mochi đi ngủ từ 11 giờ...',
+      opts: [
+        { k: 'tot', t: 'Nhắn riêng hoặc qua gặp cô, bình tĩnh giải thích và cảm ơn cô đã báo, rồi cùng tìm xem tiếng ồn từ đâu', why: 'Bình tĩnh và tôn trọng giúp gỡ hiểu lầm nhanh. Nói chuyện riêng, trực tiếp dễ hiểu nhau hơn cãi trong nhóm đông người.' },
+        { k: 'tam', t: 'Im lặng cho qua, coi như không thấy', why: 'Không cãi nhau, nhưng cả xóm vẫn nghĩ phòng 203 gây ồn.' },
+        { k: 'khong', t: 'Vào nhóm chat cãi tay đôi, viết in hoa cho cô biết mình oan', why: 'Lời qua tiếng lại trước đông người làm cả hai mất mặt, chuyện nhỏ hóa to.' },
+        { k: 'khong', t: 'Tối nay mở nhạc thật to cho "đúng tiếng"', why: 'Trả đũa biến hiểu lầm thành mâu thuẫn thật.' },
+      ] },
+    { id: 'nho_giup', ic: 'sot', name: 'Ốm một mình', short: 'Cần nhờ người khác giúp đỡ',
+      who: 'Mochi', say: 'Tối nay Mochi sốt, mệt rã rời, không đi mua đồ ăn nổi. Bạn cùng phòng về quê, người thân thì ở xa.',
+      opts: [
+        { k: 'tot', t: 'Nhắn bạn thân hoặc hàng xóm quen, nói rõ tình trạng và nhờ việc cụ thể: "Mua giúp mình hộp cháo được không?". Nếu thấy nặng hơn thì đi khám hoặc gọi 115', why: 'Nhờ giúp là kỹ năng, không phải yếu đuối. Nói rõ cần gì thì người khác dễ giúp. Khó thở, sốt cao không hạ, lơ mơ là dấu hiệu cần cấp cứu.' },
+        { k: 'tam', t: 'Đăng story "mệt quá..." rồi chờ xem có ai hỏi không', why: 'Có thể có người hỏi thăm, nhưng không ai biết Mochi cần giúp gì, hay cần gấp tới đâu.' },
+        { k: 'khong', t: 'Cố chịu một mình, sợ làm phiền người khác', why: 'Ở một mình khi bệnh có thể nguy hiểm. Bạn bè thường sẵn lòng giúp nếu được nhờ.' },
+        { k: 'khong', t: 'Tự mua thuốc uống theo một bài đăng trên mạng', why: 'Tự uống thuốc theo mạng dễ sai thuốc, sai liều. Hỏi dược sĩ hoặc bác sĩ.' },
+      ] },
+  ],
+  lesson: 'Sống tự lập nhưng không sống một mình: nói chuyện lịch sự, biết từ chối, bình tĩnh gỡ hiểu lầm và dám nhờ giúp đỡ khi cần.',
+},
+// ============ BÀI 6 (theo ĐỜI SỐNG.md) · THÁM TỬ MẠNG ============
+// MeoBank, truongsen.edu.vn... là tên GIẢ LẬP trong game, không phải tổ chức thật.
+// Nội dung an toàn số: cần chuyên gia duyệt (can_tham_dinh). Lừa đảo luôn kèm bước xử lý sau sự cố.
+tham_tu_mang: {
+  can_tham_dinh: true,
+  story: 'Điện thoại của Mochi cứ "ting ting" suốt: tin nhắn ngân hàng, link học bổng, bạn thân hỏi mượn tiền... Thật hay giả đây? Làm thám tử mạng cùng Mochi nào!',
+  sms: {
+    from: 'MeoBank',
+    // f: là dấu hiệu lừa đảo; why: giải thích hiện ra khi chạm đúng
+    parts: [
+      { t: 'MeoBank thông báo: ' },
+      { t: 'Tài khoản của quý khách sẽ bị KHÓA trong 24 giờ', f: true, name: 'Hù dọa, hối thúc', why: 'Kẻ gian tạo cảm giác gấp gáp để bạn không kịp suy nghĩ.' },
+      { t: ' do đăng nhập bất thường. Vui lòng xác minh tại ' },
+      { t: 'meobank-xacminh.top/dangnhap', f: true, name: 'Link lạ', why: 'Tên miền này không phải trang chính thức meobank.vn. Đừng bấm link trong tin nhắn; hãy tự mở app ngân hàng.' },
+      { t: ' và ' },
+      { t: 'nhập mã OTP vừa gửi tới máy', f: true, name: 'Đòi mã OTP', why: 'Không ai có quyền hỏi mã OTP của bạn, kể cả nhân viên ngân hàng. Có OTP là kẻ gian rút được tiền.' },
+      { t: ' để giữ tài khoản. ' },
+      { t: 'Xác minh ngay nhận quà 500.000đ!', f: true, name: 'Quà hấp dẫn bất thường', why: 'Ngân hàng không tặng tiền chỉ vì bạn "xác minh". Quà quá hời là mồi nhử.' },
+    ],
+  },
+  hint: 'Trang chính thức: ngân hàng MeoBank là meobank.vn, trường của Mochi là truongsen.edu.vn.',
+  zones: { an_toan: 'Có vẻ an toàn', dang_ngo: 'Đáng ngờ' },
+  links: [
+    { id: 'l1', t: 'meobank.vn', z: 'an_toan', why: 'Đúng tên miền chính thức. Dù vậy, tốt nhất vẫn tự gõ địa chỉ hoặc mở app.' },
+    { id: 'l2', t: 'daotao.truongsen.edu.vn/lich-thi', z: 'an_toan', why: 'Phần đứng ngay trước ".edu.vn" là "truongsen": đây là trang con của trường.' },
+    { id: 'l3', t: 'rneobank.vn', z: 'dang_ngo', why: 'Chữ "rn" đứng sát nhau trông giống chữ "m": tên miền giả mạo.' },
+    { id: 'l4', t: 'meobank.vn.xac-minh.info/login', z: 'dang_ngo', why: 'Tên miền thật là "xac-minh.info". Chữ "meobank.vn" ở đầu chỉ để đánh lừa.' },
+    { id: 'l5', t: 'meobank-uudai.top', z: 'dang_ngo', why: 'Ghép thêm chữ "uu-dai" và đuôi lạ: không phải trang của ngân hàng.' },
+    { id: 'l6', t: 'truongsen-hocbong.com/nhan-ngay', z: 'dang_ngo', why: 'Không phải tên miền của trường. Học bổng thật được thông báo qua trang, email của trường.' },
+  ],
+  chat: {
+    who: 'Na (bạn thân)',
+    msg: ['Sen ơi, mình đang kẹt quá', 'Cho mình mượn gấp 2 triệu nha, mai trả liền', 'Chuyển vào tài khoản này giúp mình: TRAN VAN B. Tài khoản của anh họ mình đó'],
+    opts: [
+      { k: 'tot', t: 'Gọi điện hoặc gọi video cho Na qua số điện thoại mình đã biết để hỏi thật', why: 'Xác minh bằng kênh khác là cách chắc chắn nhất. Tài khoản mạng xã hội của bạn có thể đã bị chiếm.' },
+      { k: 'tam', t: 'Nhắn hỏi lại ngay trong cuộc chat này: "Na thật hả?"', why: 'Nếu tài khoản bị chiếm, kẻ gian sẽ trả lời y như thật. Cần hỏi qua kênh khác.' },
+      { k: 'khong', t: 'Chuyển ngay, bạn thân mà', why: 'Tên chủ tài khoản là người lạ, giục chuyển gấp: dấu hiệu lừa đảo quen thuộc.' },
+      { k: 'khong', t: 'Chuyển 1 triệu thôi cho chắc', why: 'Chuyển ít hay nhiều đều có thể mất tiền. Phải xác minh trước.' },
+    ],
+    reveal: 'Mochi gọi cho Na. Na bảo: "Mình có nhắn gì đâu! Hình như tài khoản mạng xã hội của mình bị hack rồi."',
+  },
+  after: {
+    q: 'Bạn cùng phòng của Mochi đã lỡ chuyển tiền cho một tin nhắn y hệt. Chọn TẤT CẢ việc nên làm ngay:',
+    opts: [
+      { ok: true, t: 'Gọi ngay tổng đài chính thức của ngân hàng (số in sau thẻ hoặc trong app) để báo và nhờ hỗ trợ', why: 'Báo càng sớm càng tốt để ngân hàng hỗ trợ kịp thời.' },
+      { ok: true, t: 'Chụp lại tin nhắn, số tài khoản nhận tiền, biên lai chuyển khoản', why: 'Đây là bằng chứng cần cho ngân hàng và công an.' },
+      { ok: true, t: 'Trình báo công an phường nơi gần nhất', why: 'Công an tiếp nhận và xử lý các vụ lừa đảo qua mạng.' },
+      { ok: true, t: 'Báo cho bạn bè biết tài khoản của Na đã bị chiếm', why: 'Để người khác không bị lừa tiếp.' },
+      { ok: false, t: 'Chuyển thêm "phí" cho một người tự nhận là lấy lại tiền giúp', why: 'Đây là chiêu lừa lần hai, nhắm vào người vừa bị lừa.' },
+      { ok: false, t: 'Xóa hết tin nhắn cho đỡ xấu hổ', why: 'Xóa tin nhắn là mất bằng chứng. Bị lừa không phải lỗi đáng xấu hổ; quan trọng là xử lý nhanh.' },
+    ],
+  },
+  lesson: 'Chậm lại trước mọi tin nhắn hối thúc: không đưa OTP, không bấm link lạ, xác minh qua kênh khác trước khi chuyển tiền. Lỡ bị lừa thì báo ngân hàng và công an ngay.',
+},
 };
