@@ -911,6 +911,8 @@ html.mob .tlogo h1{font-size:44px!important;padding:6px 22px 10px}
 <script src="games.js"></script>
 <script src="smart-data.js"></script>
 <script src="smart-games.js"></script>
+<script src="life-data.js"></script>
+<script src="life-games.js"></script>
 <script src="be-adulting.js"></script>
 <script>
 'use strict';
@@ -1236,7 +1238,7 @@ function renderDecor() {
   const firstFit = id => { const L = ISO.layout(kind); for (let y = 0; y < L.D; y++) for (let x = 0; x < L.W; x++) if (ISO.fits(kind, id, x, y, S.isoPos, S.placed)) return [x, y]; return null; };
   const put = (id, at) => { if (ISO.WALL.includes(id)) { S.placed.push(id); return true; } const d = ISO.DEFAULT_POS[kind][id]; let c = at && ISO.fits(kind, id, at[0], at[1], S.isoPos, S.placed) ? at : (S.isoPos[id] && ISO.fits(kind, id, ...S.isoPos[id], S.isoPos, S.placed) ? S.isoPos[id] : (ISO.fits(kind, id, d[0], d[1], S.isoPos, S.placed) ? d : firstFit(id))); if (!c) { toast('Phòng hết chỗ rồi, cất bớt đồ nhé.'); return false; } S.isoPos[id] = c; S.placed.push(id); return true; };
   $('dinv').innerHTML = '';
-  D.shop.filter(i => i.slot === 'room').forEach(i => { const has = S.owned.includes(i.id), on = S.placed.includes(i.id), b = document.createElement('button');
+  D.shop.filter(i => i.slot === 'room' && (!i.lesson || S.owned.includes(i.id))).forEach(i => { const has = S.owned.includes(i.id), on = S.placed.includes(i.id), b = document.createElement('button');
     b.className = 'citem ' + (on ? 'on' : has ? '' : 'no'); b.setAttribute('aria-label', `${i.name}${on ? ', đang trong phòng, chạm để cất' : has ? ', chạm để đặt vào phòng' : ', chưa có'}`);
     b.innerHTML = `<div class="dthumb">${ISO.thumb(i.id)}</div>${esc(i.name)}<span class="tag">${on ? 'Trong phòng' : has ? (ISO.WALL.includes(i.id) ? 'Treo tường' : 'Kéo vào sàn') : 'Chưa có · ' + vnd(i.price)}</span>`;
     if (!has) b.onclick = () => { toast('Món này mua ở Cửa hàng (Quỹ Nhu cầu cá nhân).'); show('shop'); };
@@ -1398,7 +1400,7 @@ const RAR = D.rarity;
 const giftPic = (it, sz = 64) => it.slot === 'room' ? `<span class="gp" style="width:${sz}px">${ISO.thumb(it.id)}</span>` : `<span class="gp" style="width:${sz}px">${thumb(it.slot, it.id, sz)}</span>`;
 // Rút 1 món chưa có theo độ hiếm; hết độ hiếm đó thì lấy độ hiếm gần nhất. Trả về null nếu đã đủ bộ sưu tập.
 function drawItem(rar) {
-  const pool = r => D.shop.filter(i => (i.rar || 0) === r && !S.owned.includes(i.id));
+  const pool = r => D.shop.filter(i => (i.rar || 0) === r && !i.lesson && !S.owned.includes(i.id));
   for (const r of [rar, rar - 1, rar + 1, rar - 2, rar + 2, rar - 3, rar + 3]) { if (r < 0 || r > 3) continue; const p = pool(r); if (p.length) return p[Math.floor(Math.random() * p.length)]; }
   return null;
 }
@@ -1408,6 +1410,7 @@ function grantItem(it, src) { S.owned.push(it.id); log('nhan_qua_do', { id: it.i
 function giftCard(g) {
   if (!g) return '';
   if (g.none) return `<div class="giftdrop none"><div><b>${esc(g.none)}</b><span class="small muted">Lên sao để chắc chắn nhận quà. 3 sao dễ ra đồ hiếm hơn.</span></div></div>`;
+  if (g.lesson) return `<div class="giftdrop r2" style="--rc:#2f6a47"><div><span class="rtag" style="background:#2f6a47">Phần thưởng bài học</span><b>+${g.xp} XP${g.lesson.length ? ' và ' + g.lesson.map(i => esc(i.name)).join(', ') : ''}</b><span class="small muted">${g.lesson.length ? 'Nội thất mới, vào Nhà > Trang trí để đặt.' : ''}</span></div>${g.lesson.map(i => `<div class="gpic">${giftPic(i, 64)}</div>`).join('')}</div>`;
   if (g.full) return `<div class="giftdrop"><div><b>Bạn đã sưu tập đủ mọi món đồ!</b><span class="small muted">Quà lần này đổi thành +15 XP.</span></div></div>`;
   const it = g.it, r = RAR[it.rar || 0];
   return `<div class="giftdrop r${it.rar || 0}" style="--rc:${r.color}"><div class="gpic">${giftPic(it, 76)}</div><div><span class="rtag" style="background:${r.color}">${r.name}</span><b>${esc(it.name)}</b><span class="small muted">${it.slot === 'room' ? 'Nội thất mới, vào Nhà > Trang trí để đặt.' : 'Trang phục mới, vào Nhà > Thay đồ để mặc.'}</span></div></div>`;
@@ -1424,7 +1427,7 @@ function renderShop() {
   $('scoach').hidden = !(S.tut === 'shop' || S.tut === 'pet');
   if (S.tut === 'shop') $('scoach').innerHTML = `<h2>Đổi quà thành đồ dùng</h2><p style="margin:4px 0 0">Quà của gia đình đã vào Quỹ Thiết yếu. Hãy mua <b>một món đồ ăn</b> cho Mochi ở mục "Đồ cho Mochi" bên dưới.</p>`;
   if (S.tut === 'pet') { $('scoach').innerHTML = `<h2>Mua xong rồi!</h2><p style="margin:4px 0 10px">Giờ về Nhà học chăm Mochi: bấm các nút tròn dưới phòng để cho ăn, uống nước, đi vệ sinh.</p><button class="btn go" id="sgo">Về nhà nuôi Mochi</button>`; $('sgo').onclick = () => show('home'); }
-  $('sgrid').innerHTML = D.shop.map(i => { const own = S.owned.includes(i.id); const pv = i.slot === 'room' ? ISO.thumb(i.id) : A.cat({ mood: 'happy', wear: { [i.slot]: i.id }, size: 96 }); const r = RAR[i.rar || 0]; return `<div class="card sitem"><div class="pv">${pv}</div><span class="rtag" style="background:${r.color}">${r.name}</span><b>${esc(i.name)}</b>${own ? '<span class="chip">Đã có</span>' : `<button class="btn go" data-b="${i.id}">${A.icon.coin(20)} ${vnd(i.price)}</button>`}</div>`; }).join('');
+  $('sgrid').innerHTML = D.shop.filter(i => !i.lesson || S.owned.includes(i.id)).map(i => { const own = S.owned.includes(i.id); const pv = i.slot === 'room' ? ISO.thumb(i.id) : A.cat({ mood: 'happy', wear: { [i.slot]: i.id }, size: 96 }); const r = RAR[i.rar || 0]; return `<div class="card sitem"><div class="pv">${pv}</div><span class="rtag" style="background:${r.color}">${r.name}</span><b>${esc(i.name)}</b>${own ? '<span class="chip">Đã có</span>' : `<button class="btn go" data-b="${i.id}">${A.icon.coin(20)} ${vnd(i.price)}</button>`}</div>`; }).join('');
   $('sgrid').querySelectorAll('[data-b]').forEach(b => b.onclick = () => { const it = D.shop.find(i => i.id === b.dataset.b); payWith(it.price, 'G', 'Mua ' + it.name, () => { S.owned.push(it.id); if (it.slot === 'room') { S.placed.push(it.id); } else S.wear[it.slot] = it.id; log('mua', { id: it.id }); save(); hud(); renderShop(); toast('Đã mua ' + it.name + (it.slot === 'room' ? '. Vào Nhà > Trang trí để sắp xếp.' : '. Vào Nhà > Thay đồ để phối đồ.')); }); });
 }
 // ---------- Thành tựu ----------
@@ -1445,7 +1448,7 @@ function openGame(id) {
   if (!unlocked(id)) return;
   audio(); sfx.tap();
   const g = D.games[id];
-  $('ptitle').textContent = `Trạm ${ORDER.indexOf(id) + 1} · ${g.name}`; $('play').hidden = false; $('stage').innerHTML = ''; $('stage').scrollTop = 0;
+  { const c = chOf(id); $('ptitle').textContent = `${c.name} · Bài ${c.games.indexOf(id) + 1} · ${g.name}`; } $('play').hidden = false; $('stage').innerHTML = ''; $('stage').scrollTop = 0;
   cur = { id, timers: [], rafs: [], cleanups: [], mistakes: [] };
   log('mo_game', { id });
   const api = makeApi(id);
@@ -1512,7 +1515,9 @@ function finish(id, res, me) {
   let xp = newStars * 25 + 5;
   // Quà: qua trạm lần đầu hoặc lên sao thì chắc chắn có; chơi lại không lên sao thì hên xui. Không có tiền thưởng.
   let gift = null;
-  if (!s) gift = { none: 'Qua trạm (ít nhất 1 sao) để nhận quà.' };
+  // Bài có phần thưởng cố định (Bài 6, Bài 7): lần đầu qua bài nhận XP và đồ thưởng thay cho quà ngẫu nhiên
+  if (s && prev === 0 && g.reward) { xp += g.reward.xp; const its = g.reward.items.map(i => D.shop.find(x => x.id === i)).filter(i => i && !S.owned.includes(i.id)); its.forEach(i => grantItem(i, id)); gift = { lesson: its, xp: g.reward.xp }; }
+  else if (!s) gift = { none: 'Qua trạm (ít nhất 1 sao) để nhận quà.' };
   else if (newStars > 0 || first || Math.random() < M.giftReplay) { const it = drawItem(rollRarity(s)); if (it) { grantItem(it, id); gift = { it }; } else { gift = { full: true }; xp += 15; } }
   else gift = { none: 'Lần này hộp quà trống.' };
   if (s && !S.monthIds.includes(id)) S.monthIds.push(id); S.monthPlays = S.monthIds.length; petTick(1); S.xp += xp; if (res.civic) S.civic += res.civic;

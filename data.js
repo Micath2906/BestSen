@@ -4,7 +4,7 @@ window.DATA = {
 // Lộ trình theo đúng hành trình của tân sinh viên: chuẩn bị → tìm trọ → đi lại → đi làm thêm → khi ốm
 chapters: [
   // 3 chương. art: cảnh nền dùng lại từ levels.js. spots: vị trí % của từng bài trên lộ trình (theo thứ tự).
-  { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú và sắp lịch sinh hoạt.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24'], chest: 'den_day', spots: { vali: [13, 76], can_3_hu: [31, 50], hop_dong: [50, 74], vneid: [69, 48], gio_24: [87, 72] }, mochi: [5, 90] },
+  { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú, sắp lịch sinh hoạt, tự nấu ăn và dọn phòng gọn gàng.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24', 'nau_an', 'don_phong'], chest: 'den_day', spots: { vali: [10, 78], can_3_hu: [23, 52], hop_dong: [36, 76], vneid: [50, 50], gio_24: [63, 76], nau_an: [77, 52], don_phong: [91, 74] }, mochi: [3, 92] },
   { id: 'sk', art: 'c5', name: 'Sức khỏe', place: 'Bệnh viện', intro: 'Bạn cùng phòng bị sốt. Sơ cứu đúng cách, chọn đúng khoa và khám BHYT không bị mắng.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt'], chest: 'vuong_mien', spots: { bac_si: [20, 74], chuyen_khoa: [50, 50], bhyt: [80, 74] }, mochi: [6, 90] },
   { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe, bình tĩnh khi va chạm và tự lên lịch cho một ngày nhiều điểm đến.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham', 'toi_uu_lich'], chest: 'mu_bao_hiem', spots: { lap_route: [12, 74], cong_tau: [30, 48], khoang_tau: [50, 72], xe_may: [70, 46], va_cham: [88, 70], toi_uu_lich: [88, 36] }, mochi: [4, 90] },
 ],
@@ -19,6 +19,8 @@ games: {
   khoang_tau: { name: 'Khoang Tàu Văn Minh', area: 'Di chuyển & Giao thông', verb: 'Phản xạ nhanh', badge: 'Perfect Civic Sen', wear: {} },
   xe_may: { name: 'Bắt Bệnh Xe Máy', area: 'Tài chính & Đời sống', verb: 'Soi điểm hỏng', badge: 'Thợ Máy Tập Sự', wear: { face: 'kinh_bao_ho' } },
   va_cham: { name: 'Hiện Trường Va Chạm', area: 'Pháp lý & An toàn', verb: 'Xếp chuỗi hành động', badge: 'Sen Bình Tĩnh', wear: { head: 'mu_bao_hiem' } },
+  nau_an: { name: 'Đầu Bếp Tập Sự', area: 'Tài chính & Đời sống', verb: 'Đi chợ, nấu ăn, bảo quản', badge: 'Đầu Bếp Tiết Kiệm', wear: {}, reward: { xp: 100, items: ['bo_bep'] } },
+  don_phong: { name: 'Cứu Lấy Căn Phòng', area: 'Tài chính & Đời sống', verb: 'Dọn phòng an toàn, gọn gàng', badge: 'Thánh Dọn Nhà', wear: {}, reward: { xp: 120, items: ['cay_nho', 'den_hoc'] } },
   toi_uu_lich: { name: 'Tối Ưu Hành Trình', area: 'Di chuyển & Giao thông', verb: 'Xếp lịch nhiều điểm đến', badge: 'Nhà Hoạch Định Hành Trình', wear: {} },
   bac_si: { name: 'Bác Sĩ Mèo Tập Sự', area: 'Sức khỏe & An sinh', verb: 'Đo nhiệt + chọn đồ', badge: 'Bác Sĩ Phụ Tận Tâm', wear: { head: 'mu_bac_si' } },
   chuyen_khoa: { name: 'Chuyên Khoa Chuẩn Xác', area: 'Sức khỏe & An sinh', verb: 'Kéo vào đúng khoa', badge: 'La Bàn Bệnh Viện', wear: {} },
@@ -94,6 +96,10 @@ shop: [
   { id: 'tranh', name: 'Tranh treo tường', slot: 'room', price: 120000, rar: 0 },
   { id: 'dem_ngoi', name: 'Đệm ngồi', slot: 'room', price: 90000, rar: 0 },
   { id: 'den_ngu', name: 'Đèn ngủ', slot: 'room', price: 130000, rar: 0 },
+  // Đồ thưởng bài học (lesson): chỉ nhận khi qua bài lần đầu, không rơi ngẫu nhiên, không bán
+  { id: 'bo_bep', name: 'Bộ dụng cụ nhà bếp', slot: 'room', price: 350000, rar: 2, lesson: 'nau_an' },
+  { id: 'cay_nho', name: 'Chậu cây xanh nhỏ', slot: 'room', price: 150000, rar: 1, lesson: 'don_phong' },
+  { id: 'den_hoc', name: 'Đèn bàn học mới', slot: 'room', price: 200000, rar: 1, lesson: 'don_phong' },
 ],
 
 // Cẩm nang mở 100%: mỗi game một trang, xem được mọi lúc
@@ -150,6 +156,20 @@ handbook: {
     'Chụp ảnh toàn cảnh, vị trí xe và biển số trước khi di chuyển xe.',
     'Thỏa thuận bình tĩnh; không thống nhất được thì gọi Cảnh sát giao thông (113).',
     'Không bỏ chạy khỏi hiện trường.'] },
+  nau_an: { can_tham_dinh: true, tips: [
+    'Bữa ăn đủ chất có 3 nhóm: chất đạm (thịt, trứng, đậu), tinh bột (cơm) và rau xanh.',
+    'Đi chợ có danh sách và ngân sách trước; hạn chế đồ chế biến sẵn, mì gói và nước ngọt.',
+    'Rửa tay trước khi nấu; rửa rau rồi mới cắt; dùng thớt riêng cho đồ sống và đồ chín.',
+    'Thịt gà phải nấu chín kỹ. Nấu xong tắt bếp, khóa van gas hoặc ngắt điện bếp từ ngay.',
+    'Thịt sống chưa dùng thì cấp đông; rau đã rửa, trứng để ngăn mát; hành khô, tỏi, gạo, nước mắm để kệ khô ráo.',
+    'Rã đông trong ngăn mát, không để thịt ngoài bàn cả buổi. Giá trong game là số liệu mô phỏng.'] },
+  don_phong: { can_tham_dinh: true, tips: [
+    'Ổ cắm, dây điện để xa nước; lau khô ngay khi làm đổ nước gần ổ điện.',
+    'Bàn ủi, máy sấy dùng xong rút điện ngay; không để đồ nóng gần chăn màn.',
+    'Đồ ăn đã mốc thì bỏ; đồ ăn thừa còn tốt đậy kín, cất tủ lạnh.',
+    'Dao kéo rửa xong cất vào giá hoặc ngăn kéo, không để ở mép bàn.',
+    'Phân loại rác: rác thực phẩm (hữu cơ), rác tái chế (chai, lon, giấy sạch), rác còn lại; làm theo quy định nơi bạn ở.',
+    'Mỗi đồ vật có một chỗ cố định: dọn 10 phút mỗi ngày dễ hơn dọn cả buổi cuối tuần.'] },
   toi_uu_lich: { can_tham_dinh: true, tips: [
     'Ghi các giờ hẹn cố định trước, rồi mới xếp những việc có khung giờ mở cửa vào chỗ trống.',
     'Nơi làm giấy tờ thường nghỉ trưa: xem giờ làm việc trước khi đi.',

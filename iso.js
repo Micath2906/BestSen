@@ -35,6 +35,10 @@ window.ISO = (() => {
     dem_ngoi: { fw: 1, fd: 1, draw: (R, x, y) => R.box(x + .12, y + .12, 0, .76, .76, .26, '#a7c8f2') + R.disc(x + .5, y + .5, .27, .22, '#cfe2fb') },
     den_ngu: { fw: 1, fd: 1, draw: (R, x, y) => { const [bx, by] = R.P(x + .5, y + .5, 0), [tx, ty] = R.P(x + .5, y + .5, 1.9); return R.disc(x + .5, y + .5, .01, .25, '#d9a676') + `<path d="M${bx} ${by} L${tx} ${ty}" stroke="${LN}" stroke-width="3" stroke-linecap="round"/><path d="M${tx - 18} ${ty + 10} L${tx - 11} ${ty - 12} L${tx + 11} ${ty - 12} L${tx + 18} ${ty + 10} Z" fill="#ffe08a" ${SW}/><ellipse cx="${tx}" cy="${ty + 10}" rx="18" ry="5" fill="#fff3c4" ${SW}/>`; } },
     ke_sach: { fw: 1, fd: 1, draw: (R, x, y) => { let g = R.box(x + .1, y + .2, 0, .8, .6, 2.1, '#c98f5a'); [.35, 1.0, 1.65].forEach((z, k) => { ['#f2a64a', '#5fa7d9', '#ef7f6a', '#6cc18a', '#a387e6'].forEach((c, j) => { if ((j + k) % 4 === 3) return; g += R.box(x + .16 + j * .14, y + .78, z, .12, .04, .42 - (j % 2) * .08, c, { noRight: true }); }); }); return g; } },
+    // Đồ thưởng Bài 6, Bài 7
+    bo_bep: { fw: 1, fd: 1, draw: (R, x, y) => { const [hx, hy] = R.P(x + .35, y + .4, 1.02), [ex, ey] = R.P(x + .35, y + .02, 1.02); return R.box(x + .08, y + .12, 0, .84, .76, .9, '#9cc9a8') + R.box(x + .04, y + .08, .9, .92, .84, .08, '#f2d2b0') + R.box(x + .55, y + .25, .98, .32, .5, .05, '#e3c08f') + R.disc(x + .32, y + .5, .99, .2, '#6b625b') + `<path d="M${hx} ${hy} L${ex} ${ey}" stroke="${LN}" stroke-width="5" stroke-linecap="round"/>`; } },
+    cay_nho: { fw: 1, fd: 1, draw: (R, x, y) => { const [sx, sy] = R.P(x + .5, y + .5, .4); return R.box(x + .32, y + .32, 0, .36, .36, .36, '#f4a4b0') + `<g><circle cx="${sx - 6}" cy="${sy - 8}" r="9" fill="#6cc18a" ${SW}/><circle cx="${sx + 6}" cy="${sy - 11}" r="9.5" fill="#7fcf98" ${SW}/><circle cx="${sx}" cy="${sy - 20}" r="8" fill="#8ed9a6" ${SW}/></g>`; } },
+    den_hoc: { fw: 1, fd: 1, draw: (R, x, y) => { const [bx, by] = R.P(x + .35, y + .5, .76), [mx, my] = R.P(x + .35, y + .5, 1.35), [tx, ty] = R.P(x + .6, y + .5, 1.45); return R.box(x + .12, y + .12, 0, .76, .76, .74, '#c98b5a') + R.disc(x + .35, y + .5, .75, .12, '#5fa7d9') + `<path d="M${bx} ${by} L${mx} ${my} L${tx} ${ty}" fill="none" stroke="${LN}" stroke-width="3" stroke-linecap="round"/><path d="M${tx - 4} ${ty - 6} l14 -2 l4 12 l-16 4 z" fill="#5fa7d9" ${SW}/><path d="M${tx + 6} ${ty + 10} l8 14" stroke="#fff3a0" stroke-width="8" opacity=".45"/>`; } },
   };
   const WALL = ['tranh', 'den_day'];
 
@@ -187,7 +191,7 @@ window.ISO = (() => {
   }
   // hình thu nhỏ một món đồ trang trí (kho đồ, cửa hàng)
   // hình thu nhỏ một món đồ trang trí (kho đồ, cửa hàng): khung nhìn bó sát món đồ
-  const EXT = { tham_len: [0, 0, 2, 2, .1], cay_xanh: [.5, .5, 1, 1, 1.9], thap_cao: [.5, .5, 1, 1, 2.6], dem_ngoi: [.5, .5, 1, 1, .6], den_ngu: [.5, .5, 1, 1, 2.3], ke_sach: [.5, .5, 1, 1, 2.2] };
+  const EXT = { tham_len: [0, 0, 2, 2, .1], cay_xanh: [.5, .5, 1, 1, 1.9], thap_cao: [.5, .5, 1, 1, 2.6], dem_ngoi: [.5, .5, 1, 1, .6], den_ngu: [.5, .5, 1, 1, 2.3], ke_sach: [.5, .5, 1, 1, 2.2], bo_bep: [.5, .5, 1, 1, 1.2], cay_nho: [.5, .5, 1, 1, 1.1], den_hoc: [.5, .5, 1, 1, 1.7] };
   function thumb(id) {
     const R = make(2, 2, 2.8);
     let g, bb;
