@@ -53,6 +53,7 @@ css.textContent = `
 .lf-tag{position:absolute;top:-10px;right:-8px;background:#b8452f;color:#fff;font-weight:800;font-size:13px;padding:2px 9px 2px 14px;border:2.5px solid ${L0};border-radius:6px 12px 12px 6px;transform:rotate(8deg);box-shadow:0 2px 0 ${L0};z-index:1}
 .lf-tag::before{content:"";position:absolute;left:4px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#fff;border:1.5px solid ${L0}}
 .lf-cell{display:grid;gap:6px;justify-items:stretch}
+.lf-add.out{background:#fff;color:#b8452f}
 .lf-add:disabled{background:#dff1e2;color:#2f6a47;box-shadow:none;cursor:default}
 .lf-add{min-height:44px;padding:4px 12px;border:2.5px solid ${L0};border-radius:12px;background:var(--lf-sun);font:800 14px Nunito,sans-serif;color:var(--lf-ink);box-shadow:0 3px 0 ${L0};cursor:pointer}
 .lf-add:active{transform:translateY(2px);box-shadow:0 1px 0 ${L0}}
@@ -221,6 +222,8 @@ function lesson(st, api, cfg) {
     if (i >= cfg.phases.length) return end();
     const ph = cfg.phases[i];
     st.innerHTML = `<div class="sw"><div class="lf-top">${steps(i)}<div class="lf-coach" aria-live="polite"><div class="mo">${api.mochi({ mood: 'happy', size: 64 })}</div><div class="bb">${api.esc(ph.hint)}</div></div></div><h2 class="lf-rib">${ph.name}</h2><div id="lfb"></div></div>`;
+    // Xóa thông báo của giai đoạn trước để không đè lên giai đoạn mới
+    const tw = document.getElementById('toasts'); if (tw) tw.replaceChildren();
     st.scrollTop = 0; const h = st.querySelector('h2'); h.tabIndex = -1; h.focus({ preventScroll: true });
     ph.play($('lfb'), (score, rv) => { scores[i] = Math.max(0, Math.min(1, score)); reviews.push(...rv); api.later(500, () => run(i + 1)); });
   }
@@ -269,7 +272,7 @@ window.GAMES.nau_an = (st, api) => {
         <div class="lf-bitems" id="bi"></div><button class="btn go big" id="ck">Nấu thôi</button></div></div>`;
     const q = id => box.querySelector('#' + id);
     D.market.forEach(m => { const cell = document.createElement('div'); cell.className = 'lf-cell'; const t = document.createElement('div'); t.className = 'lf-it'; t.dataset.m = m.id; t.setAttribute('aria-label', `${m.name} ${m.unit}, ${vnd(m.price)}`); t.innerHTML = `<span class="lf-tag">${vnd(m.price)}</span>${card(m.id, esc(m.name), m.unit, BG[m.bad ? 'junk' : m.g])}`; cell.appendChild(t); q('mk').appendChild(cell); d.item(t, m);
-      const add = document.createElement('button'); add.className = 'lf-add'; add.type = 'button'; add.textContent = '+ Bỏ vào giỏ'; add.setAttribute('aria-label', 'Bỏ ' + m.name + ' vào giỏ'); add.addEventListener('pointerdown', e => e.stopPropagation()); add.addEventListener('keydown', e => e.stopPropagation()); add.onclick = e => { e.stopPropagation(); basket.add(m.id); api.sfx.coin(); draw(); }; cell.appendChild(add); });
+      const add = document.createElement('button'); add.className = 'lf-add'; add.type = 'button'; add.textContent = '+ Bỏ vào giỏ'; add.setAttribute('aria-label', 'Bỏ ' + m.name + ' vào giỏ'); add.addEventListener('pointerdown', e => e.stopPropagation()); add.addEventListener('keydown', e => e.stopPropagation()); add.onclick = e => { e.stopPropagation(); if (basket.has(m.id)) { basket.delete(m.id); api.sfx.tap(); } else { basket.add(m.id); api.sfx.coin(); } draw(); }; cell.appendChild(add); });
     d.target(q('bk'), m => { basket.add(m.id); api.sfx.coin(); draw(); });
     function draw() {
       const items = D.market.filter(m => basket.has(m.id)), sum = items.reduce((a, m) => a + m.price, 0), have = g => items.some(m => m.g === g && !m.bad);
@@ -279,7 +282,7 @@ window.GAMES.nau_an = (st, api) => {
       q('gr').innerHTML = Object.entries(D.groups).map(([g, n]) => `<span class="${have(g) ? 'ok' : ''}" style="--c:${G[g]}"><i></i>${n}${have(g) ? ' ✓' : ''}</span>`).join('');
       q('bi').innerHTML = items.map(m => `<button data-rm="${m.id}" aria-label="Bỏ ${esc(m.name)} khỏi giỏ">${ic(m.id)}${esc(m.name)} ✕</button>`).join('');
       q('bi').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { basket.delete(b.dataset.rm); api.sfx.tap(); draw(); });
-      q('mk').querySelectorAll('[data-m]').forEach(t => { const on = basket.has(t.dataset.m); t.classList.toggle('in', on); const a = t.parentElement.querySelector('.lf-add'); a.disabled = on; a.textContent = on ? 'Đã trong giỏ' : '+ Bỏ vào giỏ'; });
+      q('mk').querySelectorAll('[data-m]').forEach(t => { const on = basket.has(t.dataset.m); t.classList.toggle('in', on); const a = t.parentElement.querySelector('.lf-add'); a.classList.toggle('out', on); a.textContent = on ? '− Bỏ ra khỏi giỏ' : '+ Bỏ vào giỏ'; a.setAttribute('aria-label', (on ? 'Bỏ ' + D.market.find(x => x.id === t.dataset.m).name + ' ra khỏi giỏ' : 'Bỏ ' + D.market.find(x => x.id === t.dataset.m).name + ' vào giỏ')); });
       const miss = Object.keys(D.groups).filter(g => !have(g));
       api.coach(!items.length ? `Chọn món cho đủ Đạm, Tinh bột, Rau xanh mà không quá ${vnd(D.budget)} nhé!` : sum > D.budget ? 'Ối, vượt ngân sách rồi! Bớt một món nhé.' : miss.length ? `Còn thiếu ${miss.map(g => D.groups[g].toLowerCase()).join(', ')}.` : 'Đĩa đủ 3 màu rồi! Bấm "Nấu thôi" nào.', sum > D.budget ? 'shock' : miss.length ? 'happy' : 'love');
     }
@@ -293,12 +296,14 @@ window.GAMES.nau_an = (st, api) => {
       if (miss.length) { api.oops(`Còn thiếu ${miss.map(g => D.groups[g].toLowerCase()).join(', ')}. Bữa ăn đủ chất cần cả 3 nhóm.`, 'sad', 3200); return; }
       if (sum > D.budget) { api.oops(`Vượt ngân sách ${vnd(sum - D.budget)}. Bớt một món hoặc chọn món rẻ hơn.`, 'shock', 3200); return; }
       api.yay(`Giỏ đủ chất, còn dư ${vnd(D.budget - sum)}!`); q('ck').disabled = true;
-      next(1 - (tries - 1) * .2, [review(tries === 1, `Đi chợ: ${items.map(m => m.name).join(', ')} (${vnd(sum)})`, 'Bữa ăn đủ chất có chất đạm, tinh bột và rau xanh. Ưu tiên đồ tươi, hạn chế đồ chế biến sẵn và nước ngọt.', 'Phải sửa ' + (tries - 1) + ' lần')]);
+      // Cho người chơi kịp đọc thông báo trước khi sang giai đoạn sau
+      api.later(1500, () => next(1 - (tries - 1) * .2, [review(tries === 1, `Đi chợ: ${items.map(m => m.name).join(', ')} (${vnd(sum)})`, 'Bữa ăn đủ chất có chất đạm, tinh bột và rau xanh. Ưu tiên đồ tươi, hạn chế đồ chế biến sẵn và nước ngọt.', 'Phải sửa ' + (tries - 1) + ' lần')]));
     };
   }
 
   function order(box, next) {
-    const put = Array(D.steps.length).fill(null); let tries = 0, safety = 0; const d = hunt(st, api, api.dnd());
+    // firstOk[i]: bước i đã nằm đúng vị trí ngay lần bấm "Vào bếp" đầu tiên hay chưa (dùng cho phần Nhìn lại)
+    const put = Array(D.steps.length).fill(null), firstOk = []; let tries = 0, safety = 0; const d = hunt(st, api, api.dnd());
     box.innerHTML = `<div class="lf-row r2"><div class="lf-board"><div class="lf-slots" id="sl"></div></div><div><div class="lf-pool" id="pl" aria-label="Các thẻ chưa xếp"></div><div class="lf-go"><button class="btn go big" id="ck">Vào bếp</button></div></div></div><div id="ck2"></div>`;
     const q = id => box.querySelector('#' + id);
     const slots = D.steps.map((_, i) => { const s = document.createElement('div'); s.className = 'lf-slot'; s.setAttribute('aria-label', 'Bước ' + (i + 1)); s.innerHTML = `<span class="pin" aria-hidden="true">${i + 1}</span><div data-c></div>`; q('sl').appendChild(s); d.target(s, k => { const o = put.indexOf(k); if (o >= 0) put[o] = null; put[i] = k; api.sfx.tap(); draw(); }); return s; });
@@ -311,10 +316,11 @@ window.GAMES.nau_an = (st, api) => {
       if (put.includes(null)) { api.oops('Còn bước chưa xếp lên bảng.', 'shock'); return; }
       tries++;
       const wrong = put.map((k, i) => k !== i), pos = id => put.indexOf(D.steps.findIndex(s => s.id === id));
+      if (tries === 1) D.steps.forEach((_, i) => firstOk[i] = put[i] === i);
       if (!wrong.some(Boolean)) {
         api.yay('Chuẩn quy trình! Mochi vào bếp đây.'); api.coach('Xèo xèo... thơm quá!', 'love');
         q('ck2').innerHTML = `<div class="lf-scene" style="margin-top:14px">${kitchenSvg('cook')}${api.cat([60, 20, 16, 'happy'])}</div>`; q('ck').disabled = true;
-        api.later(1800, () => next(1 - (tries - 1) * .25 - safety * .15, D.steps.map((s, i) => review(tries === 1, `Bước ${i + 1}: ${s.t}`, s.why, 'Xếp lại'))));
+        api.later(1800, () => next(1 - (tries - 1) * .25 - safety * .15, D.steps.map((s, i) => review(firstOk[i], `Bước ${i + 1}: ${s.t}`, s.why, 'Xếp sai lần đầu'))));
         return;
       }
       slots.forEach((s, i) => s.classList.toggle('bad', wrong[i]));

@@ -272,30 +272,52 @@ G.gio_24 = (st, api) => {
   const CLASS = [7, 8, 9, 10, 13, 14];
   const h = Array(24).fill(null); CLASS.forEach(i => h[i] = 'hoc');
   let brush = 'ngu', tries = 0;
-  st.innerHTML = `<div class="sw"><div class="hint">Lịch học cố định: <b>7h–11h</b> và <b>13h–15h</b> (đã tô sẵn). Chọn khối rồi chạm hoặc rê qua các múi giờ để tô. Cần: làm thêm 4 tiếng, tự học, ăn uống, vận động, di chuyển và ngủ đủ.</div>
+  st.innerHTML = `<div class="sw"><div class="hint">Lịch học cố định: <b>7h–11h</b> và <b>13h–15h</b> (đã tô sẵn, không đổi được). Chọn khối rồi chạm hoặc rê qua các múi giờ để tô, hoặc bấm <b>−</b> / <b>+</b> để bớt, thêm giờ. Cần: làm thêm 4 tiếng, tự học, ăn uống, vận động, di chuyển và ngủ đủ.</div>
    <div class="col2"><div class="box" style="display:grid;place-items:center"><svg id="ring" viewBox="-168 -168 336 336" style="width:min(360px,100%);touch-action:none"></svg></div>
    <div><div id="brs" class="row"></div><div class="box" style="margin-top:12px"><b>Năng lượng dự kiến của Mochi</b><div class="timer" style="height:18px;margin:8px 0"><i id="en" style="background:#5fa77a"></i></div><div id="cnt" class="small"></div></div><div class="row" style="margin-top:12px;justify-content:space-between"><div style="width:90px" id="gc">${api.mochi({ size: 90 })}</div><button class="btn go" id="sim">Chạy thử một ngày</button></div></div></div></div>`;
   const ring = $('ring', st);
   function seg(i) { const a0 = (i / 24) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / 24) * Math.PI * 2 - Math.PI / 2, r0 = 70, r1 = 140, p = (r, a) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`; return `M${p(r0, a0)} L${p(r1, a0)} A${r1} ${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 0 0 ${p(r0, a0)}Z`; }
   function draw() {
     ring.innerHTML = h.map((b, i) => { const c = b ? B.find(x => x.id === b).col : '#f3ebe0'; const a = ((i + .5) / 24) * Math.PI * 2 - Math.PI / 2; return `<path d="${seg(i)}" data-h="${i}" fill="${c}" stroke="${L}" stroke-width="2"/>${i % 3 === 0 ? `<text x="${(152 * Math.cos(a - .13)).toFixed(0)}" y="${(152 * Math.sin(a - .13) + 4).toFixed(0)}" font-size="11" font-weight="800" text-anchor="middle" fill="${L}">${i}h</text>` : ''}${CLASS.includes(i) && b !== 'hoc' ? `<circle cx="${(105 * Math.cos(a)).toFixed(0)}" cy="${(105 * Math.sin(a)).toFixed(0)}" r="5" fill="#d9675f"/>` : ''}`; }).join('') + `<circle r="66" fill="#fff" stroke="${L}" stroke-width="3"/><text y="6" font-size="20" font-weight="900" text-anchor="middle" fill="${L}">24 giờ</text>`;
-    $('brs', st).innerHTML = B.map(b => `<button class="btn" data-b="${b.id}" style="min-height:44px;background:${brush === b.id ? b.col + '66' : '#fff'};color:inherit;${brush === b.id ? 'outline:3px solid #4b3328;outline-offset:1px' : ''}" aria-pressed="${brush === b.id}"><span style="width:14px;height:14px;border-radius:4px;background:${b.col};border:2px solid ${L}"></span>${b.name}</button>`).join('') + `<button class="btn" data-b="" style="min-height:44px" aria-pressed="${!brush}">Tẩy</button>`;
+    $('brs', st).innerHTML = B.filter(b => b.id !== 'hoc').map(b => `<button class="btn" data-b="${b.id}" style="min-height:44px;background:${brush === b.id ? b.col + '66' : '#fff'};color:inherit;${brush === b.id ? 'outline:3px solid #4b3328;outline-offset:1px' : ''}" aria-pressed="${brush === b.id}"><span style="width:14px;height:14px;border-radius:4px;background:${b.col};border:2px solid ${L}"></span>${b.name}</button>`).join('') + `<button class="btn" data-b="" style="min-height:44px" aria-pressed="${!brush}">Tẩy</button>`;
     $('brs', st).querySelectorAll('[data-b]').forEach(x => x.onclick = () => { brush = x.dataset.b || null; draw(); });
     const c = count(), e = energy(c);
     $('en', st).style.width = e + '%'; $('en', st).style.background = e > 70 ? '#5fa77a' : e > 40 ? '#e59a4a' : '#d9675f';
-    $('cnt', st).innerHTML = B.map(b => `${b.name}: <b>${c[b.id] || 0}h</b>`).join(' · ') + ` · Trống: <b>${h.filter(x => !x).length}h</b>`;
+    // Bảng số giờ: mỗi hoạt động (trừ lịch học cố định) có nút − / + để bớt, thêm 1 giờ
+    $('cnt', st).innerHTML = `<div style="display:grid;gap:4px;margin-top:4px">${B.map(b => `<div class="row" style="justify-content:space-between;align-items:center;gap:6px;flex-wrap:nowrap"><span style="display:flex;align-items:center;gap:6px"><span style="width:14px;height:14px;border-radius:4px;background:${b.col};border:2px solid ${L};flex:none"></span>${b.name}</span>${b.id === 'hoc' ? `<b>${c[b.id] || 0}h</b> <span class="muted">(cố định)</span>` : `<span class="row" style="gap:6px;flex-wrap:nowrap"><button class="btn" data-dec="${b.id}" style="min-width:44px;min-height:44px;padding:0" aria-label="Bớt 1 giờ ${b.name}" ${c[b.id] ? '' : 'disabled'}>−</button><b style="min-width:30px;text-align:center" aria-live="polite">${c[b.id] || 0}h</b><button class="btn" data-inc="${b.id}" style="min-width:44px;min-height:44px;padding:0" aria-label="Thêm 1 giờ ${b.name}">+</button></span>`}</div>`).join('')}<div style="text-align:right">Trống: <b>${h.filter(x => !x).length}h</b></div></div>`;
+  }
+  // + : lấp giờ trống nằm sát khối cùng loại (để khối liền mạch); Ngủ ưu tiên ban đêm; còn lại lấy đầu đoạn giờ trống dài nhất
+  function inc(id) {
+    const free = h.map((x, i) => x ? -1 : i).filter(i => i >= 0);
+    if (!free.length) return api.oops('Hết giờ trống rồi. Bấm − ở hoạt động khác để nhường giờ nhé!', 'shock', 1800);
+    const next = free.find(i => h[(i + 23) % 24] === id) ?? free.find(i => h[(i + 1) % 24] === id) ?? (id === 'ngu' ? [23, 22, 0, 21, 1, 2, 3, 4, 5, 6].find(i => !h[i]) : undefined) ?? longestRun(free);
+    h[next] = id; api.sfx.tap(); draw();
+  }
+  function longestRun(free) { let best = free[0], bl = 0; free.filter(i => h[(i + 23) % 24]).forEach(i => { let n = 0; while (n < 24 && !h[(i + n) % 24]) n++; if (n > bl) { bl = n; best = i; } }); return best; }
+  // − : bỏ giờ ở cuối một khối cùng loại, trả về giờ trống
+  function dec(id) {
+    const idx = h.map((x, i) => x === id ? i : -1).filter(i => i >= 0);
+    if (!idx.length) return;
+    const end = idx.filter(i => h[(i + 1) % 24] !== id).pop() ?? idx.pop();
+    h[end] = null; api.sfx.tap(); draw();
   }
   const count = () => h.reduce((a, b) => (b && (a[b] = (a[b] || 0) + 1), a), {});
   function energy(c) { let e = 100; const s = c.ngu || 0; if (s < 7) e -= (7 - s) * 14; if ((c.lam || 0) > 4) e -= ((c.lam || 0) - 4) * 10; if (!c.vd) e -= 10; if ((c.an || 0) < 2) e -= 12; return Math.max(5, Math.min(100, e)); }
   let painting = false;
-  ring.addEventListener('pointerdown', e => { painting = true; paint(e); });
+  ring.addEventListener('pointerdown', e => { painting = true; paint(e, true); });
   ring.addEventListener('pointermove', e => { if (painting) paint(e); });
   const pu = () => painting = false; addEventListener('pointerup', pu); api.onCleanup(() => removeEventListener('pointerup', pu));
-  function paint(e) { const t = document.elementFromPoint(e.clientX, e.clientY); if (!t || t.dataset.h == null) return; const i = +t.dataset.h; if (h[i] === brush) return; h[i] = brush; api.sfx.tap(); draw(); }
+  function paint(e, tap) { const t = document.elementFromPoint(e.clientX, e.clientY); if (!t || t.dataset.h == null) return; const i = +t.dataset.h;
+    // Giờ học trên lớp là lịch cố định: không tô, không tẩy đè được (chỉ nhắc khi chạm, rê qua thì bỏ qua)
+    if (CLASS.includes(i)) { if (tap) api.oops('Đây là giờ học cố định trên lớp, không tô đè được. Hãy tô vào giờ trống nhé!', 'shock', 1600); return; } if (h[i] === brush) return; h[i] = brush; api.sfx.tap(); draw(); }
+  $('cnt', st).addEventListener('click', e => { const t = e.target.closest('[data-inc],[data-dec]'); if (!t) return; t.dataset.inc ? inc(t.dataset.inc) : dec(t.dataset.dec);
+    const again = $('cnt', st).querySelector(`[data-${t.dataset.inc ? 'inc' : 'dec'}="${t.dataset.inc || t.dataset.dec}"]`); if (again && !again.disabled) again.focus(); });
   draw();
   $('sim', st).onclick = () => {
-    tries++; const c = count(), over = CLASS.filter(i => h[i] === 'lam').length, empty = h.filter(x => !x).length;
+    const c = count(), over = CLASS.filter(i => h[i] === 'lam').length, empty = h.filter(x => !x).length;
+    // Chưa tô kín chỉ là nhắc nhở, không tính là một lần thử (không trừ điểm)
     if (empty) return api.oops(`Còn ${empty} giờ chưa tô. Tô kín vòng tròn nhé!`, 'shock', 1600);
+    tries++;
     if ((c.ngu || 0) < 5) { $('gc', st).innerHTML = api.mochi({ mood: 'sleep', size: 90 }); return api.oops('Ngủ dưới 5 tiếng: Mochi gục luôn trên bàn học!', 'sleep', 2400); }
     if (over) return api.oops('Ca làm thêm đè lên giờ học trên lớp rồi!', 'cry', 2200);
     const req = [['Ngủ 7–9 tiếng', (c.ngu || 0) >= 7 && (c.ngu || 0) <= 9, 'Ngủ đủ giúp nhớ bài và có năng lượng.'], ['Làm thêm đúng 4 tiếng', (c.lam || 0) === 4, 'Đủ thu nhập mà không quá sức.'], ['Tự học ít nhất 2 tiếng', (c.tu || 0) >= 2, 'Ôn bài ngoài giờ lên lớp.'], ['Ăn uống ít nhất 2 tiếng', (c.an || 0) >= 2, 'Ba bữa đều đặn.'], ['Có vận động/thư giãn', (c.vd || 0) >= 1, 'Giảm căng thẳng.'], ['Có thời gian di chuyển', (c.di || 0) >= 1, 'Đi học, đi làm cũng tốn thời gian.'], ['Giữ đủ lịch học', CLASS.every(i => h[i] === 'hoc'), 'Không bỏ tiết trên lớp.']];
