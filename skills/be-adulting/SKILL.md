@@ -51,6 +51,7 @@ Poster:
 ```json
 {
   "loai": "poster",
+  "hinh": "mô tả cảnh minh họa bằng tiếng Anh, tối đa 40 từ",
   "muc": "do | vang | xanh",
   "tieu_de": "tên tình huống, ngắn",
   "tom_tat": "một câu trấn an + việc quan trọng nhất",
@@ -71,6 +72,7 @@ Câu trả lời thường:
 {
   "loai": "tra_loi",
   "tieu_de": "câu hỏi tóm lại, ngắn",
+  "hinh": "mô tả cảnh minh họa bằng tiếng Anh, tối đa 40 từ",
   "tra_loi": "2–5 câu trả lời thẳng vào câu hỏi",
   "y_chinh": ["tối đa 4 ý làm được ngay"],
   "hoi_them": "một câu hỏi làm rõ hoặc null",
@@ -78,3 +80,7 @@ Câu trả lời thường:
   "tram": "id trạm luyện tập liên quan hoặc null"
 }
 ```
+
+## 6. Trường "hinh" (mô tả tranh minh họa)
+
+Viết bằng tiếng Anh, tối đa 40 từ, tả một cảnh dễ thương, bình tĩnh có chú mèo Mochi đang làm đúng việc nên làm (ví dụ: "Mochi the cat neatly sorting a plastic bottle into a blue recycling bin in a cozy rented room"). Không có chữ, không người thật, không máu hay vết thương, không cận cảnh thuốc, kim tiêm hay vũ khí. Poster đỏ (muc "do") để "hinh" rỗng.

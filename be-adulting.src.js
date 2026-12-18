@@ -1,7 +1,8 @@
 // PROTOTYPE - NOT FOR PRODUCTION
 // Trợ lý khẩn cấp @be-adulting: chạy skill skills/be-adulting/SKILL.md bằng Claude (khả năng "sample" của trang),
 // tra Cẩm nang để làm căn cứ, kiểm tra dấu hiệu nguy hiểm ngay trên máy trước khi AI trả lời.
-// Không có AI (xem ngoại tuyến) thì dùng poster soạn sẵn + tìm trong Cẩm nang.
+// Không có Claude (ví dụ trên GitHub Pages) thì dùng Gemini qua máy chủ trung gian của nhóm (ba-config.js → server/gemini-proxy),
+// có vẽ minh họa. Không có cả hai thì dùng poster soạn sẵn + tìm trong Cẩm nang.
 window.BeAdulting = (() => {
 const SKILL = __SKILL__;
 const L = '#5a3a2e';
@@ -19,6 +20,26 @@ const ICON = {
   shield: '<path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="#8fe3c7" stroke="#5a3a2e" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 12l2.5 2.5 4.5-5" fill="none" stroke="#5a3a2e" stroke-width="1.8"/>',
   heart: '<path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z" fill="#f0a3a8" stroke="#5a3a2e" stroke-width="1.8"/>',
 };
+// Gemini qua máy chủ trung gian: cùng giao diện với sample() của Claude để phần còn lại không đổi.
+const CFG = window.BA_CONFIG || {};
+const gemini = (() => {
+  if (!CFG.proxy) return null;
+  const base = String(CFG.proxy).replace(/\/+$/, '');
+  const call = async (path, body, signal) => {
+    let r; try { r = await fetch(base + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal }); }
+    catch (e) { throw e && e.name === 'AbortError' ? { code: 'cancelled' } : { code: 'network' }; }
+    if (r.status === 429) throw { code: 'rate_limited' };
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw { code: d.error || 'http_' + r.status };
+    return d;
+  };
+  const msgs = input => typeof input === 'string' ? [{ role: 'user', content: input }] : input;
+  const f = async (input, o = {}) => ({ text: (await call('/ask', { messages: msgs(input) }, o.signal)).text || '' });
+  f.json = async (input, o = {}) => { const t = (await call('/ask', { messages: msgs(input), json: true }, o.signal)).text || ''; try { return JSON.parse(t.replace(/^\s*```(json)?/i, '').replace(/```\s*$/, '')); } catch (e) { throw { code: 'parse' }; } };
+  f.image = (scene, o = {}) => call('/image', { scene }, o.signal);
+  f.provider = 'gemini';
+  return f;
+})();
 const icon = k => `<svg viewBox="0 0 24 24" width="26" height="26">${ICON[k] || ICON.shield}</svg>`;
 const strip = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd');
 
@@ -95,11 +116,13 @@ return function create(ctx) {
   // ---------- khung tra cứu, gắn vào bất kỳ chỗ nào ----------
   function mount(root, opt = {}) {
     let turns = [], ctl = null, busy = false; const uid = Math.random().toString(36).slice(2, 7);
+    if (!document.getElementById('ba-fig-css')) { const c = document.createElement('style'); c.id = 'ba-fig-css'; c.textContent = '.ba-fig{margin:10px 0 0;border:3px solid #5a3a2e;border-radius:18px;overflow:hidden;background:#fff8ec;box-shadow:0 4px 0 #5a3a2e}.ba-fig img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.ba-fig figcaption{padding:6px 12px;font-size:13px;font-weight:700;color:#6b5243}.ba-fig a{color:#2b6ea9;font-weight:800}.ba-shim{aspect-ratio:4/3;background:linear-gradient(100deg,#f6e7d3 30%,#fff8ec 50%,#f6e7d3 70%) 0 0/300% 100%;animation:bash 1.4s linear infinite}@keyframes bash{to{background-position:-150% 0}}.still .ba-shim{animation:none}'; document.head.appendChild(c); }
     root.innerHTML = `<div class="ba">
       <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px"><div style="width:56px;flex:none">${mochiSvg()}</div><div><div style="font-weight:900;font-size:19px">@be-adulting</div><div style="font-size:14px;color:#6b5243" data-st role="status">Hỏi bất cứ điều gì về sống tự lập. Gặp sự cố thì Mochi soạn Poster 3 bước.</div></div></div>
       <p style="margin:0 0 8px;font-size:15px">Nguy hiểm tính mạng: gọi <b>115</b> cấp cứu · <b>114</b> cứu hỏa · <b>113</b> công an.</p>
       <div style="display:flex;gap:6px;flex-wrap:wrap" data-chips>${(opt.chips || ['Bạn cùng phòng bị ngất', 'Sốt 39 độ lúc nửa đêm', 'Lỡ đưa mã OTP cho người lạ', 'Chủ trọ không trả cọc', 'Va chạm xe nhẹ', 'Bị mất ví và căn cước']).map(c => `<button class="chip" style="min-height:44px;cursor:pointer">${esc(c)}</button>`).join('')}</div>
       <label style="display:block;font-weight:800;margin-top:10px" for="ba-i-${uid}">Bạn muốn hỏi gì?</label><form style="display:flex;gap:8px;margin:6px 0 10px" data-f><input id="ba-i-${uid}" data-i maxlength="300" placeholder="${esc(opt.placeholder || 'Ví dụ: bạn mình đau bụng dữ dội bên phải')}" style="flex:1;min-width:0;min-height:48px;border-radius:14px;border:3px solid ${L};padding:0 12px;font:700 16px Nunito,sans-serif"><button class="btn go" data-go>Hỏi</button><button type="button" class="btn" data-stop hidden>Dừng</button></form>
+      ${!getSample() && gemini ? '<p style="margin:-4px 0 10px;font-size:13px;color:#6b5243">Câu hỏi được gửi tới Google Gemini qua máy chủ của nhóm để trả lời, không được lưu lại. Đừng ghi họ tên, số điện thoại, địa chỉ hay mật khẩu.</p>' : ''}
       <div data-thread style="display:grid;gap:10px" aria-live="polite"></div></div>`;
     const $ = s => root.querySelector(s), st = $('[data-st]'), thread = $('[data-thread]');
     root.querySelectorAll('[data-chips] button').forEach(b => b.onclick = () => { $('[data-i]').value = b.textContent; ask(b.textContent); });
@@ -112,14 +135,31 @@ return function create(ctx) {
       if (p.hoi_them) { const h = document.createElement('button'); h.className = 'chip'; h.style.cssText = 'justify-self:start;min-height:44px;cursor:pointer;background:#fff8ec'; h.textContent = 'Mochi hỏi: ' + p.hoi_them; h.onclick = () => $('[data-i]').focus(); thread.appendChild(h); }
       d.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       log('tra_cuu', { muc: p.muc, src: p.src, tram: p.tram, ctx: opt.ctxGame || null }); // không lưu câu hỏi để bảo vệ riêng tư
+      return d;
+    }
+    // Vẽ minh họa (chỉ khi AI có khả năng vẽ, không vẽ cho poster đỏ để người dùng tập trung làm theo các bước)
+    async function illustrate(p, card, sample) {
+      if (!sample || !sample.image || CFG.images === false || p.muc === 'do' || !card) return;
+      const scene = p.hinh || `Mochi the cat calmly handling this everyday situation: ${p.tieu_de}`;
+      const fig = document.createElement('figure'); fig.className = 'ba-fig'; fig.innerHTML = '<div class="ba-shim" role="img" aria-label="Mochi đang vẽ minh họa"></div><figcaption>Mochi đang vẽ minh họa...</figcaption>';
+      card.appendChild(fig);
+      try {
+        const r = await sample.image(scene);
+        const src = `data:${r.mime || 'image/png'};base64,${r.data}`;
+        fig.innerHTML = `<img src="${src}" alt="Minh họa: ${esc(p.tieu_de || 'tình huống')}" loading="lazy"><figcaption>Minh họa do AI vẽ · <a href="${src}" download="be-adulting-minh-hoa.png">Tải ảnh</a></figcaption>`;
+        log('ve_minh_hoa', { ok: 1 });
+      } catch (e) {
+        fig.innerHTML = `<figcaption>${e && e.code === 'rate_limited' ? 'Mochi vẽ hơi nhiều rồi, lát nữa thử lại nhé.' : 'Chưa vẽ được minh họa lúc này.'}</figcaption>`;
+        log('ve_minh_hoa', { ok: 0, err: (e && e.code) || 'x' });
+      }
     }
     async function ask(q) {
       if (busy) return; $('[data-i]').value = ''; bubble(q);
       if (selfHarm(q)) { show(selfHarmPoster()); return; }
       const red = redFlag(q);
-      const sample = getSample();
+      const sample = getSample() || gemini;
       if (red) { const pre = offlinePoster(q, red); show(pre); if (!sample) return; }
-      if (!sample) { const p = offlinePoster(q, null); if (p) show(p); else showTips(q); st.textContent = 'AI chưa bật nên chỉ trả lời được các tình huống có sẵn. Mở game trong claude.ai và cho phép "Hỏi Claude" để hỏi tự do.'; return; }
+      if (!sample) { const p = offlinePoster(q, null); if (p) show(p); else showTips(q); st.textContent = 'Trang này chưa bật AI nên chỉ trả lời được các tình huống có sẵn trong Cẩm nang. Nhóm cần gắn máy chủ Gemini (xem server/gemini-proxy/HUONG-DAN.md).'; return; }
       const hits = search(q, 6, opt.ctxGame);
       const ctxText = `${SKILL}\n\n## Cẩm nang liên quan (chỉ dẫn id này trong "cam_nang")\n${hits.map(h => `- [${h.id}] ${h.t}`).join('\n') || '- (không có đoạn khớp)'}\n\n## Trạm luyện tập có thể gợi ý trong "tram"\n${ORDER.map(id => `${id}: ${D.games[id].name}`).join('; ')}\n${opt.ctxGame ? `\nNgười dùng đang ở trạm: ${D.games[opt.ctxGame].name}.` : ''}${red ? '\nHệ thống đã phát hiện dấu hiệu nguy hiểm: muc phải là "do".' : ''}\n\nChọn kiểu trả lời theo mục 0, rồi chỉ trả lời bằng một đối tượng JSON đúng khuôn ở mục 5. Câu hỏi hoặc tình huống của người dùng:\n"""${q.slice(0, 300)}"""`;
       const msgs = turns.length ? [...turns, { role: 'user', content: `Người dùng nói thêm: """${q.slice(0, 300)}""". Trả lời bằng JSON đúng khuôn ở mục 5 (poster hoặc tra_loi).${red ? ' muc phải là "do".' : ''}` }] : [{ role: 'user', content: ctxText }];
@@ -127,7 +167,7 @@ return function create(ctx) {
       const wait = document.createElement('div'); wait.style.cssText = 'color:#6b5243;font-weight:800'; wait.textContent = red ? 'Trong lúc chờ, hãy làm theo poster đỏ ở trên.' : 'Đang soạn...'; thread.appendChild(wait);
       try {
         const j = await sample.json(msgs, { modelTier: 'quick', cache: false, signal: ctl.signal });
-        const p = clean(j, red); wait.remove(); show(p);
+        const p = clean(j, red); p.hinh = String((j && j.hinh) || '').slice(0, 280); wait.remove(); const card = show(p); illustrate(p, card, sample);
         const hist = [...msgs, { role: 'assistant', content: JSON.stringify(j) }];
         turns = hist.length > 7 ? [hist[0], ...hist.slice(-6)] : hist; // giữ lượt hướng dẫn đầu + 3 lượt gần nhất
         st.textContent = 'Có thể hỏi tiếp để Mochi cập nhật poster.';

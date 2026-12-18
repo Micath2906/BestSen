@@ -1,0 +1,12 @@
+# Cấu hình cho Cloudflare Worker (chỉ cần khi triển khai bằng dòng lệnh wrangler).
+# Triển khai bằng giao diện web thì không cần file này, xem HUONG-DAN.md.
+name = "bestsen-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://micath2906.github.io"
+TEXT_MODEL = "gemini-3.5-flash"
+IMAGE_MODEL = "gemini-2.5-flash-image"
+PER_MINUTE = "12"
+# GEMINI_API_KEY đặt bằng lệnh: npx wrangler secret put GEMINI_API_KEY  (KHÔNG ghi key vào file này)
