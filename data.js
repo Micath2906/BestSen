@@ -6,7 +6,7 @@ chapters: [
   // 3 chương. art: cảnh nền dùng lại từ levels.js. spots: vị trí % của từng bài trên lộ trình (theo thứ tự).
   { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú, sắp lịch sinh hoạt, tự nấu ăn, dọn phòng gọn gàng, giao tiếp khéo léo và an toàn trên mạng.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24', 'nau_an', 'don_phong', 'giao_tiep', 'tham_tu_mang'], chest: 'den_day', spots: { vali: [8, 78], can_3_hu: [18.5, 52], hop_dong: [29, 76], vneid: [39.5, 50], gio_24: [50, 76], nau_an: [60.5, 52], don_phong: [71, 76], giao_tiep: [81.5, 52], tham_tu_mang: [92, 76] }, mochi: [3, 92] },
   { id: 'sk', art: 'c5', name: 'Sức khỏe', place: 'Bệnh viện', intro: 'Bạn cùng phòng bị sốt. Sơ cứu đúng cách, chọn đúng khoa và khám BHYT không bị mắng.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt'], chest: 'vuong_mien', spots: { bac_si: [20, 74], chuyen_khoa: [50, 50], bhyt: [80, 74] }, mochi: [6, 90] },
-  { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe, bình tĩnh khi va chạm và tự lên lịch cho một ngày nhiều điểm đến.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham', 'toi_uu_lich'], chest: 'mu_bao_hiem', spots: { lap_route: [12, 74], cong_tau: [30, 48], khoang_tau: [50, 72], xe_may: [70, 46], va_cham: [88, 70], toi_uu_lich: [88, 36] }, mochi: [4, 90] },
+  { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe, bình tĩnh khi va chạm, lên lịch một ngày nhiều điểm đến, xử lý sự cố giữa đường, quản lý chi phí xe và nhận diện rủi ro giao thông.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham', 'toi_uu_lich', 'khung_hoang', 'quan_ly_xe', 'tham_tu_rui_ro'], chest: 'mu_bao_hiem', spots: { lap_route: [8, 78], cong_tau: [18.5, 52], khoang_tau: [29, 76], xe_may: [39.5, 50], va_cham: [50, 76], toi_uu_lich: [60.5, 52], khung_hoang: [71, 76], quan_ly_xe: [81.5, 52], tham_tu_rui_ro: [92, 76] }, mochi: [3, 92] },
 ],
 games: {
   vali: { name: 'Vali Lên Phố', area: 'Sức khỏe & An sinh', verb: 'Ghép chữ + xếp lưới', badge: 'Sen Gói Ghém Thần Tốc', wear: { neck: 'khan' } },
@@ -24,6 +24,9 @@ games: {
   giao_tiep: { name: 'Chuyện Ở Khu Trọ', area: 'Tài chính & Đời sống', verb: 'Chọn cách phản hồi', badge: 'Hàng Xóm Thân Thiện', wear: {}, reward: { xp: 150, items: [] } },
   tham_tu_mang: { name: 'Thám Tử Mạng', area: 'Pháp lý & An toàn', verb: 'Soi tin nhắn, link, chuyển tiền', badge: 'Công Dân Số Thông Thái', wear: {}, reward: { xp: 150, items: [] } },
   toi_uu_lich: { name: 'Tối Ưu Hành Trình', area: 'Di chuyển & Giao thông', verb: 'Xếp lịch nhiều điểm đến', badge: 'Nhà Hoạch Định Hành Trình', wear: {} },
+  khung_hoang: { name: 'Khủng Hoảng Giữa Hành Trình', area: 'Di chuyển & Giao thông', verb: 'Xử lý sự cố trên đường đi phỏng vấn', badge: 'Người Ứng Biến Bình Tĩnh', wear: {} },
+  quan_ly_xe: { name: 'Quản Lý Phương Tiện', area: 'Di chuyển & Giao thông', verb: 'Quản lý chi phí và an toàn của xe', badge: 'Chủ Xe Có Trách Nhiệm', wear: {} },
+  tham_tu_rui_ro: { name: 'Thám Tử Rủi Ro', area: 'Di chuyển & Giao thông', verb: 'Phân tích rủi ro trong tình huống', badge: 'Thám Tử Đường Phố', wear: {} },
   bac_si: { name: 'Bác Sĩ Mèo Tập Sự', area: 'Sức khỏe & An sinh', verb: 'Đo nhiệt + chọn đồ', badge: 'Bác Sĩ Phụ Tận Tâm', wear: { head: 'mu_bac_si' } },
   chuyen_khoa: { name: 'Chuyên Khoa Chuẩn Xác', area: 'Sức khỏe & An sinh', verb: 'Kéo vào đúng khoa', badge: 'La Bàn Bệnh Viện', wear: {} },
   bhyt: { name: '6 Bước Khám BHYT', area: 'Sức khỏe & An sinh', verb: 'Xếp thứ tự', badge: 'Sen Không Bị Mắng', wear: {} },
@@ -186,6 +189,27 @@ handbook: {
     'Bạn bè nhắn mượn tiền, nhất là vào tài khoản người khác: gọi điện hoặc gọi video xác minh trước.',
     'Lỡ chuyển tiền: gọi ngay tổng đài chính thức của ngân hàng, giữ bằng chứng, trình báo công an phường; báo bạn bè nếu tài khoản bị chiếm.',
     'Mật khẩu mỗi tài khoản một khác, bật xác thực hai lớp; kiểm chứng thông tin trước khi chia sẻ.'] },
+  khung_hoang: { can_tham_dinh: true, tips: [
+    'Trước buổi hẹn quan trọng: xem dự báo thời tiết, lưu số điện thoại người hẹn, mang áo mưa và sạc dự phòng.',
+    'Để dành một khoản tiền dự phòng cho chuyến đi, chỉ dùng khi có sự cố.',
+    'Gặp mưa lớn hay đường ngập: trú ở nơi an toàn hoặc đổi sang phương tiện có mái che. Không cố đi nhanh để bù giờ.',
+    'Thấy giờ đến dự kiến trễ hơn giờ hẹn: nhắn báo ngay, kèm giờ đến mới. Giờ đổi thì báo cập nhật.',
+    'Tin thông báo chính thức (loa nhà ga, ứng dụng của hãng xe) hơn tin đồn trên đường.',
+    'Không đi xuyên qua khu vực đang thi công hay có rào chắn. Giờ và giá trong game là số liệu mô phỏng.'] },
+  quan_ly_xe: { can_tham_dinh: true, tips: [
+    'Mỗi tuần dành vài phút kiểm tra đèn, còi, lốp, phanh và đèn báo trên đồng hồ.',
+    'Thấy dấu hiệu bất thường (đèn chập chờn, lốp mòn nứt, phanh bóp sâu): ngừng dùng xe và nhờ thợ có chuyên môn kiểm tra.',
+    'Trong lúc chờ sửa, đi xe buýt, Metro hoặc đi nhờ. Tiết kiệm tiền không phải lý do để đi xe mất an toàn.',
+    'Xe điện: sạc ở nơi quy định, có người trông; không sạc qua đêm ở hành lang hay lối thoát hiểm.',
+    'Gửi xe ở bãi có vé. Mũ bảo hiểm phải có tem hợp chuẩn và cài quai đúng.',
+    'Lập ngân sách tháng gồm gửi xe, nhiên liệu, bảo dưỡng và một khoản dự phòng. Giá trong game là số liệu mô phỏng.'] },
+  tham_tu_rui_ro: { can_tham_dinh: true, tips: [
+    'Quan sát theo 5 nhóm: môi trường, hạ tầng, phương tiện, hành vi, điều kiện quan sát.',
+    'Trời tối, mưa: giảm tốc, giữ khoảng cách xa hơn, bật đèn, mặc đồ sáng màu khi đi bộ.',
+    'Xe buýt đang dừng và xe tải đang rẽ đều có điểm mù: giảm tốc, không đi sát bên.',
+    'Đi bộ qua đường ở vạch hoặc nơi có đèn, không băng qua từ đầu xe buýt.',
+    'Kiểm tra lốp, đèn, gương, mũ bảo hiểm trước chuyến đi xa.',
+    'Thấy hạ tầng hỏng (đèn đường tắt, rào chắn thiếu đèn): phản ánh qua kênh của địa phương.'] },
   toi_uu_lich: { can_tham_dinh: true, tips: [
     'Ghi các giờ hẹn cố định trước, rồi mới xếp những việc có khung giờ mở cửa vào chỗ trống.',
     'Nơi làm giấy tờ thường nghỉ trưa: xem giờ làm việc trước khi đi.',
