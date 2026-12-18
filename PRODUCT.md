@@ -21,7 +21,7 @@ Học bằng cách làm thật trong game: kéo tờ tiền vào đúng hũ rồ
 Chơi cá nhân, từng phiên ngắn. Bản Web (index.html) và bản Điện thoại (mobile.html) dùng chung code và file lưu. Artifact claude.ai: lưu localStorage + db của artifact; AI qua capability `sample`.
 
 ## Capabilities and Constraints
-- 4 Level, 14 trạm minigame, mọi chương mở tự do; huy hiệu, sao, rương, danh hiệu.
+- 4 Level, 21 trạm minigame, mọi chương mở tự do; huy hiệu, sao, rương, danh hiệu.
 - Ví 3 hũ 50/30/20 (Sinh Tồn, Nâng Cấp, Phòng Thủ); trọ + điện nước trả từ Sinh Tồn; số tiền là số liệu game.
 - Nhà Mochi: nuôi boss (no/vui/sạch/sức khỏe), phòng thay đồ, phòng trang trí đặt đồ tự do.
 - Cẩm nang theo trạm, trợ lý @be-adulting có kiểm tra cờ đỏ cục bộ trước khi gọi AI.

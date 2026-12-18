@@ -30,6 +30,23 @@ Tổng hợp các phần đã thêm vào bản Web và các lỗi đã sửa. Th
 
 ## Các phần đã thêm
 
+### Chương Di chuyển: 4 bài "Di chuyển thông minh"
+
+Chương Di chuyển giờ có 9 bài. Bốn bài mới nằm ở Bài 6 tới Bài 9. Nội dung ở `smart-data.js`, code chơi ở `smart-games.js`. Mọi giờ giấc và giá tiền là **số liệu mô phỏng**; cẩm nang có cờ `can_tham_dinh`.
+
+| Bài | Mã | Cách chơi |
+|---|---|---|
+| Bài 6 · Tối Ưu Hành Trình (The Route Optimizer) | `?game=toi_uu_lich` | Xếp 3–5 điểm đến, chọn phương tiện từng chặng, kiểm tra và tính lại. 3 cấp, cấp 3 có biến cố mưa lớn và đổi giờ hẹn. |
+| Bài 7 · Khủng Hoảng Giữa Hành Trình (Urban Crisis) | `?game=khung_hoang` | Đi phỏng vấn lúc 9:00: chuẩn bị đồ, để dành tiền, chọn cách đi, xử lý 2 sự cố phân nhánh, báo trễ khi cần. 3 cấp. |
+| Bài 8 · Quản Lý Phương Tiện (Personal Vehicle Manager) | `?game=quan_ly_xe` | Chọn xe máy hoặc xe điện, quản lý tiền 4 tuần. Mỗi tuần tự kiểm tra 5 bộ phận và xử lý sự kiện. Cuối tháng có bảng thu chi và biểu đồ cơ cấu. |
+| Bài 9 · Thám Tử Rủi Ro (Risk Detective) | `?game=tham_tu_rui_ro` | Chạm chọn chi tiết nguy hiểm trong tranh, xếp vào 5 nhóm, chọn mức ưu tiên và 3 việc nên làm. 3 màn. |
+
+- Bài có cấp: cấp 1, 2, 3 cho tối đa 1, 2, 3 sao.
+- Chọn phương án mất an toàn bị giới hạn điểm (Quản Lý Phương Tiện: chọn từ 2 lần trở lên thì không qua trạm).
+- Kết quả hiện theo 4 tiêu chí và phần Nhìn lại giải thích từng quyết định.
+- **Cần nhóm duyệt:** giá tiền, thời gian, tên địa điểm; nội dung an toàn giao thông và sạc xe điện.
+
+
 ### Bài mới theo `ĐỜI SỐNG.md`
 
 **Chuyện Ở Khu Trọ** (Bài 5 trong tài liệu, mã `giao_tiep`). Chủ đề: Sống tự lập nhưng không sống một mình!
