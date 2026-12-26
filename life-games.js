@@ -9,7 +9,7 @@ const SH = (x, y, rx, ry, r = 0) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry=
 const css = document.createElement('style');
 css.textContent = `
 .lf{--lf-coral:#d9604a;--lf-sun:#ffd256;--lf-ink:#3b2a20}
-.lf h2.lf-rib{display:inline-block;margin:0 0 12px;padding:6px 22px 8px;background:var(--lf-coral);color:#fff;border:3px solid ${L0};border-radius:14px;box-shadow:0 4px 0 ${L0};font:800 22px/1.2 'Baloo 2',Nunito,sans-serif;-webkit-text-stroke:.6px ${L0};paint-order:stroke fill;transform:rotate(-1deg)}
+.lf h2.lf-rib{display:inline-block;margin:0 0 12px;padding:6px 22px 8px;background:var(--lf-coral);color:#fff;border:3px solid ${L0};border-radius:14px;box-shadow:0 4px 0 ${L0};font:800 22px/1.2 'Baloo 2',Baloo2,sans-serif;-webkit-text-stroke:.6px ${L0};paint-order:stroke fill;transform:rotate(-1deg)}
 .lf-top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:10px}
 .lf-steps{display:flex;gap:0;list-style:none;margin:0;padding:0;align-items:center}
 .lf-steps li{display:flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:#7a5a4e}
@@ -28,7 +28,7 @@ css.textContent = `
 .lf-talk{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
 .lf-bub{position:relative;background:#fff;border:3px solid ${L0};border-radius:20px;padding:14px 18px;font-size:17px;line-height:1.6;box-shadow:0 5px 0 ${L0}}
 .lf-bub::before{content:"";position:absolute;left:-14px;top:34px;border:11px solid transparent;border-right-color:${L0}}
-.lf-bub b.t{display:block;font:800 20px/1.25 'Baloo 2',Nunito,sans-serif;color:#b8452f;margin-bottom:2px}
+.lf-bub b.t{display:block;font:800 20px/1.25 'Baloo 2',Baloo2,sans-serif;color:#b8452f;margin-bottom:2px}
 @media(max-width:560px){.lf-talk{grid-template-columns:76px minmax(0,1fr)}}
 .lf-plan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
 .lf-plan li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:8px;align-items:center;background:#fff;border:3px solid ${L0};border-radius:16px;padding:8px 10px;box-shadow:0 3px 0 ${L0};font-weight:800;font-size:15px}
@@ -55,11 +55,11 @@ css.textContent = `
 .lf-cell{display:grid;gap:6px;justify-items:stretch}
 .lf-add.out{background:#fff;color:#b8452f}
 .lf-add:disabled{background:#dff1e2;color:#2f6a47;box-shadow:none;cursor:default}
-.lf-add{min-height:44px;padding:4px 12px;border:2.5px solid ${L0};border-radius:12px;background:var(--lf-sun);font:800 14px Nunito,sans-serif;color:var(--lf-ink);box-shadow:0 3px 0 ${L0};cursor:pointer}
+.lf-add{min-height:44px;padding:4px 12px;border:2.5px solid ${L0};border-radius:12px;background:var(--lf-sun);font:800 14px Baloo2,sans-serif;color:var(--lf-ink);box-shadow:0 3px 0 ${L0};cursor:pointer}
 .lf-add:active{transform:translateY(2px);box-shadow:0 1px 0 ${L0}}
 .lf-stall{border:3px solid ${L0};border-radius:22px;overflow:hidden;background:#fbe3c4;box-shadow:0 6px 0 ${L0}}
 .lf-awn{height:50px;background:repeating-linear-gradient(90deg,#d9604a 0 44px,#fff8ec 44px 88px);border-bottom:3px solid ${L0};position:relative}
-.lf-awn b{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#fff8ec;border:3px solid ${L0};border-radius:12px;padding:2px 16px;font:800 18px 'Baloo 2',Nunito,sans-serif;white-space:nowrap}
+.lf-awn b{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#fff8ec;border:3px solid ${L0};border-radius:12px;padding:2px 16px;font:800 18px 'Baloo 2',Baloo2,sans-serif;white-space:nowrap}
 .lf-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:20px 12px;padding:26px 14px 16px;background:#fbe3c4}
 .lf-row{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
 .lf-row.r2{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
@@ -88,12 +88,12 @@ css.textContent = `
 .lf-purse .bar i{display:block;height:100%;background:repeating-linear-gradient(135deg,#7fb77e 0 10px,#6aa86a 10px 20px);transition:width .25s}
 .lf-purse .bar i.over{background:repeating-linear-gradient(135deg,#d9604a 0 10px,#c24f3a 10px 20px)}
 .lf-bitems{display:flex;flex-wrap:wrap;gap:6px}
-.lf-bitems button{display:inline-flex;align-items:center;gap:4px;border:2.5px solid ${L0};border-radius:99px;background:#fff;padding:2px 10px 2px 4px;font:800 14px Nunito,sans-serif;cursor:pointer;min-height:44px;box-shadow:0 2px 0 ${L0};color:var(--lf-ink)}
+.lf-bitems button{display:inline-flex;align-items:center;gap:4px;border:2.5px solid ${L0};border-radius:99px;background:#fff;padding:2px 10px 2px 4px;font:800 14px Baloo2,sans-serif;cursor:pointer;min-height:44px;box-shadow:0 2px 0 ${L0};color:var(--lf-ink)}
 .lf-bitems button .lf-ic{width:32px;height:32px}
 .lf-board{border:3px solid ${L0};border-radius:22px;padding:14px;box-shadow:inset 0 0 0 6px #c98952,0 6px 0 ${L0};background:#d9a66b radial-gradient(#c98952 1.4px,transparent 1.6px) 0 0/14px 14px}
 .lf-slots{display:grid;gap:10px}
 .lf-slot{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;min-height:76px;border:3px dashed #fff9;border-radius:16px;background:#fff6;padding:6px 10px}
-.lf-slot .pin{width:40px;height:40px;border-radius:50%;background:#b8452f;border:3px solid ${L0};color:#fff;font:900 18px Nunito,sans-serif;display:grid;place-items:center;box-shadow:0 3px 0 ${L0}}
+.lf-slot .pin{width:40px;height:40px;border-radius:50%;background:#b8452f;border:3px solid ${L0};color:#fff;font:900 18px Baloo2,sans-serif;display:grid;place-items:center;box-shadow:0 3px 0 ${L0}}
 .lf-slot.over{background:#e6f3e8;border-color:#3f7f58}.lf-slot.bad{border:3px solid #b03f2b;background:#fde8e4}
 .lf-card2{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;text-align:left;border:3px solid ${L0};border-radius:14px;background:#fffdf6;padding:6px 12px 6px 6px;font-weight:800;font-size:15px;line-height:1.35;box-shadow:0 4px 0 ${L0};cursor:grab;touch-action:none;min-height:60px;width:100%;color:var(--lf-ink);transform:rotate(var(--r,0deg))}
 .lf-card2.tile{display:grid;width:100%;justify-items:start;min-height:60px;padding:6px 12px 6px 6px;border:3px solid ${L0};background:#fffdf6;box-shadow:0 4px 0 ${L0};border-radius:14px;text-align:left;font-size:15px}
@@ -142,11 +142,11 @@ css.textContent = `
 @media(max-width:620px){.lf-floor{gap:8px 6px;padding:10px 6px}.lf-floor .lf-it{width:96px;padding:6px 4px}.lf-floor .lf-it .dot{width:48px;height:48px}.lf-floor .lf-it .lf-ic{width:40px;height:40px}.lf-floor .lf-it b{font-size:13px}.lf-bin{min-height:110px;padding:4px}.lf-bin>svg{width:64px;height:60px}.lf-bins{gap:8px;margin-top:10px}}
 .lf-score{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
 .lf-score>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:10px;align-items:center;border:3px solid ${L0};border-radius:18px;padding:10px 12px;background:#fff;box-shadow:0 4px 0 ${L0}}
-.lf-score svg{width:48px;height:48px}.lf-score b{display:block;font-size:15px}.lf-score .pct{font:900 22px Nunito,sans-serif;color:#2f6a47}
+.lf-score svg{width:48px;height:48px}.lf-score b{display:block;font-size:15px}.lf-score .pct{font:900 22px Baloo2,sans-serif;color:#2f6a47}
 .lf-score .bar{display:block;height:10px;border-radius:99px;background:#f0e4d4;margin-top:4px;overflow:hidden;border:2px solid ${L0}}.lf-score .bar i{display:block;height:100%;background:#7fb77e}
 .lf-gift{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:10px 0}
 .lf-gift>span{display:grid;justify-items:center;gap:4px;border:3px solid ${L0};border-radius:18px;background:linear-gradient(#fff,#fff3d6);padding:10px 14px;font-weight:800;font-size:14px;box-shadow:0 4px 0 ${L0};min-width:120px}
-.lf-gift .xp{font:900 26px Nunito,sans-serif;color:#7a3fb0}
+.lf-gift .xp{font:900 26px Baloo2,sans-serif;color:#7a3fb0}
 .lf-spark{position:absolute;width:24px;height:24px;pointer-events:none;animation:lfsp 1.6s ease-in-out infinite}
 @keyframes lfsp{0%,100%{transform:scale(.4) rotate(0);opacity:.2}50%{transform:scale(1) rotate(45deg);opacity:1}}
 .still .lf-spark{animation:none;opacity:.9}
@@ -530,7 +530,7 @@ css2.textContent = `
 .lf-sit p{margin:0;font-size:17px;line-height:1.55}
 @media(max-width:560px){.lf-sit{grid-template-columns:64px minmax(0,1fr);padding:10px}.lf-sit svg.si{width:60px;height:60px}.lf-sit p{font-size:15px}}
 .lf-opts{display:grid;gap:10px}
-.lf-opt{display:grid;gap:4px;width:100%;text-align:left;border:3px solid ${L0};border-radius:16px;background:#fffdf6;padding:10px 14px;font:700 16px/1.45 Nunito,sans-serif;color:var(--lf-ink);box-shadow:0 4px 0 ${L0};min-height:56px;cursor:pointer;transition:transform .15s}
+.lf-opt{display:grid;gap:4px;width:100%;text-align:left;border:3px solid ${L0};border-radius:16px;background:#fffdf6;padding:10px 14px;font:700 16px/1.45 Baloo2,sans-serif;color:var(--lf-ink);box-shadow:0 4px 0 ${L0};min-height:56px;cursor:pointer;transition:transform .15s}
 .lf-opt:hover:not([disabled]){transform:translateY(-2px)}
 .lf-opt:focus-visible{outline:4px solid var(--lf-sun);outline-offset:2px}
 .lf-opt[disabled]{cursor:default}
@@ -553,7 +553,7 @@ css2.textContent = `
 .lf-it.lnk{width:200px;padding:12px 10px}
 .lf-bins.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .lf-bin .lf-in.lnk{display:grid;gap:4px;justify-items:center}.lf-bin .lf-in.lnk span{font:700 12px ui-monospace,Consolas,monospace;background:#fff;border:2px solid ${L0};border-radius:8px;padding:1px 6px;word-break:break-all}
-.lf-chk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;border:3px solid ${L0};border-radius:16px;background:#fffdf6;padding:8px 12px;font:700 16px/1.4 Nunito,sans-serif;color:var(--lf-ink);box-shadow:0 3px 0 ${L0};min-height:56px;cursor:pointer}
+.lf-chk{display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;border:3px solid ${L0};border-radius:16px;background:#fffdf6;padding:8px 12px;font:700 16px/1.4 Baloo2,sans-serif;color:var(--lf-ink);box-shadow:0 3px 0 ${L0};min-height:56px;cursor:pointer}
 .lf-chk i{width:30px;height:30px;border-radius:8px;border:3px solid ${L0};background:#fff;display:grid;place-items:center;font-style:normal;font-weight:900}
 .lf-chk[aria-pressed="true"]{background:#fff3bf}.lf-chk[aria-pressed="true"] i::after{content:"✓"}
 .lf-chk.right{background:#e9f6ea;border-color:#2f6a47}.lf-chk.wrong{background:#fdece8;border-color:#b03f2b}

@@ -46,7 +46,7 @@ window.HOME = (() => {
   const BILL = { 1000000: ['#b7e3c6', '#3f7f58'], 500000: ['#bfdcf2', '#2f6f99'], 200000: ['#f6d3b0', '#a35f1f'], 100000: ['#e2d3f0', '#6b4c8a'], 50000: ['#f8cdd3', '#a8434f'], 20000: ['#cfe6ef', '#2f6f7f'], 10000: ['#efe4bf', '#7a6420'] };
   function bill(v, w = 92) {
     const [bg, ink] = BILL[v] || ['#eee', L], t = v >= 1000000 ? (v / 1000000) + ' triệu' : (v / 1000) + 'k';
-    return `<svg class="art cut" viewBox="0 0 92 46" width="${w}" height="${w / 2}" aria-hidden="true"><rect x="2" y="2" width="88" height="42" rx="7" fill="${bg}" ${sw}/><rect x="8" y="8" width="76" height="30" rx="5" fill="none" stroke="${ink}" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="24" cy="23" r="10" fill="#fffdf4" stroke="${ink}" stroke-width="2"/><text x="24" y="28" text-anchor="middle" font-size="13" font-weight="900" fill="${ink}" font-family="Nunito,sans-serif">đ</text><text x="60" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="${ink}" font-family="Nunito,sans-serif">${t}</text></svg>`;
+    return `<svg class="art cut" viewBox="0 0 92 46" width="${w}" height="${w / 2}" aria-hidden="true"><rect x="2" y="2" width="88" height="42" rx="7" fill="${bg}" ${sw}/><rect x="8" y="8" width="76" height="30" rx="5" fill="none" stroke="${ink}" stroke-width="1.6" stroke-dasharray="3 3"/><circle cx="24" cy="23" r="10" fill="#fffdf4" stroke="${ink}" stroke-width="2"/><text x="24" y="28" text-anchor="middle" font-size="13" font-weight="900" fill="${ink}" font-family="Baloo2,sans-serif">đ</text><text x="60" y="29" text-anchor="middle" font-size="15" font-weight="900" fill="${ink}" font-family="Baloo2,sans-serif">${t}</text></svg>`;
   }
 
   // ---------- Đồ ăn & đồ chăm boss (viewBox 60x60) ----------

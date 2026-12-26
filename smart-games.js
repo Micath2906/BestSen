@@ -307,7 +307,7 @@ css.textContent = `
 .rd-hot{position:absolute;transform:translate(-50%,-50%);border-radius:50%;border:0;padding:0;background:transparent;cursor:pointer}
 .rd-hot:focus-visible{outline:3px dashed #fff;box-shadow:0 0 0 3px #2f6f99}
 .rd-hot.on{border:4px solid #ffd256;box-shadow:0 0 0 3px ${L0},inset 0 0 0 3px ${L0};background:rgba(255,210,86,.18)}
-.rd-hot.on::after{content:attr(data-no);position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:#ffd256;border:2.5px solid ${L0};font:800 14px/21px Nunito,sans-serif;color:${L0}}
+.rd-hot.on::after{content:attr(data-no);position:absolute;right:-6px;top:-6px;width:26px;height:26px;border-radius:50%;background:#ffd256;border:2.5px solid ${L0};font:800 14px/21px Baloo2,sans-serif;color:${L0}}
 .rd-hot.found{border:4px solid #5fa77a;background:rgba(95,167,122,.2)}.rd-hot.miss{border:4px dashed #e08a2a;background:rgba(224,138,42,.15)}.rd-hot.fp{border:4px dotted #9b8b80}
 .rd-ping{position:absolute;transform:translate(-50%,-50%);padding:4px 10px;border-radius:99px;background:#fffaf2;border:2px solid var(--line);font-size:13px;font-weight:700;pointer-events:none;white-space:nowrap}
 .rd-steps{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0 0 12px;padding:0;counter-reset:s}

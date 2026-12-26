@@ -1,0 +1,19 @@
+/* Lớp .road (chấm nối các chương) dính vào SVG con đường phủ kín cảnh, làm nền bị sọc chấm */
+svg.road{background:none}
+/* Màn mở đầu: phòng co theo chiều cao màn hình để nút Chơi mới luôn thấy được */
+#title .thero{width:min(760px,100%,max(230px,calc((100dvh - 340px)*1.15)))}
+@media(min-width:641px) and (max-height:860px){#title .tstage{padding:14px 16px 16px!important}#title .tlogo{margin-top:-30px}#title .tlogo h1{font-size:clamp(36px,8vh,64px)!important;padding:6px 32px 10px}#title .tlogo p{margin:12px 0 10px}}
+/* Bản đồ chương trên điện thoại: cảnh cao hơn để các trạm không đè nhau */
+@media(max-width:640px){#v-level #scene{aspect-ratio:1/1.05!important}}
+/* Chuyện hôm nay */
+.daycard{display:grid;gap:10px}.daycard h2{font-size:20px;line-height:26px}.daycard p{margin:0}.dq{font-weight:600}
+.dweek{list-style:none;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin:0;padding:0;text-align:center;font:700 13px var(--display)}
+.dweek i{display:grid;place-items:center;width:34px;height:34px;margin:0 auto 2px;border-radius:50%;border:2.5px dashed #b89a86;background:#fff}
+.dweek .on i{border:2.5px solid var(--ln);background:#ffd98a}.dweek .now i{border-color:var(--coral)}.dweek .now span{color:#a63c29}.dweek svg{width:22px;height:22px}
+.dbt{display:grid;gap:8px}
+.dscene{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center;font-size:17px;font-weight:600}.dscene p{margin:0 0 6px}
+.dopts{display:grid;gap:10px;margin-top:14px}.dopts .btn{justify-content:flex-start;text-align:left;min-height:52px}
+.dgift{display:flex;gap:10px;align-items:center;margin:14px 0 0}.dgift svg{flex:none}
+.dreal{margin-top:12px;padding:12px 14px;border:3px dashed var(--coral);border-radius:16px;background:#fff4ec}.dreal p{margin:2px 0 4px;font-size:17px;font-weight:700}.dreal small{font-size:14px;color:#6b4a3f}
+.dbook{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}.dbook li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border:2.5px solid var(--ln);border-radius:14px;background:#fff}.dbook li.on{background:#e6f4e6}.dbook li b{color:#2f6a47}
+@media(max-width:480px){.dscene{grid-template-columns:76px minmax(0,1fr);font-size:16px}.dscene svg{width:76px;height:auto}}

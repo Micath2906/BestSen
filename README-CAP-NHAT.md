@@ -30,6 +30,17 @@ Tổng hợp các phần đã thêm vào bản Web và các lỗi đã sửa. Th
 
 ## Các phần đã thêm
 
+### 26 bài, Chuyện hôm nay và sửa lỗi (26/12/2026)
+
+- **Thêm 5 bài Sức khỏe** (`health-*.js`, `health2-*.js`): thủ tục phòng khám, bệnh viện, giấc ngủ mùa thi, bụng ổn, sơ cứu. Tổng cộng 26 bài.
+- **Ôn lại và nhiệm vụ tuần:** ý sai trong "Nhìn lại" thành thẻ ôn, mỗi tuần có 3 nhiệm vụ.
+- **Tách file:** CSS sang `css/`, script sang `js/main.js`; bài học nạp khi cần qua `js/loader.js`; phông chữ lưu trong repo.
+- **Chuyện hôm nay** (`daily.js`): mỗi ngày một tình huống khoảng 1 phút, 21 chuyện. Chọn chưa ổn thì chuyện quay lại sau 3 ngày. Nghỉ một ngày không mất gì; quà tính theo số ngày ghé trong tuần (3 và 5 ngày).
+- **Sổ đời thật:** mỗi chuyện kèm một việc nhỏ làm ngoài đời, người chơi tự đánh dấu.
+- Nhật ký nghiên cứu có thêm sự kiện `chuyen_ngay` và `viec_that`. File lưu cũ vẫn dùng được.
+- **Sửa:** nhiệm vụ tuần "Lên thêm 2 sao" và "Học 1 bài chương…" không tính tiến độ; nền lộ trình chương bị sọc chấm; bản đồ bài Thổ Địa Lập Route bị cắt trên điện thoại (nay xoay dọc).
+- **Cần nhóm duyệt:** nội dung 21 chuyện và 21 việc thật (cờ `can_tham_dinh`).
+
 ### Chương Di chuyển: 4 bài "Di chuyển thông minh"
 
 Chương Di chuyển giờ có 9 bài. Bốn bài mới nằm ở Bài 6 tới Bài 9. Nội dung ở `smart-data.js`, code chơi ở `smart-games.js`. Mọi giờ giấc và giá tiền là **số liệu mô phỏng**; cẩm nang có cờ `can_tham_dinh`.

@@ -1,0 +1,162 @@
+/* PROTOTYPE - NOT FOR PRODUCTION
+   Giao diện tháng 12/2026 (frontend-design + góp ý UX của studio). Nạp SAU mọi CSS khác, nên chỉ ghi đè ở đây.
+
+   Kế hoạch thiết kế
+   - Màu: giữ thế giới isometric pastel. Giấy kem #fffaf5, mực nâu #4a2f24, hướng dương #ffc94d cho việc chính.
+     Màu chương dùng để dẫn đường, không để trang trí: Đời sống đào #ffb48f, Sức khỏe hồng #f0a3a8, Di chuyển trời #8fb8de.
+     Màu chương xuất hiện ở vé chương, dải tiêu đề bài học và lộ trình, nên người chơi luôn biết mình đang ở chương nào.
+   - Chữ: Baloo2 (tròn, hợp Mochi) cho tiêu đề, nút, số; Be Vietnam Pro cho nội dung. Thang 13/15/17/21/27/36.
+   - Điểm nhấn duy nhất: thẻ chương là "vé xe buýt" lên phố, có cuống vé răng cưa ghi tiến độ.
+     Hành trình của tân sinh viên là đi từ quê lên Sài Gòn, nên tấm vé là đồ vật của chính thế giới này.
+     Mọi thứ khác giữ yên: một kiểu nút, một kiểu thẻ, viền nâu 3px, bóng đổ khối 4px.
+   - Điện thoại: thanh trên một hàng, nút trạng thái Mochi một hàng cuộn ngang, "Học tiếp" nổi ngay trên thanh tab. */
+
+:root{
+  --paper:#fffaf5;--paper-2:#fff2e8;--ink:#4a2f24;--ink-2:#6e5244;--ln:#5a3a2e;
+  --sun:#ffc94d;--sun-dk:#e0951f;
+  --ch-ds:#ffb48f;--ch-sk:#f0a3a8;--ch-dc:#8fb8de;
+  --fs-xs:13px;--fs-sm:15px;--fs-md:17px;--fs-lg:21px;--fs-xl:27px;--fs-2xl:36px;
+  --r-ctl:16px;--r-card:22px;
+  --lift:0 4px 0 var(--ln);
+}
+body{font-family:"Be Vietnam Pro",system-ui,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3,.btn,.chip{font-family:"Baloo 2","Be Vietnam Pro",sans-serif}
+:focus-visible{outline:3px solid #1f6fa3!important;outline-offset:3px}
+
+/* ---------- Thanh trên ---------- */
+body .top{gap:10px;padding:8px max(2.4vw,12px)}
+body .top .who{margin-right:auto}
+#tstreak .wkf{display:inline-flex;gap:0;margin-right:2px}
+#tstreak .wkf svg{width:16px;height:16px;border:0!important;background:none!important;padding:0!important}
+
+/* ---------- Nhà ---------- */
+@media (min-width:901px){body .hub{grid-template-columns:minmax(0,1.7fr) minmax(300px,380px);gap:24px}}
+.hside{align-content:start}
+body .nextcard h2,body .revcard h2{font-size:var(--fs-lg);line-height:1.2;margin:0 0 6px}
+.revcard{display:grid;gap:12px}
+.revcard .rvhead{display:flex;gap:12px;align-items:center}
+.revcard .rvhead p{margin:2px 0 0}
+.rvic{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#e6f4ec;border:3px solid var(--ln)}
+
+/* Ôn lại (cửa sổ) */
+.rvcard{display:grid;gap:10px;padding:16px 18px;border:3px solid var(--ln);border-radius:var(--r-card);background:#fff}
+.rvq{margin:0;font:700 var(--fs-md)/1.45 "Be Vietnam Pro",sans-serif}
+.rvh{margin:0;color:var(--ink-2);font-size:var(--fs-sm)}
+.rvwhy{padding:12px 14px;border-radius:16px;background:#e6f4ec;border:2px solid #2f7a4a}
+.rvwhy b{font-family:"Baloo 2",sans-serif;color:#2f6a47}.rvwhy p{margin:2px 0 0}
+
+/* ---------- Danh sách chương: vé lên phố ---------- */
+body .lvmap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;justify-items:stretch;max-width:1120px;margin:0 auto;padding:4px 4px 24px}
+body .lvmap .lvroad{display:none}
+body .lvmap .lvcard,body .lvmap .lvcard:nth-child(n){width:100%;transform:none;display:grid;grid-template-rows:auto auto;border:3px solid var(--ln)!important;border-radius:var(--r-card);background:var(--paper)!important;box-shadow:var(--lift),0 14px 22px -14px rgba(90,58,46,.45)!important;overflow:visible;transition:transform .15s var(--ease-out,ease)}
+body .lvmap .lvcard:not(.lock):hover{transform:translateY(-3px)}
+body .lvmap .lvcard{grid-template-rows:150px 1fr}
+body .lvmap .lvcard .sc{height:150px;border:0;border-radius:19px 19px 0 0;transform:none;background:var(--ring)}
+body .lvmap .lvcard .bd{position:relative;padding:18px 18px 16px;border-top:3px dashed var(--ln);background:linear-gradient(var(--paper),var(--paper-2));border-radius:0 0 19px 19px}
+/* răng cưa cuống vé: hai khuyết tròn hai bên đường xé */
+body .lvmap .lvcard .bd::before,body .lvmap .lvcard .bd::after{content:"";position:absolute;top:-15px;width:24px;height:24px;border-radius:50%;background:var(--sky2,#ffeee4);border:3px solid var(--ln)}
+body .lvmap .lvcard .bd::before{left:-15px;clip-path:inset(0 0 0 50%)}
+body .lvmap .lvcard .bd::after{right:-15px;clip-path:inset(0 50% 0 0)}
+body .lvmap .lvcard .row1 h2{font-size:var(--fs-xl)!important;line-height:1.1!important}
+body .lvmap .lvcard .lvbar{height:12px;border-radius:99px;border:2.5px solid var(--ln);background:#fff;overflow:hidden}
+body .lvmap .lvcard .lvbar i{display:block;height:100%;background:var(--ring);border-right:2.5px solid var(--ln)}
+.lvcard .tkno{position:absolute;top:10px;left:12px;z-index:2;padding:2px 12px;border:2.5px solid var(--ln);border-radius:99px;background:var(--paper);font:800 var(--fs-sm)/1.4 "Baloo 2",sans-serif}
+
+/* ---------- Khung bài học ---------- */
+body .pbar{position:relative;gap:12px;padding:10px max(2vw,12px);background:var(--paper);border-bottom:3px solid var(--ln);box-shadow:none}
+body .pbar::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:var(--ch,var(--sun))}
+body .pbar .x{display:inline-flex;align-items:center;gap:6px;min-width:48px;min-height:46px;padding:0 14px 0 10px;border:3px solid var(--ln);border-radius:var(--r-ctl);background:#fff;box-shadow:0 3px 0 var(--ln);font:800 var(--fs-md)/1 "Baloo 2",sans-serif}
+body .pbar .x:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ln)}
+#ptitle{display:grid;gap:0;font-size:var(--fs-lg)!important;line-height:1.15!important}
+#ptitle small{font:700 var(--fs-xs)/1.3 "Be Vietnam Pro",sans-serif;color:var(--ink-2)}
+#ptitle .pdot{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:50%;background:var(--ch);border:2px solid var(--ln);vertical-align:-1px}
+
+/* ---------- Thành tựu: hồ sơ kỹ năng + chứng nhận ---------- */
+.mastery{display:grid;gap:12px;margin:8px 0 22px}
+.mastery h2{font-size:var(--fs-lg);margin:6px 0 0}
+.mgrid,.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.mcard{display:grid;justify-items:center;gap:4px;padding:14px 10px;text-align:center;font:inherit;color:var(--ink);cursor:pointer}
+.mcard b{font-family:"Baloo 2",sans-serif;font-size:var(--fs-md);line-height:1.2}
+.mtier{font-size:var(--fs-xs);font-weight:700;color:var(--ink-2)}
+.certmini{display:grid;justify-items:start;gap:4px;padding:14px 16px;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.certmini b{font:800 var(--fs-lg)/1.15 "Baloo 2",sans-serif}
+.certmini small{color:var(--ink-2)}
+.certmini.off{opacity:.7;cursor:default}
+.cm-seal{padding:1px 12px;border:2.5px solid var(--ln);border-radius:99px;background:var(--c);font:800 var(--fs-xs)/1.5 "Baloo 2",sans-serif}
+.certmini.vang .cm-seal{background:#f2b631}.certmini.dong .cm-seal{background:#e2b08a}.certmini.off .cm-seal{background:#eee4d6}
+.certbig{max-width:640px;margin:0 auto}
+.mlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.mlist li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:2.5px solid var(--ln);border-radius:16px;background:#fff}
+.mlist li b{flex:1;font-family:"Baloo 2",sans-serif;font-size:var(--fs-md)}
+.mst{display:flex;gap:2px}
+
+/* Nhiệm vụ tuần */
+.qlist li.week .qic{background:#e6f4ec}
+
+/* ---------- Điện thoại ---------- */
+@media (max-width:640px){
+  body .top{flex-wrap:nowrap;gap:6px;padding:8px 10px}
+  body .top .lv,body #trank,body #tmonth,body #tstreak,body .top .lbl{display:none!important}
+  body .top .chip{min-height:44px;padding:2px 10px 2px 3px;font-size:var(--fs-sm)}
+  body #sosb .sh{display:inline}
+  body .needbar{display:flex;gap:10px;overflow-x:auto;margin:-26px 4px 0;padding:10px 10px 8px;scroll-snap-type:x mandatory;scrollbar-width:none}
+  body .needbar::-webkit-scrollbar{display:none}
+  body .needbar>*{flex:0 0 76px;scroll-snap-align:start}
+  body .hub{gap:14px}
+  body .nextcard .nx{gap:10px}body .nextcard .nxi{width:52px}body .nextcard #hgo{min-height:52px}
+  body .lvmap .lvcard .sc{height:120px}
+  body .pbar .x span{display:none}
+  #ptitle{font-size:var(--fs-md)!important}
+}
+@media (prefers-reduced-motion:reduce){body .lvmap .lvcard{transition:none}}
+
+/* ---------- Sửa theo kiểm tra UX/a11y của studio ---------- */
+/* Thanh tab nổi không che nút chính */
+body #main{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
+body .tabs{bottom:max(10px,env(safe-area-inset-bottom))}
+body .tabs button{white-space:nowrap;font-size:var(--fs-xs)}
+@media (min-width:641px){body .tabs button span,body .tabs button{line-height:1.2}}
+@media (max-width:640px){
+  body .tabs{padding:6px!important}
+  body .tabs button{min-height:52px;padding:4px 2px;gap:0}
+  body .tabs button svg{width:24px;height:24px}
+  body #main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+/* Màn tiêu đề: nút Chơi mới luôn trong màn hình */
+body .thero{max-height:54vh}
+body .thero svg{max-height:54vh;width:auto;margin:0 auto;display:block}
+/* Màn Nhà máy tính: phòng không đẩy các nút nhu cầu xuống dưới mép */
+@media (min-width:901px){body .hubscene{max-height:min(60vh,560px)}}
+/* Nút bỏ qua phần mở đầu không đè thanh bước */
+@media (max-width:640px){body .iskip{position:static;display:block;margin:8px auto 0}}
+/* Tương phản và cỡ chữ tối thiểu */
+body .rstart{background:#c23f2c;font-size:15px}
+body .rtag,body .flag,body .citem .tag{font-size:13px}
+body #v-ach small{font-size:13px}
+/* Một cỡ nút chính trong mọi bài học */
+#stage .btn.go,#stage .btn.go.big{min-height:52px;font-size:var(--fs-md);padding:8px 22px}
+/* Máy tính bảng: thanh trên một hàng, phòng gọn để thấy nút nhu cầu và Bài tiếp theo */
+@media (max-width:1024px){
+  body .top{flex-wrap:nowrap}
+  body #tmonth{display:none!important}
+  body #sosb .lbl{display:none!important}body #sosb .sh{display:inline!important}
+}
+@media (min-width:641px) and (max-width:900px){body .hubscene{max-height:46vh}body .hscenewrap .scene svg{max-height:46vh}}
+/* Điện thoại: tiêu đề bài học hai dòng, nút Cẩm nang chỉ còn biểu tượng */
+@media (max-width:640px){
+  #phand{font-size:0!important;padding:4px 10px!important;min-width:48px}
+  #phand svg,#phand [data-i] svg{width:24px;height:24px}
+  #ptitle small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+/* Điện thoại: phần mở bài đã có Mochi trong tranh, bỏ Mochi thứ hai cạnh lời thoại để lựa chọn lên cao hơn */
+@media (max-width:640px){
+  #stage .lf-scene ~ .lf-talk{grid-template-columns:minmax(0,1fr)}
+  #stage .lf-scene ~ .lf-talk>:first-child:not(.lf-bub){display:none}
+  #stage .lf-scene ~ .lf-talk .lf-bub::before{display:none}
+  #stage .lf-bub{font-size:16px;line-height:1.55}
+}
+.gload{display:grid;justify-items:center;gap:8px;padding:60px 16px;text-align:center;font:700 var(--fs-md)/1.4 "Baloo 2",sans-serif;color:var(--ink-2)}
+/* Huy hiệu chưa có: làm mờ hình, giữ chữ đủ tương phản */
+body .badge.off{opacity:1}
+body .badge.off svg{opacity:.45;filter:grayscale(1)}
+body .badge.off b,body .badge.off span{color:var(--ink-2)}

@@ -79,7 +79,7 @@ window.ART = (() => {
     if (opt.old) g += `<circle cx="45" cy="56" r="10" fill="none" stroke="${L}" stroke-width="2.5"/><circle cx="75" cy="56" r="10" fill="none" stroke="${L}" stroke-width="2.5"/><path d="M55 56 h10" stroke="${L}" stroke-width="2.5"/>`;
     g += wearNeck(w.neck) + wearFace(w.face) + wearHead(w.head);
     if (mood === 'love') g += heart(100, 22, 10) + heart(20, 28, 7);
-    if (mood === 'sleep') g += `<text x="92" y="24" font-size="17" font-weight="800" fill="#5b7fd6" font-family="Baloo 2,sans-serif">z</text><text x="103" y="12" font-size="12" font-weight="800" fill="#5b7fd6" font-family="Baloo 2,sans-serif">z</text>`;
+    if (mood === 'sleep') g += `<text x="92" y="24" font-size="17" font-weight="800" fill="#5b7fd6" font-family="Baloo2,sans-serif">z</text><text x="103" y="12" font-size="12" font-weight="800" fill="#5b7fd6" font-family="Baloo2,sans-serif">z</text>`;
     return svgWrap(g, opt.size, opt.cls);
   }
   function heart(x, y, s) { return `<path transform="translate(${x} ${y}) scale(${s / 10})" d="M0 3 C-2 -3 -10 -2 -9 4 C-8 9 0 13 0 13 C0 13 8 9 9 4 C10 -2 2 -3 0 3Z" fill="#ff6b81" stroke="${L}" stroke-width="2"/>`; }
@@ -230,9 +230,14 @@ window.ART = (() => {
       khung_hoang: `<path d="M6 14a14 9 0 0 1 28 0z" fill="#8fb8de" ${k}/><path d="M20 14v16a3 3 0 0 1-6 0" fill="none" ${k}/><path d="M10 20l-2 5M18 22l-2 5M28 20l-2 5" stroke="#5a8fc2" stroke-width="2.2" stroke-linecap="round"/><circle cx="30" cy="30" r="7" fill="#fffaf2" ${k}/><path d="M30 26.5V30l2.4 1.6" fill="none" ${k}/>`,
       quan_ly_xe: `<circle cx="10" cy="28" r="6" fill="#4a3a33" ${k}/><circle cx="31" cy="28" r="6" fill="#4a3a33" ${k}/><path d="M8 22q3-9 13-9h6l4 9-6 4H14z" fill="#e07b5a" ${k}/><path d="M27 13l3-6h4" fill="none" ${k}/><rect x="18" y="2" width="12" height="9" rx="2" fill="#9cc9a8" ${k}/><path d="M21 6.5h6" ${k}/>`,
       tham_tu_rui_ro: `<path d="M20 4l15 27H5z" fill="#ffd256" ${k}/><path d="M20 14v8" stroke="#5a3a2e" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="26" r="1.8" fill="#5a3a2e"/><circle cx="29" cy="27" r="7" fill="#fff8ec" fill-opacity=".7" ${k}/><path d="M34 32l4 4" stroke="#c98b5a" stroke-width="3.6" stroke-linecap="round"/>`,
+      phong_kham: `<path d="M5 17 L20 6 L35 17" fill="#d9675f" ${k}/><rect x="8" y="16" width="24" height="19" rx="2" fill="#fffaf2" ${k}/><rect x="16" y="25" width="8" height="10" fill="#9cc9a8" ${k}/><path d="M20 17.5v5 M17.500 20h5" stroke="#d9675f" stroke-width="2.6" stroke-linecap="round"/>`,
+      benh_vien: `<rect x="5" y="13" width="30" height="22" rx="2" fill="#fffaf2" ${k}/><rect x="12" y="5" width="16" height="14" rx="3" fill="#8fb8de" ${k}/><path d="M20 8v8 M16 12h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/><rect x="16" y="25" width="8" height="10" fill="#f6c86e" ${k}/><path d="M9 22h3 M28 22h3 M9 28h3 M28 28h3" ${k}/>`,
       lao_dong: `<rect x="6" y="13" width="28" height="20" rx="4" fill="#c9a8dd" ${k}/><path d="M15 13 v-4 h10 v4" fill="none" ${k}/><path d="M6 21 h28" ${k}/><circle cx="20" cy="22" r="3" fill="#ffd98a" ${k}/>`,
       bac_si: `<rect x="16" y="4" width="8" height="24" rx="4" fill="#fff" ${k}/><rect x="18.5" y="14" width="3" height="14" fill="#d9675f"/><circle cx="20" cy="31" r="5" fill="#d9675f" ${k}/>`,
       chuyen_khoa: `<rect x="9" y="6" width="22" height="30" rx="3" fill="#f0a3a8" ${k}/><circle cx="26" cy="22" r="1.8" fill="${L}"/><path d="M20 11 v8 M16 15 h8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`,
+      ngu_thi: `<path d="M24 5a14 14 0 1 0 11 22A12 12 0 0 1 24 5z" fill="#ffd98a" ${k}/><path d="M7 8h7l-7 8h7" fill="none" stroke="#8f86d8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M28 28l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5z" fill="#fff" ${k}/>`,
+      bung_on: `<rect x="9" y="5" width="20" height="31" rx="4" fill="#bfe6ff" ${k}/><path d="M9 15h20M13 9v3M13 19v5" ${k}/><circle cx="28" cy="26" r="8" fill="#fff8ec" fill-opacity=".85" ${k}/><path d="M34 32l4 4" stroke="#c98b5a" stroke-width="3.4" stroke-linecap="round"/><path d="M28 22v5" stroke="#d9604a" stroke-width="2.6" stroke-linecap="round"/><circle cx="28" cy="30" r="1.4" fill="#d9604a"/>`,
+      so_cuu: `<rect x="5" y="12" width="30" height="22" rx="4" fill="#fffaf2" ${k}/><path d="M15 12v-4h10v4" fill="none" ${k}/><path d="M20 17v12M14 23h12" stroke="#d9604a" stroke-width="4" stroke-linecap="round"/>`,
       bhyt: `<rect x="8" y="7" width="24" height="29" rx="3" fill="#fffaf2" ${k}/><rect x="14" y="4" width="12" height="6" rx="2" fill="#9cc9a8" ${k}/><path d="M13 17 l2 2 l4 -4 M13 26 l2 2 l4 -4 M22 18 h6 M22 27 h6" fill="none" stroke="${L}" stroke-width="2" stroke-linecap="round"/>`,
     };
     return W(G[id] || G.vali);

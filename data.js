@@ -5,7 +5,7 @@ window.DATA = {
 chapters: [
   // 3 chương. art: cảnh nền dùng lại từ levels.js. spots: vị trí % của từng bài trên lộ trình (theo thứ tự).
   { id: 'ds', art: 'c2', name: 'Đời sống', place: 'Phòng trọ mới', intro: 'Tự lo cho mình ở thành phố mới: xếp vali, chia tiền, soi hợp đồng trọ, khai báo tạm trú, sắp lịch sinh hoạt, tự nấu ăn, dọn phòng gọn gàng, giao tiếp khéo léo và an toàn trên mạng.', color: '#9cc9a8', games: ['vali', 'can_3_hu', 'hop_dong', 'vneid', 'gio_24', 'nau_an', 'don_phong', 'giao_tiep', 'tham_tu_mang'], chest: 'den_day', spots: { vali: [8, 78], can_3_hu: [18.5, 52], hop_dong: [29, 76], vneid: [39.5, 50], gio_24: [50, 76], nau_an: [60.5, 52], don_phong: [71, 76], giao_tiep: [81.5, 52], tham_tu_mang: [92, 76] }, mochi: [3, 92] },
-  { id: 'sk', art: 'c5', name: 'Sức khỏe', place: 'Bệnh viện', intro: 'Bạn cùng phòng bị sốt. Sơ cứu đúng cách, chọn đúng khoa và khám BHYT không bị mắng.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt'], chest: 'vuong_mien', spots: { bac_si: [20, 74], chuyen_khoa: [50, 50], bhyt: [80, 74] }, mochi: [6, 90] },
+  { id: 'sk', art: 'c5', name: 'Sức khỏe', place: 'Bệnh viện', intro: 'Bạn cùng phòng bị sốt, rồi tới lượt Mochi ốm. Tự đi khám ở phòng khám và bệnh viện, ngủ đủ mùa thi, ăn uống an toàn và sơ cứu vết thương nhỏ.', color: '#f0a3a8', games: ['bac_si', 'chuyen_khoa', 'bhyt', 'phong_kham', 'benh_vien', 'ngu_thi', 'bung_on', 'so_cuu'], chest: 'vuong_mien', spots: { bac_si: [9, 76], chuyen_khoa: [21, 50], bhyt: [33, 76], phong_kham: [45, 50], benh_vien: [57, 76], ngu_thi: [69, 50], bung_on: [81, 76], so_cuu: [92, 50] }, mochi: [4, 92] },
   { id: 'dc', art: 'c3', name: 'Di chuyển', place: 'Phố Sài Gòn', intro: 'Thành phố rộng quá! Học đi xe buýt, Metro, giữ xe máy khỏe, bình tĩnh khi va chạm, lên lịch một ngày nhiều điểm đến, xử lý sự cố giữa đường, quản lý chi phí xe và nhận diện rủi ro giao thông.', color: '#8fb8de', games: ['lap_route', 'cong_tau', 'khoang_tau', 'xe_may', 'va_cham', 'toi_uu_lich', 'khung_hoang', 'quan_ly_xe', 'tham_tu_rui_ro'], chest: 'mu_bao_hiem', spots: { lap_route: [8, 78], cong_tau: [18.5, 52], khoang_tau: [29, 76], xe_may: [39.5, 50], va_cham: [50, 76], toi_uu_lich: [60.5, 52], khung_hoang: [71, 76], quan_ly_xe: [81.5, 52], tham_tu_rui_ro: [92, 76] }, mochi: [3, 92] },
 ],
 games: {
@@ -30,6 +30,13 @@ games: {
   bac_si: { name: 'Bác Sĩ Mèo Tập Sự', area: 'Sức khỏe & An sinh', verb: 'Đo nhiệt + chọn đồ', badge: 'Bác Sĩ Phụ Tận Tâm', wear: { head: 'mu_bac_si' } },
   chuyen_khoa: { name: 'Chuyên Khoa Chuẩn Xác', area: 'Sức khỏe & An sinh', verb: 'Kéo vào đúng khoa', badge: 'La Bàn Bệnh Viện', wear: {} },
   bhyt: { name: '6 Bước Khám BHYT', area: 'Sức khỏe & An sinh', verb: 'Xếp thứ tự', badge: 'Sen Không Bị Mắng', wear: {} },
+  // heal: qua bài (từ 1 sao) lúc Mochi đang yếu thì sức khỏe hồi đầy, coi như đã được khám
+  phong_kham: { name: 'Đi Khám Ở Phòng Khám', area: 'Sức khỏe & An sinh', verb: 'Tìm quầy, khai bệnh, mua thuốc', badge: 'Bệnh Nhân Tự Tin', wear: {}, heal: true },
+  benh_vien: { name: 'Đi Khám Ở Bệnh Viện', area: 'Sức khỏe & An sinh', verb: 'Chuẩn bị ví, tìm khoa, trả viện phí', badge: 'Thổ Địa Bệnh Viện', wear: {}, heal: true },
+  // Bài 6–8 chương Sức khỏe (health2-games.js): đồ thưởng cố định lần đầu qua bài
+  ngu_thi: { name: 'Mùa Thi Không Gục Ngã', area: 'Sức khỏe & An sinh', verb: 'Kéo thanh trượt: giờ ngủ, mức căng thẳng, nhịp thở', badge: 'Sen Ngủ Ngon Thi Tốt', wear: {}, reward: { xp: 120, items: ['den_ngu_sao'] } },
+  bung_on: { name: 'Bụng Ơi Đừng Giận', area: 'Sức khỏe & An sinh', verb: 'Soi tìm điểm nguy trong tranh', badge: 'Thám Tử Bếp Trọ', wear: {}, reward: { xp: 120, items: ['hop_nuoc_loc'] } },
+  so_cuu: { name: 'Sơ Cứu Nhanh Tay', area: 'Sức khỏe & An sinh', verb: 'Chọn hướng xử lý từng bước', badge: 'Sen Sơ Cứu Bình Tĩnh', wear: { head: 'mu_bac_si' }, reward: { xp: 150, items: ['hop_so_cuu'] } },
 },
 money: {
   allowance: 5000000, // chu cấp mỗi tháng, vào Ví dưới dạng "tiền chưa chia"
@@ -81,8 +88,10 @@ care: [
   { id: 'can_cau', name: 'Cần câu mèo', price: 45000, jar: 'G', note: 'Đồ chơi dùng mãi', keep: true },
 ],
 levels: [
-  { xp: 0, name: 'Tân Sen' }, { xp: 150, name: 'Sen Tập Sự' }, { xp: 400, name: 'Sen Tự Lập' },
-  { xp: 700, name: 'Sen Lão Luyện' }, { xp: 1000, name: 'Thổ Địa Sài Gòn' },
+  // Ngưỡng XP (26 bài: 1 sao mọi bài ≈ 840 XP, 3 sao mọi bài + 3 rương ≈ 2260 XP).
+  // Qua hết bài 1 sao tới "Sen Tự Lập"; "Thổ Địa" cần khoảng 85% số sao; "Sen Bản Lĩnh" cần đủ sao và vài tuần ôn lại, làm nhiệm vụ tuần.
+  { xp: 0, name: 'Tân Sen' }, { xp: 300, name: 'Sen Tập Sự' }, { xp: 800, name: 'Sen Tự Lập' },
+  { xp: 1400, name: 'Sen Lão Luyện' }, { xp: 2000, name: 'Thổ Địa Sài Gòn' }, { xp: 2600, name: 'Sen Bản Lĩnh' },
 ],
 shop: [
   { id: 'mu_len', name: 'Mũ len', slot: 'head', price: 120000, rar: 0 },
@@ -105,6 +114,9 @@ shop: [
   { id: 'bo_bep', name: 'Bộ dụng cụ nhà bếp', slot: 'room', price: 350000, rar: 2, lesson: 'nau_an' },
   { id: 'cay_nho', name: 'Chậu cây xanh nhỏ', slot: 'room', price: 150000, rar: 1, lesson: 'don_phong' },
   { id: 'den_hoc', name: 'Đèn bàn học mới', slot: 'room', price: 200000, rar: 1, lesson: 'don_phong' },
+  { id: 'den_ngu_sao', name: 'Đèn ngủ ánh sao', slot: 'room', price: 180000, rar: 1, lesson: 'ngu_thi' },
+  { id: 'hop_nuoc_loc', name: 'Bình lọc nước', slot: 'room', price: 250000, rar: 1, lesson: 'bung_on' },
+  { id: 'hop_so_cuu', name: 'Hộp sơ cứu', slot: 'room', price: 220000, rar: 1, lesson: 'so_cuu' },
 ],
 
 // Cẩm nang mở 100%: mỗi game một trang, xem được mọi lúc
@@ -236,6 +248,38 @@ handbook: {
     'Khám chuyên khoa, làm xét nghiệm nếu bác sĩ chỉ định, quay lại nhận kết luận.',
     'Quầy giám định BHYT và thu phần đồng chi trả, rồi nhận thuốc ở quầy dược BHYT.',
     'Khám đúng tuyến (đúng nơi đăng ký ban đầu) hoặc có giấy chuyển tuyến để được hưởng đủ quyền lợi.'] },
+  phong_kham: { can_tham_dinh: true, tips: [
+    'Tới quầy tiếp nhận trước tiên để đăng ký và lấy số.',
+    'Khai triệu chứng, bị bao lâu, dị ứng gì, đang uống thuốc gì. Nói thật, không tự chẩn đoán.',
+    'Thứ tự khám và xét nghiệm mỗi nơi một khác. Nhiều nơi bác sĩ khám rồi mới chỉ định lấy máu.',
+    'Chờ đúng số và đúng dòng phòng của mình trên bảng. Lỡ lượt thì báo y tá.',
+    'Lấy máu xong ấn nhẹ bông vài phút, không xoa. Thấy choáng thì ngồi lại và báo nhân viên.',
+    'Đọc đơn thuốc trước khi về, hỏi dược sĩ cách dùng, đếm tiền thối và giữ biên lai.',
+    'Khó thở, đau ngực, co giật, lơ mơ: gọi 115 hoặc vào thẳng Cấp cứu, không chờ lấy số.'] },
+  benh_vien: { can_tham_dinh: true, tips: [
+    'Mang theo: tiền mặt (trong bài là trên 1 triệu đồng), thẻ BHYT, điện thoại, khẩu trang. Nên mang thêm căn cước.',
+    'Thẻ BHYT điện tử trên VNeID hoặc VssID cũng dùng được khi làm thủ tục. Thẻ không có ảnh thì cần giấy tờ chứng minh nhân thân (Nghị định 188/2025/NĐ-CP).',
+    'Đưa thẻ BHYT ngay ở quầy tiếp tân, rồi nói ngắn gọn: bị gì, ở đâu, bao lâu.',
+    'Đọc kỹ khoa và số phòng trong sổ. Không chắc thì hỏi bảo vệ hoặc quầy hướng dẫn.',
+    'Khám xong giữ đủ giấy bệnh án, đơn thuốc, biên lai. Lần tái khám sẽ cần.',
+    'Phần BHYT trả tùy thẻ, nơi khám và dịch vụ. Con số 80% và giá tiền trong game là ví dụ mô phỏng.'] },
+  ngu_thi: { can_tham_dinh: true, tips: [
+    'Người trưởng thành nên ngủ khoảng 7–9 tiếng mỗi đêm.',
+    'Cất điện thoại xa giường, giữ giờ thức gần giống nhau mỗi ngày.',
+    'Thở chậm theo nhịp 4-4-4-4 giúp bình tĩnh trước giờ thi.',
+    'Căng thẳng kéo dài vài tuần: tìm phòng tư vấn tâm lý của trường.',
+    'Có ý nghĩ làm hại bản thân: gọi 115, ở cạnh người tin cậy.'] },
+  bung_on: { can_tham_dinh: true, tips: [
+    'Đồ ăn chín không để ngoài quá lâu; cất tủ lạnh sớm.',
+    'Thịt sống ngăn dưới cùng, hộp kín; tách đồ sống và đồ chín.',
+    'Tiêu chảy: bù nước, pha Oresol đúng hướng dẫn trên gói.',
+    'Không tự uống kháng sinh. Đọc nhãn, hỏi dược sĩ hoặc bác sĩ.',
+    'Ra máu, nôn liên tục, lả người: đi khám ngay hoặc gọi 115.'] },
+  so_cuu: { can_tham_dinh: true, tips: [
+    'Bỏng: xả nước mát khoảng 20 phút; không đá, không kem đánh răng.',
+    'Chảy máu: ấn chặt vải sạch, giơ cao; thấm đẫm thì chồng thêm vải.',
+    'Say nắng: đưa vào chỗ mát, nới áo, lau mát; lơ mơ thì gọi 115.',
+    'Gọi 115: địa chỉ, chuyện gì xảy ra, tình trạng, số điện thoại.'] },
 },
 };
 
